@@ -8,27 +8,563 @@
   ],
   "data": {
     "types": {
+      "CV->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCV->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCVC->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CṼCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCVC->CVCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CvV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
       "CṼ->CV": {
         "count": 1,
-        "permille": 1000.0
+        "permille": 8.474576271186441
+      },
+      "CVC->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CVCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CṼ->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCvV->vVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CVv": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCṼ->CṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CṼC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CVCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CṼ->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CCVv": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCV->vVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CvṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "VC->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "VC->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCV->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "VC->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
       }
     },
     "tokens": {
+      "CV->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCV->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCVC->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CṼCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCVC->CVCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CvV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
       "CṼ->CV": {
         "count": 1,
-        "permille": 1000.0
+        "permille": 8.474576271186441
+      },
+      "CVC->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CVCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CṼ->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "V->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCvV->vVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CVv": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCṼ->CṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CṼC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CVCC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CṼ->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CCVv": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CCV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CVC->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "Ṽ->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCV->vVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CV->CvṼ": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "VC->CV": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "VC->CCVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "CCV->CVC": {
+        "count": 1,
+        "permille": 8.474576271186441
+      },
+      "VC->CvVC": {
+        "count": 1,
+        "permille": 8.474576271186441
       }
     },
     "form": {
+      "CV->CvVC": {
+        "count": 0.009,
+        "permille": 0.016717003421413367
+      },
+      "CCV->CV": {
+        "count": 0.009,
+        "permille": 0.016717003421413367
+      },
+      "CCVC->CV": {
+        "count": 0.054,
+        "permille": 0.1003020205284802
+      },
+      "CV->CṼCC": {
+        "count": 1.589,
+        "permille": 2.95147982629176
+      },
+      "CV->CV": {
+        "count": 0.057,
+        "permille": 0.10587435500228466
+      },
+      "CV->CCV": {
+        "count": 48.263,
+        "permille": 89.64585956974148
+      },
+      "CV->CVC": {
+        "count": 7.703,
+        "permille": 14.30789748390524
+      },
+      "CCVC->CVCC": {
+        "count": 0.003,
+        "permille": 0.005572334473804455
+      },
+      "CVC->CvVC": {
+        "count": 18.861,
+        "permille": 35.03326683680861
+      },
+      "CV->CvV": {
+        "count": 0.009,
+        "permille": 0.016717003421413367
+      },
+      "V->CVC": {
+        "count": 0.022,
+        "permille": 0.04086378614123267
+      },
+      "Ṽ->CVC": {
+        "count": 0.076,
+        "permille": 0.14116580666971287
+      },
+      "CV->CCVC": {
+        "count": 0.051,
+        "permille": 0.09472968605467574
+      },
+      "V->CV": {
+        "count": 0.013,
+        "permille": 0.024146782719819307
+      },
       "CṼ->CV": {
-        "count": 23.456,
-        "permille": 1000.0
+        "count": 0.009,
+        "permille": 0.016717003421413367
+      },
+      "CVC->CVC": {
+        "count": 0.009,
+        "permille": 0.016717003421413367
+      },
+      "CVC->CṼ": {
+        "count": 0.019,
+        "permille": 0.03529145166742822
+      },
+      "Ṽ->CVCC": {
+        "count": 0.003,
+        "permille": 0.005572334473804455
+      },
+      "V->CCV": {
+        "count": 0.911,
+        "permille": 1.692132235211953
+      },
+      "CṼ->CVC": {
+        "count": 0.832,
+        "permille": 1.5453940940684356
+      },
+      "V->CvVC": {
+        "count": 0.006,
+        "permille": 0.01114466894760891
+      },
+      "V->CCVC": {
+        "count": 0.038,
+        "permille": 0.07058290333485644
+      },
+      "CV->CṼ": {
+        "count": 0.778,
+        "permille": 1.4450920735399555
+      },
+      "CCvV->vVC": {
+        "count": 0.098,
+        "permille": 0.18202959281094555
+      },
+      "CV->CVv": {
+        "count": 0.044,
+        "permille": 0.08172757228246534
+      },
+      "CCṼ->CṼ": {
+        "count": 0.092,
+        "permille": 0.17088492386333665
+      },
+      "CV->CṼC": {
+        "count": 0.111,
+        "permille": 0.20617637553076484
+      },
+      "CVC->CVCC": {
+        "count": 0.019,
+        "permille": 0.03529145166742822
+      },
+      "CṼ->CCV": {
+        "count": 0.032,
+        "permille": 0.059438234387247525
+      },
+      "CV->CCVv": {
+        "count": 0.566,
+        "permille": 1.0513137707244407
+      },
+      "CVC->CCV": {
+        "count": 0.032,
+        "permille": 0.059438234387247525
+      },
+      "CVC->CV": {
+        "count": 0.038,
+        "permille": 0.07058290333485644
+      },
+      "Ṽ->CvVC": {
+        "count": 17.291,
+        "permille": 32.117078462184274
+      },
+      "Ṽ->CCVC": {
+        "count": 0.003,
+        "permille": 0.005572334473804455
+      },
+      "CCV->vVC": {
+        "count": 0.247,
+        "permille": 0.45878887167656685
+      },
+      "CV->CvṼ": {
+        "count": 0.085,
+        "permille": 0.15788281009112623
+      },
+      "VC->CV": {
+        "count": 0.006,
+        "permille": 0.01114466894760891
+      },
+      "VC->CCVC": {
+        "count": 0.003,
+        "permille": 0.005572334473804455
+      },
+      "CCV->CVC": {
+        "count": 0.089,
+        "permille": 0.16531258938953217
+      },
+      "VC->CvVC": {
+        "count": 0.054,
+        "permille": 0.1003020205284802
       }
     },
     "lemma": {
-      "CṼ->CV": {
-        "count": 230.0,
-        "permille": 1000.0
+      "CCV->CV": {
+        "count": 0.006,
+        "permille": 0.01591165847216255
+      },
+      "CV->CV": {
+        "count": 0.133,
+        "permille": 0.3527084294662699
+      },
+      "CV->CCV": {
+        "count": 0.003,
+        "permille": 0.007955829236081275
+      },
+      "CCVC->CVCC": {
+        "count": 0.003,
+        "permille": 0.007955829236081275
+      },
+      "CVC->CvVC": {
+        "count": 0.009,
+        "permille": 0.023867487708243828
+      },
+      "CV->CVC": {
+        "count": 10.247,
+        "permille": 27.174460727374942
+      },
+      "V->CVC": {
+        "count": 0.025,
+        "permille": 0.06629857696734397
+      },
+      "CV->CCVC": {
+        "count": 0.136,
+        "permille": 0.3606642587023512
+      },
+      "V->CV": {
+        "count": 0.013,
+        "permille": 0.03447526002301886
+      },
+      "Ṽ->CVCC": {
+        "count": 0.003,
+        "permille": 0.007955829236081275
+      },
+      "CVC->CṼ": {
+        "count": 0.006,
+        "permille": 0.01591165847216255
+      },
+      "CV->CṼ": {
+        "count": 1.449,
+        "permille": 3.8426655210272562
+      },
+      "CCvV->vVC": {
+        "count": 0.101,
+        "permille": 0.26784625094806963
+      },
+      "CVC->CVCC": {
+        "count": 0.013,
+        "permille": 0.03447526002301886
+      },
+      "VC->CV": {
+        "count": 0.006,
+        "permille": 0.01591165847216255
+      },
+      "CV->CvVC": {
+        "count": 0.022,
+        "permille": 0.05834274773126269
+      },
+      "VC->CCVC": {
+        "count": 0.003,
+        "permille": 0.007955829236081275
+      },
+      "CCV->CVC": {
+        "count": 0.203,
+        "permille": 0.538344444974833
       }
     }
   }

@@ -9,8 +9,8 @@ wikipron = "data/fr.tsv"
 rhapsodie = "data/rhapsodie"          # folder with *.TextGrid
 
 [sample]                              # used with --sample
-lexique = "data/sample/lexique_sample.tsv"
-wikipron = "data/sample/fr.tsv.sample"
+lexique = "data/Lexique4.1/Lexique4.1.tsv.sample"
+wikipron = "data/fr.tsv.sample.bak"
 rhapsodie = "data/sample/rhapsodie"   # `make fetch-rhapsodie-sample`
 
 [options]
