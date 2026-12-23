@@ -39,6 +39,7 @@ load:
 preferred:
 	$(call PREFERRED_PLOT,adjacency) --margin onset coda --order sonority          # * preferred figure
 	$(call PREFERRED_PLOT,margins) --sort onset
+	$(call PREFERRED_PLOT,margins) --sort onset --by-length no
 	$(call PREFERRED_PLOT,positions) --total-share no
 	$(call PREFERRED_PLOT,positions) --total-share yes
 	$(call PREFERRED_PLOT,nasals)
@@ -58,13 +59,14 @@ preferred:
 margins:                     # sorted by tokens (config [ref])
 	$(call PLOT,margins) --sort onset coda --by-length yes
 	$(call PLOT,margins) --sort diff --mirrormerge no yes
+	$(call PLOT,margins) --sort onset --by-length no
 #	$(call PLOT,margins) --sort onset --ref lemma
-#	$(call PLOT,margins) --sort onset --by-length no
 #	$(call PLOT,margins) --glides exclude                # compare without glides
 #	$(call PLOT,margins) --mirror yes --sort diff
 
 positions:                   # V/Ṽ and glides merged; sorted by types, tokens, frequency
-	$(call PLOT,positions)
+	$(call PLOT,positions) --total-share no
+	$(call PLOT,positions) --total-share yes
 	$(call PLOT,positions) --scheme word overall                   # all word lengths
 	$(call PLOT,positions) --glide-merge no                        # only V/Ṽ merged
 	$(call PLOT,positions) --nasal-merge no --glide-merge no       # full structures
