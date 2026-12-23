@@ -151,12 +151,107 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
         fig.update_xaxes(type="category")
         return fig
 
+    def adjacency_counts(selection, measure, margin, bigrams):
+        side = 0 if margin == "onset" else 2
+        rows = []
+        seen = set()
+        for syllable, weight in selection.items(measure):
+            if measure == "types":
+                if syllable.form in seen:
+                    continue
+                seen.add(syllable.form)
+                weight = 1.0
+            cluster = syllable.form[side]
+            if bigrams == "exact" and len(cluster) != 2:
+                continue
+            for first, second in zip(cluster, cluster[1:]):
+                rows.append({"first": first, "second": second, "weight": float(weight)})
+        schema = {"first": pl.String, "second": pl.String, "weight": pl.Float64}
+        counts = pl.DataFrame(rows, schema=schema)
+        if counts.is_empty():
+            return counts
+        return counts.group_by(["first", "second"]).agg(pl.col("weight").sum())
+
+    def dependency_counts(selection, measure):
+        schema = {"first": pl.String, "second": pl.String, "weight": pl.Float64}
+        if selection.max_syl and selection.max_syl < 2:
+            return pl.DataFrame(schema=schema)
+        pair_counts = selection.data.pairs["tokens" if measure == "types" else measure]
+        rows = []
+        seen = set()
+        for (first, second), weight in pair_counts.items():
+            if weight <= 0 or (selection.band and first.band != selection.band):
+                continue
+            if selection.glides == "exclude":
+                first, second = first.without_glides(), second.without_glides()
+            if measure == "types":
+                if (first.form, second.form) in seen:
+                    continue
+                seen.add((first.form, second.form))
+                weight = 1.0
+            rows.append({
+                "first": "".join(selection.classes(first)),
+                "second": "".join(selection.classes(second)),
+                "weight": float(weight),
+            })
+        counts = pl.DataFrame(rows, schema=schema)
+        if counts.is_empty():
+            return counts
+        return counts.group_by(["first", "second"]).agg(pl.col("weight").sum())
+
+    def heatmap_matrix(counts, scale):
+        if counts.is_empty():
+            return None, []
+        labels = sorted(set(counts["first"].to_list()) | set(counts["second"].to_list()))
+        total = counts["weight"].sum() or 1
+        values = {
+            (row["first"], row["second"]): row["weight"] / total * scale
+            for row in counts.to_dicts()
+        }
+        matrix = pl.DataFrame({
+            "first": labels,
+            **{
+                label: [values.get((first, label), 0.0) for first in labels]
+                for label in labels
+            },
+        })
+        return matrix, labels
+
+    def heatmap_figure(matrix, labels, title, colorscale, unit, diagonal=False):
+        if matrix is None:
+            return None
+        fig = px.imshow(
+            matrix.select(labels).to_numpy(),
+            x=labels,
+            y=labels,
+            title=title,
+            color_continuous_scale=colorscale,
+            labels={"color": unit},
+        )
+        fig.update_xaxes(title="2nd", side="bottom")
+        fig.update_yaxes(title="1st", autorange="reversed")
+        fig.update_layout(template="plotly_white")
+        if diagonal and labels:
+            fig.add_shape(
+                type="line",
+                x0=-0.5,
+                y0=-0.5,
+                x1=len(labels) - 0.5,
+                y1=len(labels) - 0.5,
+                line={"color": "grey", "dash": "dash"},
+            )
+        return fig
+
     def format_count(value):
         return f"{value:,.2f}".rstrip("0").rstrip(".")
 
     return (
+        adjacency_counts,
         bar_figure,
+        dependency_counts,
         format_count,
+        heatmap_figure,
+        heatmap_matrix,
         load_source,
         make_frame,
         margin_table,
@@ -177,16 +272,22 @@ def _(mo):
     semivowel_ui = mo.ui.dropdown(["own", "consonant", "nucleus"], value="own", label="Semivowels")
     min_share_ui = mo.ui.slider(0, 10, 0.1, value=0.1, label="Minimum share (%)")
     by_length_ui = mo.ui.checkbox(value=True, label="Group margins by segment length")
+    margin_ui = mo.ui.dropdown(["onset", "coda"], value="onset", label="Heatmap margin")
+    bigrams_ui = mo.ui.dropdown(["sliding", "exact"], value="sliding", label="Bigram mode")
+    values_ui = mo.ui.dropdown(["permille", "count"], value="permille", label="Heatmap values")
     mo.vstack([
         mo.md("## Sylviz interactive notebook"),
         mo.hstack([source_ui, sample_ui, measure_ui]),
         mo.hstack([scheme_ui, max_syl_ui, band_ui]),
         mo.hstack([glides_ui, semivowel_ui, min_share_ui, by_length_ui]),
+        mo.hstack([margin_ui, bigrams_ui, values_ui]),
     ])
     return (
         band_ui,
+        bigrams_ui,
         by_length_ui,
         glides_ui,
+        margin_ui,
         max_syl_ui,
         measure_ui,
         min_share_ui,
@@ -194,6 +295,7 @@ def _(mo):
         semivowel_ui,
         source_ui,
         sample_ui,
+        values_ui,
     )
 
 
@@ -267,7 +369,41 @@ def _(bar_figure, by_length_ui, frame, format_count, margin_table, min_share_ui,
 
 
 @app.cell
-def _(mo, data_error, frame_error, margin_coda_fig, margin_onset_fig, position_all_fig, position_within_fig, summary):
+def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, adjacency_counts, dependency_counts, format_count, heatmap_figure, heatmap_matrix):
+    if frame is None:
+        adjacency_fig = None
+        dependency_fig = None
+    else:
+        scale = 1000 if values_ui.value == "permille" else 1
+        unit = "‰" if values_ui.value == "permille" else "Anzahl"
+        adj_counts = adjacency_counts(selection, measure_ui.value, margin_ui.value, bigrams_ui.value)
+        adj_matrix, adj_labels = heatmap_matrix(adj_counts, scale)
+        adj_total = adj_counts["weight"].sum() or 0
+        side_name = "Anlaut" if margin_ui.value == "onset" else "Auslaut"
+        adjacency_fig = heatmap_figure(
+            adj_matrix,
+            adj_labels,
+            f"{side_name}-Bigramme ({bigrams_ui.value}): {measure_ui.value} — "
+            f"n={format_count(frame['weight'].sum())} Silben, n={format_count(adj_total)} Bigramme",
+            "Greens" if margin_ui.value == "onset" else "Blues",
+            unit,
+            diagonal=True,
+        )
+        dep_counts = dependency_counts(selection, measure_ui.value)
+        dep_matrix, dep_labels = heatmap_matrix(dep_counts, scale)
+        dep_total = dep_counts["weight"].sum() or 0
+        dependency_fig = heatmap_figure(
+            dep_matrix,
+            dep_labels,
+            f"Zweisilber ({measure_ui.value}) — n={format_count(dep_total)} Silbenpaare",
+            "PuOr_r",
+            unit,
+        )
+    return adjacency_fig, dependency_fig
+
+
+@app.cell
+def _(mo, adjacency_fig, data_error, dependency_fig, frame_error, margin_coda_fig, margin_onset_fig, position_all_fig, position_within_fig, summary):
     if data_error or frame_error:
         output = mo.md(f"**Error:** {data_error or frame_error}")
     elif summary is None:
@@ -283,6 +419,10 @@ def _(mo, data_error, frame_error, margin_coda_fig, margin_onset_fig, position_a
             mo.ui.plotly(position_within_fig) if position_within_fig else mo.md("No data"),
             mo.md("#### Position — all syllables"),
             mo.ui.plotly(position_all_fig) if position_all_fig else mo.md("No data"),
+            mo.md("#### Adjazenz (Heatmap)"),
+            mo.ui.plotly(adjacency_fig) if adjacency_fig else mo.md("No data"),
+            mo.md("#### Silben-Abhängigkeit (Heatmap)"),
+            mo.ui.plotly(dependency_fig) if dependency_fig else mo.md("No data"),
         ])
     output
     return
