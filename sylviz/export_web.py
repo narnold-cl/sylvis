@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Export plot data as JSON for the interactive web visualization.
+"""Export plot data and compile the interactive GitHub Pages dashboard.
 
 Usage: python3 -m sylviz.export_web --source lexique --sample --out docs/data
+The dashboard is written to docs/index.html with the sample data embedded.
 """
 import argparse
 import json
@@ -141,12 +142,29 @@ def export_dependency(sel, source):
     }
 
 
+def build_html(exports, source, template_path, html_path):
+    """Compile the selected source's plots into a self-contained dashboard."""
+    payload = json.dumps({source: exports}, ensure_ascii=False).replace("</", "<\\/")
+    template = template_path.read_text(encoding="utf-8")
+    marker = "/*__SYLVIZ_COMPILED_DATA__*/"
+    if marker not in template:
+        raise SystemExit(f"{template}: compiled-data marker not found")
+    html_path.write_text(
+        template.replace(marker, f"window.SYLVIZ_DATA = {payload};"),
+        encoding="utf-8",
+    )
+
+
 def main():
     ap = argparse.ArgumentParser(prog="sylviz.export_web")
     ap.add_argument("--config", default=str(ROOT / "config" / "pipeline.toml"))
     ap.add_argument("--source", choices=list(SOURCES), default="lexique")
     ap.add_argument("--sample", action="store_true", help="use the small sample data")
     ap.add_argument("--out", default="docs/data", help="output directory for JSON files")
+    ap.add_argument("--template", default=str(ROOT / "docs" / "index.template.html"),
+                    help="HTML template for the compiled dashboard")
+    ap.add_argument("--html", default=str(ROOT / "docs" / "index.html"),
+                    help="output path for the compiled dashboard")
     ap.add_argument("--refresh", action="store_true", help="ignore the cache")
     args = ap.parse_args()
     
@@ -183,7 +201,15 @@ def main():
         with open(output, "w", encoding="utf-8") as f:
             json.dump(export_data, f, ensure_ascii=False, indent=2)
         print(f"Exported {name}: {output}")
-    
+
+    template = Path(args.template)
+    html = Path(args.html)
+    if template.is_file():
+        build_html(exports, args.source, template, html)
+        print(f"Compiled interactive dashboard: {html}")
+    else:
+        print(f"HTML template not found; skipped dashboard: {template}", file=sys.stderr)
+
     print(f"\nDone! {len(exports)} JSON files exported to {out_dir}/")
 
 
