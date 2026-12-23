@@ -7,6 +7,7 @@ from matplotlib.colors import ListedColormap, Normalize, PowerNorm
 from matplotlib.patches import Patch, Rectangle
 
 from .. import phonology as ph
+from ..model import totals
 from . import base
 
 plt, sns = base.plt, base.sns
@@ -25,6 +26,10 @@ SMALL_TEXT = {"color": "Werte unter 1 sind gefärbt, aber nicht beschriftet.",
 PRUNE_TEXT = {"none": "Alle Zeilen und Spalten gezeigt.",
               "empty": "Leere Zeilen und Spalten ausgeblendet.",
               "sparse": "Fast leere Zeilen und Spalten ausgeblendet."}
+
+
+def _format_count(value):
+    return f"{value:,.2f}".rstrip("0").rstrip(".")
 
 
 def _canvas(nrows, ncols, panels, cell):
@@ -223,7 +228,10 @@ def adjacency(sel, measures, ref, margin="onset", order="sonority", values="perm
             if rows == cols:
                 ax.plot([0, len(cols)], [0, len(rows)], color="grey", lw=1, ls="--")
         _names(ax, len(rows), len(cols), f"{name}: 1. Phonem", f"{name}: 2. Phonem", offset)
-        subtitles.append(f"{name}: {base.MEASURE_TEXT[m]}")
+        syllable_total = totals(sel.items(m), lambda _: "all", m)["all"]
+        subtitles.append(
+            f"{name}-Bigramme ({bigrams}): {base.MEASURE_TEXT[m]} — "
+            f"n={_format_count(syllable_total)} Silben, n={_format_count(total)} Bigramme")
     fig.legend(handles=[Patch(color=SON_COLORS[i], label=SON_NAMES[i])
                         for i in sorted(members)], loc="lower center", frameon=False,
                ncols=len(members), title="Sonorität (niedrig → hoch)")

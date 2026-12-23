@@ -216,12 +216,17 @@ def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
                          + f", sortiert nach {base.REF_TEXT[ref]}")
     if merged:
         title += "\n" + ", ".join(merged)
+    subtitles = [
+        " und ".join(base.MEASURE_TEXT[m] for m in panel)
+        + (f" — % aller Silben ({total_label(panel)})" if total_share else "")
+        for panel in panels
+    ]
     return base.figure_output(
         fig, title, f"Sortiert nach {base.REF_TEXT[ref]}" + (" innerhalb der Segmentlänge" if by_length
         else "") + f". {hidden} Strukturen unter {min_share} % ({base.REF_TEXT[ref]}) ausgeblendet. "
         + ("Anteile an allen Silben." if total_share else "Anteile innerhalb jeder Gruppe.")
         + " Die x-Achsen sind je Seite eigen skaliert. Schraffiert = Types.",
-        axes, [" und ".join(base.MEASURE_TEXT[m] for m in p) for p in panels])
+        axes, subtitles)
 
 
 def nasals(sel, measures, ref, metric="pp", min_share=1.0, left_labels=True):
