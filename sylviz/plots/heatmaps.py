@@ -50,17 +50,19 @@ def _font(texts, cell):
     return min(cell * 72 * .52, cell * 72 * .86 / (.6 * longest))
 
 
-def _draw(ax, cax, colors, text, cmap, norm, label, cell, background=None, peak=1):
+def _draw(ax, cax, colors, text, cmap, norm, label, cell, background=None, peak=1, base_cmap=None):
     nrows, ncols = colors.shape
     ax.grid(False)
     ax.set_facecolor("white")
     sns.heatmap(colors, ax=ax, cbar_ax=cax, cmap=cmap, norm=norm, mask=colors.isna(),
                 annot=text.values, fmt="", annot_kws={"size": _font(text.values.ravel(), cell)},
                 cbar_kws={"label": label})
-    if background is not None:  # tint empty cells with their class-pair share
+    if background is not None and base_cmap is not None:  # tint empty cells with their class-pair share
         for (r, c), v in np.ndenumerate(background):
             if np.isnan(colors.iat[r, c]) and v > 0:
-                ax.add_patch(Rectangle((c, r), 1, 1, color=cmap(norm(v)), alpha=.22, lw=0))
+                # use the base colormap directly, not the ListedColormap+PowerNorm combo
+                color = base_cmap(0.3 + 0.7 * v)  # skip the lightest shades
+                ax.add_patch(Rectangle((c, r), 1, 1, color=color, alpha=.35, lw=0))
     ax.hlines(range(nrows + 1), 0, ncols, color="#dddddd", lw=.6)
     ax.vlines(range(ncols + 1), 0, nrows, color="#dddddd", lw=.6)
     ax.set(xlim=(0, ncols), ylim=(nrows, 0), xlabel="", ylabel="", xticks=[], yticks=[])
@@ -208,8 +210,9 @@ def adjacency(sel, measures, ref, margin="onset", order="sonority", values="perm
                                    for a in rows])
         unit = {"permille": "‰ aller Bigramme", "percent": "% aller Bigramme",
                 "count": "Anzahl"}[values]
+        base_cmap_obj = plt.get_cmap(base.CMAP[margin])
         _draw(ax, cax, relative, text, cmap, norm, f"{unit} (Wurzelskala)",
-              cell, background, peak=shown.to_numpy().max())
+              cell, background, peak=shown.to_numpy().max(), base_cmap=base_cmap_obj)
         label = (lambda x: SON_NAMES[x]) if merge else (lambda x: x)
         _cells(ax, [label(x) for x in rows], [label(x) for x in cols],
                [SON_COLORS[cls(x)] for x in rows], [SON_COLORS[cls(x)] for x in cols], cell)
