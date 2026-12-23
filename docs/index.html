@@ -1,232 +1,144 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sylviz — Interaktive Visualisierung</title>
+    <title>Sylviz — Interactive visualization</title>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
-        }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
         .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-            border-radius: 10px;
-            margin-bottom: 30px;
-        }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; border-radius: 10px; margin-bottom: 30px; }
         header h1 { font-size: 2.5em; margin-bottom: 10px; }
         header p { font-size: 1.1em; opacity: 0.9; }
-        .controls {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
+        #dataset-label { margin-top: 8px; font-size: 0.95em; }
+        .controls { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .controls label { margin-right: 20px; font-weight: 500; }
-        .controls select, .controls button {
-            padding: 8px 15px;
-            margin-right: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .controls button {
-            background: #667eea;
-            color: white;
-            border: none;
-        }
-        .controls button:hover { background: #5568d3; }
-        .plot-section {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .plot-section h2 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
+        .controls select { padding: 8px 15px; margin-right: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; cursor: pointer; }
+        .plot-section { background: white; padding: 25px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .plot-section h2 { color: #667eea; margin-bottom: 15px; font-size: 1.5em; }
         .plot-section p { color: #666; margin-bottom: 15px; }
         .chart-container { overflow-x: auto; }
-        .stats {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        .stat-box {
-            flex: 1;
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-        }
+        .stats { display: flex; gap: 20px; margin-bottom: 20px; }
+        .stat-box { flex: 1; background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; }
         .stat-box .value { font-size: 2em; font-weight: bold; color: #667eea; }
         .stat-box .label { color: #666; font-size: 0.9em; }
-        .measure-legend {
-            display: flex;
-            gap: 15px;
-            margin: 15px 0;
-            flex-wrap: wrap;
-        }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.9em;
-        }
-        .legend-color {
-            width: 20px;
-            height: 12px;
-            border-radius: 2px;
-        }
+        .measure-legend { display: flex; gap: 15px; margin: 15px 0; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.9em; }
+        .legend-color { width: 20px; height: 12px; border-radius: 2px; }
         .loading { text-align: center; padding: 40px; color: #666; }
         .error { color: #dc3545; text-align: center; padding: 20px; }
+        .tooltip { position: absolute; background: rgba(0,0,0,0.8); color: white; padding: 8px; border-radius: 4px; font-size: 12px; pointer-events: none; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>Sylviz</h1>
-            <p>Interaktive Visualisierung französischer Silbenstruktur</p>
+            <p>Interactive visualization of French syllable structure</p>
+            <p id="dataset-label">Compiled sample plots</p>
         </header>
 
         <div class="controls">
-            <label>Quelle:</label>
-            <select id="source-select">
-                <option value="lexique">Lexique</option>
-                <option value="wikipron">WikiPron</option>
-                <option value="rhapsodie">Rhapsodie</option>
-            </select>
-            <label>Maß:</label>
-            <select id="measure-select">
-                <option value="tokens">Tokens (ungewichtet)</option>
-                <option value="types">Types</option>
-                <option value="form">Wortformgewichtet</option>
-                <option value="lemma">Lemmagewichtet</option>
-            </select>
-            <button onclick="loadData()">Laden</button>
+            <label for="source-select">Source:</label>
+            <select id="source-select" onchange="sourceChanged()"></select>
+            <label for="measure-select">Measure:</label>
+            <select id="measure-select" onchange="loadData()"></select>
         </div>
 
-        <div class="stats" id="stats">
-            <div class="stat-box">
-                <div class="value" id="stat-syllables">—</div>
-                <div class="label">Silben gesamt</div>
-            </div>
-            <div class="stat-box">
-                <div class="value" id="stat-structures">—</div>
-                <div class="label">Strukturen</div>
-            </div>
-            <div class="stat-box">
-                <div class="value" id="stat-measures">—</div>
-                <div class="label">Maße</div>
-            </div>
+        <div class="stats">
+            <div class="stat-box"><div class="value" id="stat-syllables">—</div><div class="label">Syllables total</div></div>
+            <div class="stat-box"><div class="value" id="stat-structures">—</div><div class="label">Structures</div></div>
+            <div class="stat-box"><div class="value" id="stat-measures">—</div><div class="label">Measures</div></div>
         </div>
 
         <div class="plot-section">
-            <h2>Anlaut & Auslaut (Margins)</h2>
-            <p>Häufigkeit der Onset- und Coda-Strukturen</p>
+            <h2>Anlaut &amp; Auslaut (Margins)</h2>
+            <p>Frequency of onset and coda structures</p>
             <div class="measure-legend" id="margins-legend"></div>
-            <div class="chart-container" id="margins-chart">
-                <div class="loading">Daten werden geladen...</div>
-            </div>
+            <div class="chart-container" id="margins-chart"><div class="loading">Loading compiled plots…</div></div>
         </div>
 
         <div class="plot-section">
-            <h2>Silbenstruktur nach Position</h2>
-            <p>Strukturen nach Position im Wort (Einsilber, 1. Silbe, 2. Silbe)</p>
-            <div class="chart-container" id="positions-chart">
-                <div class="loading">Daten werden geladen...</div>
-            </div>
+            <h2>Syllable structure by position</h2>
+            <p>Structures by position in the word</p>
+            <div class="chart-container" id="positions-chart"><div class="loading">Loading compiled plots…</div></div>
         </div>
 
         <div class="plot-section">
-            <h2>Phonem-Adjazenz (Heatmap)</h2>
-            <p>Bigramme innerhalb von Onset-Clustern</p>
-            <div class="chart-container" id="adjacency-chart">
-                <div class="loading">Daten werden geladen...</div>
-            </div>
+            <h2>Phoneme adjacency</h2>
+            <p>Bigrammes within onset clusters</p>
+            <div class="chart-container" id="adjacency-chart"><div class="loading">Loading compiled plots…</div></div>
         </div>
 
         <div class="plot-section">
-            <h2>Silben-Abhängigkeit (Heatmap)</h2>
-            <p>Struktur der 1. × 2. Silbe in Zweisilbern</p>
-            <div class="chart-container" id="dependency-chart">
-                <div class="loading">Daten werden geladen...</div>
-            </div>
+            <h2>Syllable dependency</h2>
+            <p>Structure of the 1st × 2nd syllable in disyllables</p>
+            <div class="chart-container" id="dependency-chart"><div class="loading">Loading compiled plots…</div></div>
         </div>
     </div>
 
     <script>
-        const MEASURE_COLORS = {
-            tokens: '#74c476',
-            types: '#c7e9c0',
-            form: '#238b45',
-            lemma: '#00441b'
-        };
-        const MEASURE_LABELS = {
-            tokens: 'Tokens (ungewichtet)',
-            types: 'Types',
-            form: 'Wortformgewichtet',
-            lemma: 'Lemmagewichtet'
-        };
-        const SIDE_COLORS = {
-            onset: '#238b45',
-            coda: '#2171b5'
-        };
+        window.SYLVIZ_DATA = {"lexique": {"margins": {"source": "lexique", "total_syllables": 268, "measures": ["types", "tokens", "form", "lemma"], "data": {"onset": {"types": {"C": {"count": 149, "share": 70.28301886792453}, "Cv": {"count": 16, "share": 7.547169811320755}, "CC": {"count": 32, "share": 15.09433962264151}, "": {"count": 12, "share": 5.660377358490567}, "CCv": {"count": 1, "share": 0.4716981132075472}, "v": {"count": 2, "share": 0.9433962264150944}}, "tokens": {"C": {"count": 193, "share": 72.01492537313433}, "Cv": {"count": 18, "share": 6.7164179104477615}, "CC": {"count": 33, "share": 12.313432835820896}, "": {"count": 21, "share": 7.835820895522389}, "CCv": {"count": 1, "share": 0.3731343283582089}, "v": {"count": 2, "share": 0.7462686567164178}}, "form": {"C": {"count": 1310.5630000000015, "share": 88.16209205550078}, "Cv": {"count": 68.308, "share": 4.595106213228315}, "CC": {"count": 67.67799999999998, "share": 4.552725863718245}, "": {"count": 39.546, "share": 2.660275082103516}, "CCv": {"count": 0.098, "share": 0.006592498812677504}, "v": {"count": 0.345, "share": 0.02320828663646672}}, "lemma": {"CC": {"count": 0.679, "share": 0.06245533156054628}, "C": {"count": 1063.2249999999997, "share": 97.79686288433254}, "Cv": {"count": 0.031, "share": 0.002851421617639079}, "": {"count": 23.040000000000003, "share": 2.1192501313033674}, "CCv": {"count": 0.101, "share": 0.00929011559295313}, "v": {"count": 0.101, "share": 0.00929011559295313}}}, "coda": {"types": {"": {"count": 113, "share": 53.301886792452834}, "C": {"count": 81, "share": 38.20754716981132}, "v": {"count": 4, "share": 1.8867924528301887}, "CC": {"count": 14, "share": 6.60377358490566}}, "tokens": {"": {"count": 164, "share": 61.19402985074627}, "C": {"count": 86, "share": 32.08955223880597}, "v": {"count": 4, "share": 1.4925373134328357}, "CC": {"count": 14, "share": 5.223880597014925}}, "form": {"": {"count": 998.3590000000008, "share": 67.1600053278154}, "C": {"count": 459.4839999999995, "share": 30.90967065759499}, "v": {"count": 1.0979999999999999, "share": 0.07386289486040716}, "CC": {"count": 27.597, "share": 1.8564611197291958}}, "lemma": {"": {"count": 716.5380000000001, "share": 65.90812719547968}, "C": {"count": 370.20499999999987, "share": 34.05195290187337}, "CC": {"count": 0.434, "share": 0.0399199026469471}}}}}, "positions": {"source": "lexique", "total_syllables": 268, "measures": ["types", "tokens", "form", "lemma"], "groups": ["Einsilber", "1. Silbe (Zweisilber)", "2. Silbe (Zweisilber)"], "data": {"types": {"Einsilber": {"CVv": {"count": 2, "share": 6.25}, "CVC": {"count": 10, "share": 31.25}, "CCVC": {"count": 5, "share": 15.625}, "VC": {"count": 2, "share": 6.25}, "CVCC": {"count": 5, "share": 15.625}, "CvV": {"count": 2, "share": 6.25}, "CṼCC": {"count": 3, "share": 9.375}, "CṼC": {"count": 2, "share": 6.25}, "CvVC": {"count": 1, "share": 3.125}}, "1. Silbe (Zweisilber)": {"CV": {"count": 46, "share": 52.27272727272727}, "CCV": {"count": 11, "share": 12.5}, "CCVC": {"count": 3, "share": 3.4090909090909087}, "CVC": {"count": 11, "share": 12.5}, "V": {"count": 5, "share": 5.681818181818182}, "Ṽ": {"count": 2, "share": 2.272727272727273}, "CṼ": {"count": 5, "share": 5.681818181818182}, "CCvV": {"count": 1, "share": 1.1363636363636365}, "CCṼ": {"count": 1, "share": 1.1363636363636365}, "VC": {"count": 3, "share": 3.4090909090909087}}, "2. Silbe (Zweisilber)": {"CvVC": {"count": 8, "share": 7.4074074074074066}, "CV": {"count": 36, "share": 33.33333333333333}, "CṼCC": {"count": 1, "share": 0.9259259259259258}, "CCV": {"count": 5, "share": 4.62962962962963}, "CVC": {"count": 28, "share": 25.925925925925924}, "CVCC": {"count": 5, "share": 4.62962962962963}, "CvV": {"count": 2, "share": 1.8518518518518516}, "CCVC": {"count": 6, "share": 5.555555555555555}, "CṼ": {"count": 9, "share": 8.333333333333332}, "vVC": {"count": 2, "share": 1.8518518518518516}, "CVv": {"count": 1, "share": 0.9259259259259258}, "CṼC": {"count": 1, "share": 0.9259259259259258}, "CCVv": {"count": 1, "share": 0.9259259259259258}, "CvṼ": {"count": 3, "share": 2.7777777777777777}}}, "tokens": {"Einsilber": {"CVv": {"count": 2, "share": 6.25}, "CVC": {"count": 10, "share": 31.25}, "CCVC": {"count": 5, "share": 15.625}, "VC": {"count": 2, "share": 6.25}, "CVCC": {"count": 5, "share": 15.625}, "CvV": {"count": 2, "share": 6.25}, "CṼCC": {"count": 3, "share": 9.375}, "CṼC": {"count": 2, "share": 6.25}, "CvVC": {"count": 1, "share": 3.125}}, "1. Silbe (Zweisilber)": {"CV": {"count": 64, "share": 54.23728813559322}, "CCV": {"count": 12, "share": 10.16949152542373}, "CCVC": {"count": 3, "share": 2.5423728813559325}, "CVC": {"count": 13, "share": 11.016949152542372}, "V": {"count": 11, "share": 9.322033898305085}, "Ṽ": {"count": 5, "share": 4.23728813559322}, "CṼ": {"count": 5, "share": 4.23728813559322}, "CCvV": {"count": 1, "share": 0.847457627118644}, "CCṼ": {"count": 1, "share": 0.847457627118644}, "VC": {"count": 3, "share": 2.5423728813559325}}, "2. Silbe (Zweisilber)": {"CvVC": {"count": 9, "share": 7.627118644067797}, "CV": {"count": 43, "share": 36.440677966101696}, "CṼCC": {"count": 1, "share": 0.847457627118644}, "CCV": {"count": 5, "share": 4.23728813559322}, "CVC": {"count": 29, "share": 24.576271186440678}, "CVCC": {"count": 5, "share": 4.23728813559322}, "CvV": {"count": 3, "share": 2.5423728813559325}, "CCVC": {"count": 6, "share": 5.084745762711865}, "CṼ": {"count": 9, "share": 7.627118644067797}, "vVC": {"count": 2, "share": 1.694915254237288}, "CVv": {"count": 1, "share": 0.847457627118644}, "CṼC": {"count": 1, "share": 0.847457627118644}, "CCVv": {"count": 1, "share": 0.847457627118644}, "CvṼ": {"count": 3, "share": 2.5423728813559325}}}, "form": {"Einsilber": {"CVv": {"count": 0.488, "share": 0.11908538519729618}, "CVC": {"count": 339.828, "share": 82.92735303448107}, "CCVC": {"count": 12.597, "share": 3.074013519119549}, "VC": {"count": 0.39499999999999996, "share": 0.09639083432977867}, "CVCC": {"count": 23.957, "share": 5.846165108958248}, "CvV": {"count": 30.193, "share": 7.367920154225335}, "CṼCC": {"count": 1.94, "share": 0.4734132116449889}, "CṼC": {"count": 0.031, "share": 0.007564850289172504}, "CvVC": {"count": 0.361, "share": 0.08809390175455721}}, "1. Silbe (Zweisilber)": {"CV": {"count": 457.13999999999976, "share": 84.91123271183228}, "CCV": {"count": 4.859000000000002, "share": 0.9025324402738624}, "CCVC": {"count": 0.13, "share": 0.024146782719819317}, "CVC": {"count": 31.082, "share": 5.773310003826339}, "V": {"count": 21.611, "share": 4.014124010446271}, "Ṽ": {"count": 17.477, "share": 3.2462563199560166}, "CṼ": {"count": 5.822, "share": 1.081404376882985}, "CCvV": {"count": 0.098, "share": 0.018202959281094562}, "CCṼ": {"count": 0.092, "share": 0.01708849238633367}, "VC": {"count": 0.063, "share": 0.01170190239498936}}, "2. Silbe (Zweisilber)": {"CvVC": {"count": 37.256, "share": 6.920096438535294}, "CV": {"count": 87.40399999999998, "share": 16.23481074494682}, "CṼCC": {"count": 1.589, "share": 0.2951479826291761}, "CCV": {"count": 49.24099999999999, "share": 9.146244060820173}, "CVC": {"count": 37.092, "share": 6.88963434341183}, "CVCC": {"count": 0.111, "share": 0.020617637553076492}, "CvV": {"count": 0.379, "share": 0.07039715885239631}, "CCVC": {"count": 0.19300000000000003, "share": 0.03584868511480868}, "CṼ": {"count": 323.924, "share": 60.16709573642116}, "vVC": {"count": 0.345, "share": 0.06408184644875126}, "CVv": {"count": 0.044, "share": 0.008172757228246535}, "CṼC": {"count": 0.111, "share": 0.020617637553076492}, "CCVv": {"count": 0.566, "share": 0.10513137707244408}, "CvṼ": {"count": 0.11900000000000001, "share": 0.02210359341275768}}}, "lemma": {"Einsilber": {"CVC": {"count": 332.43100000000004, "share": 99.82523204799813}, "CCVC": {"count": 0.24, "share": 0.07206925855747372}, "CṼCC": {"count": 0.28800000000000003, "share": 0.08648311026896849}, "CVCC": {"count": 0.054, "share": 0.016215583175431588}}, "1. Silbe (Zweisilber)": {"CCV": {"count": 0.22100000000000003, "share": 0.05860794203913208}, "CV": {"count": 353.616, "share": 93.77695037153723}, "CCVC": {"count": 0.076, "share": 0.020154767398072565}, "CVC": {"count": 0.027999999999999997, "share": 0.007425440620342524}, "V": {"count": 23.028000000000002, "share": 6.106894521615989}, "Ṽ": {"count": 0.003, "share": 0.0007955829236081278}, "CCvV": {"count": 0.101, "share": 0.02678462509480697}, "VC": {"count": 0.009000000000000001, "share": 0.0023867487708243832}}, "2. Silbe (Zweisilber)": {"CV": {"count": 26.272000000000002, "share": 6.967184856344242}, "CCV": {"count": 0.003, "share": 0.0007955829236081276}, "CVCC": {"count": 0.092, "share": 0.02439787632398258}, "CvVC": {"count": 0.031, "share": 0.008221023543950651}, "CVC": {"count": 37.150000000000006, "share": 9.851968537347314}, "CCVC": {"count": 0.139, "share": 0.03686200879384325}, "CṼ": {"count": 313.29400000000004, "share": 83.08378548962824}, "vVC": {"count": 0.101, "share": 0.026784625094806964}}}}}, "adjacency": {"source": "lexique", "measures": ["types", "tokens", "form", "lemma"], "inventory": ["b", "d", "f", "j", "k", "l", "n", "p", "s", "t", "v", "w", "z", "ɡ", "ɥ", "ʁ", "ʃ"], "data": {"types": {"p->j": {"count": 2, "permille": 40.0}, "t->ʃ": {"count": 1, "permille": 20.0}, "f->l": {"count": 1, "permille": 20.0}, "f->ʁ": {"count": 3, "permille": 60.0}, "ɡ->l": {"count": 3, "permille": 60.0}, "d->ʁ": {"count": 2, "permille": 40.0}, "n->j": {"count": 1, "permille": 20.0}, "k->ʁ": {"count": 1, "permille": 20.0}, "s->j": {"count": 1, "permille": 20.0}, "b->l": {"count": 1, "permille": 20.0}, "t->ʁ": {"count": 7, "permille": 140.0}, "k->l": {"count": 2, "permille": 40.0}, "p->ʁ": {"count": 2, "permille": 40.0}, "ɡ->ʁ": {"count": 2, "permille": 40.0}, "ʁ->j": {"count": 2, "permille": 40.0}, "v->ʁ": {"count": 1, "permille": 20.0}, "s->w": {"count": 2, "permille": 40.0}, "t->j": {"count": 1, "permille": 20.0}, "b->ʁ": {"count": 3, "permille": 60.0}, "ʁ->w": {"count": 2, "permille": 40.0}, "d->j": {"count": 1, "permille": 20.0}, "s->t": {"count": 2, "permille": 40.0}, "k->j": {"count": 1, "permille": 20.0}, "z->ɥ": {"count": 1, "permille": 20.0}, "p->l": {"count": 1, "permille": 20.0}, "s->k": {"count": 1, "permille": 20.0}, "s->ɥ": {"count": 1, "permille": 20.0}, "v->w": {"count": 1, "permille": 20.0}, "d->w": {"count": 1, "permille": 20.0}}, "tokens": {"p->j": {"count": 3, "permille": 56.60377358490566}, "t->ʃ": {"count": 1, "permille": 18.867924528301884}, "f->l": {"count": 1, "permille": 18.867924528301884}, "f->ʁ": {"count": 3, "permille": 56.60377358490566}, "ɡ->l": {"count": 3, "permille": 56.60377358490566}, "d->ʁ": {"count": 2, "permille": 37.73584905660377}, "n->j": {"count": 2, "permille": 37.73584905660377}, "k->ʁ": {"count": 2, "permille": 37.73584905660377}, "s->j": {"count": 1, "permille": 18.867924528301884}, "b->l": {"count": 1, "permille": 18.867924528301884}, "t->ʁ": {"count": 7, "permille": 132.0754716981132}, "k->l": {"count": 2, "permille": 37.73584905660377}, "p->ʁ": {"count": 2, "permille": 37.73584905660377}, "ɡ->ʁ": {"count": 2, "permille": 37.73584905660377}, "ʁ->j": {"count": 2, "permille": 37.73584905660377}, "v->ʁ": {"count": 1, "permille": 18.867924528301884}, "s->w": {"count": 2, "permille": 37.73584905660377}, "t->j": {"count": 1, "permille": 18.867924528301884}, "b->ʁ": {"count": 3, "permille": 56.60377358490566}, "ʁ->w": {"count": 2, "permille": 37.73584905660377}, "d->j": {"count": 1, "permille": 18.867924528301884}, "s->t": {"count": 2, "permille": 37.73584905660377}, "k->j": {"count": 1, "permille": 18.867924528301884}, "z->ɥ": {"count": 1, "permille": 18.867924528301884}, "p->l": {"count": 1, "permille": 18.867924528301884}, "s->k": {"count": 1, "permille": 18.867924528301884}, "s->ɥ": {"count": 1, "permille": 18.867924528301884}, "v->w": {"count": 1, "permille": 18.867924528301884}, "d->w": {"count": 1, "permille": 18.867924528301884}}, "form": {"p->j": {"count": 0.015, "permille": 0.11014671542494604}, "t->ʃ": {"count": 0.006, "permille": 0.04405868616997842}, "f->l": {"count": 0.054, "permille": 0.39652817552980574}, "f->ʁ": {"count": 8.901, "permille": 65.36106093316297}, "ɡ->l": {"count": 0.16499999999999998, "permille": 1.2116138696744063}, "d->ʁ": {"count": 48.266, "permille": 354.4227577800297}, "n->j": {"count": 18.87, "permille": 138.5645680045821}, "k->ʁ": {"count": 0.101, "permille": 0.74165455052797}, "s->j": {"count": 0.367, "permille": 2.694922970730346}, "b->l": {"count": 0.082, "permille": 0.6021353776563717}, "t->ʁ": {"count": 0.813, "permille": 5.969951976032075}, "k->l": {"count": 0.041, "permille": 0.30106768882818585}, "p->ʁ": {"count": 4.338, "permille": 31.854430100894394}, "ɡ->ʁ": {"count": 0.056999999999999995, "permille": 0.4185575186147949}, "ʁ->j": {"count": 2.262, "permille": 16.61012468608186}, "v->ʁ": {"count": 0.911, "permille": 6.689577183475056}, "s->w": {"count": 0.015, "permille": 0.11014671542494604}, "t->j": {"count": 0.627, "permille": 4.604132704762744}, "b->ʁ": {"count": 0.31, "permille": 2.2763654521155514}, "ʁ->w": {"count": 0.152, "permille": 1.1161533829727865}, "d->j": {"count": 0.361, "permille": 2.650864284560368}, "s->t": {"count": 0.035, "permille": 0.2570090026582075}, "k->j": {"count": 17.291, "permille": 126.96979042751613}, "z->ɥ": {"count": 0.396, "permille": 2.9078732872185755}, "p->l": {"count": 3.459, "permille": 25.39983257699256}, "s->k": {"count": 0.237, "permille": 1.7403181037141473}, "s->ɥ": {"count": 27.94, "permille": 205.16661526486615}, "v->w": {"count": 0.025, "permille": 0.18357785904157672}, "d->w": {"count": 0.085, "permille": 0.6241647207413609}}, "lemma": {"t->ʃ": {"count": 0.006, "permille": 6.578947368421052}, "f->ʁ": {"count": 0.24, "permille": 263.1578947368421}, "ɡ->l": {"count": 0.279, "permille": 305.92105263157896}, "d->ʁ": {"count": 0.003, "permille": 3.289473684210526}, "n->j": {"count": 0.009, "permille": 9.868421052631579}, "b->l": {"count": 0.136, "permille": 149.12280701754386}, "t->ʁ": {"count": 0.10700000000000001, "permille": 117.32456140350878}, "ʁ->w": {"count": 0.101, "permille": 110.74561403508771}, "k->ʁ": {"count": 0.006, "permille": 6.578947368421052}, "s->w": {"count": 0.022, "permille": 24.12280701754386}, "s->t": {"count": 0.003, "permille": 3.289473684210526}}}}, "dependency": {"source": "lexique", "measures": ["types", "tokens", "form", "lemma"], "data": {"types": {"CV->CvVC": {"count": 1, "permille": 8.474576271186441}, "CCV->CV": {"count": 1, "permille": 8.474576271186441}, "CCVC->CV": {"count": 1, "permille": 8.474576271186441}, "CV->CṼCC": {"count": 1, "permille": 8.474576271186441}, "CV->CV": {"count": 1, "permille": 8.474576271186441}, "CV->CCV": {"count": 1, "permille": 8.474576271186441}, "CV->CVC": {"count": 1, "permille": 8.474576271186441}, "CCVC->CVCC": {"count": 1, "permille": 8.474576271186441}, "CVC->CvVC": {"count": 1, "permille": 8.474576271186441}, "CV->CvV": {"count": 1, "permille": 8.474576271186441}, "V->CVC": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CVC": {"count": 1, "permille": 8.474576271186441}, "CV->CCVC": {"count": 1, "permille": 8.474576271186441}, "V->CV": {"count": 1, "permille": 8.474576271186441}, "CṼ->CV": {"count": 1, "permille": 8.474576271186441}, "CVC->CVC": {"count": 1, "permille": 8.474576271186441}, "CVC->CṼ": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CVCC": {"count": 1, "permille": 8.474576271186441}, "V->CCV": {"count": 1, "permille": 8.474576271186441}, "CṼ->CVC": {"count": 1, "permille": 8.474576271186441}, "V->CvVC": {"count": 1, "permille": 8.474576271186441}, "V->CCVC": {"count": 1, "permille": 8.474576271186441}, "CV->CṼ": {"count": 1, "permille": 8.474576271186441}, "CCvV->vVC": {"count": 1, "permille": 8.474576271186441}, "CV->CVv": {"count": 1, "permille": 8.474576271186441}, "CCṼ->CṼ": {"count": 1, "permille": 8.474576271186441}, "CV->CṼC": {"count": 1, "permille": 8.474576271186441}, "CVC->CVCC": {"count": 1, "permille": 8.474576271186441}, "CṼ->CCV": {"count": 1, "permille": 8.474576271186441}, "CV->CCVv": {"count": 1, "permille": 8.474576271186441}, "CVC->CCV": {"count": 1, "permille": 8.474576271186441}, "CVC->CV": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CvVC": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CCVC": {"count": 1, "permille": 8.474576271186441}, "CCV->vVC": {"count": 1, "permille": 8.474576271186441}, "CV->CvṼ": {"count": 1, "permille": 8.474576271186441}, "VC->CV": {"count": 1, "permille": 8.474576271186441}, "VC->CCVC": {"count": 1, "permille": 8.474576271186441}, "CCV->CVC": {"count": 1, "permille": 8.474576271186441}, "VC->CvVC": {"count": 1, "permille": 8.474576271186441}}, "tokens": {"CV->CvVC": {"count": 1, "permille": 8.474576271186441}, "CCV->CV": {"count": 1, "permille": 8.474576271186441}, "CCVC->CV": {"count": 1, "permille": 8.474576271186441}, "CV->CṼCC": {"count": 1, "permille": 8.474576271186441}, "CV->CV": {"count": 1, "permille": 8.474576271186441}, "CV->CCV": {"count": 1, "permille": 8.474576271186441}, "CV->CVC": {"count": 1, "permille": 8.474576271186441}, "CCVC->CVCC": {"count": 1, "permille": 8.474576271186441}, "CVC->CvVC": {"count": 1, "permille": 8.474576271186441}, "CV->CvV": {"count": 1, "permille": 8.474576271186441}, "V->CVC": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CVC": {"count": 1, "permille": 8.474576271186441}, "CV->CCVC": {"count": 1, "permille": 8.474576271186441}, "V->CV": {"count": 1, "permille": 8.474576271186441}, "CṼ->CV": {"count": 1, "permille": 8.474576271186441}, "CVC->CVC": {"count": 1, "permille": 8.474576271186441}, "CVC->CṼ": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CVCC": {"count": 1, "permille": 8.474576271186441}, "V->CCV": {"count": 1, "permille": 8.474576271186441}, "CṼ->CVC": {"count": 1, "permille": 8.474576271186441}, "V->CvVC": {"count": 1, "permille": 8.474576271186441}, "V->CCVC": {"count": 1, "permille": 8.474576271186441}, "CV->CṼ": {"count": 1, "permille": 8.474576271186441}, "CCvV->vVC": {"count": 1, "permille": 8.474576271186441}, "CV->CVv": {"count": 1, "permille": 8.474576271186441}, "CCṼ->CṼ": {"count": 1, "permille": 8.474576271186441}, "CV->CṼC": {"count": 1, "permille": 8.474576271186441}, "CVC->CVCC": {"count": 1, "permille": 8.474576271186441}, "CṼ->CCV": {"count": 1, "permille": 8.474576271186441}, "CV->CCVv": {"count": 1, "permille": 8.474576271186441}, "CVC->CCV": {"count": 1, "permille": 8.474576271186441}, "CVC->CV": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CvVC": {"count": 1, "permille": 8.474576271186441}, "Ṽ->CCVC": {"count": 1, "permille": 8.474576271186441}, "CCV->vVC": {"count": 1, "permille": 8.474576271186441}, "CV->CvṼ": {"count": 1, "permille": 8.474576271186441}, "VC->CV": {"count": 1, "permille": 8.474576271186441}, "VC->CCVC": {"count": 1, "permille": 8.474576271186441}, "CCV->CVC": {"count": 1, "permille": 8.474576271186441}, "VC->CvVC": {"count": 1, "permille": 8.474576271186441}}, "form": {"CV->CvVC": {"count": 0.009, "permille": 0.016717003421413367}, "CCV->CV": {"count": 0.009, "permille": 0.016717003421413367}, "CCVC->CV": {"count": 0.054, "permille": 0.1003020205284802}, "CV->CṼCC": {"count": 1.589, "permille": 2.95147982629176}, "CV->CV": {"count": 0.057, "permille": 0.10587435500228466}, "CV->CCV": {"count": 48.263, "permille": 89.64585956974148}, "CV->CVC": {"count": 7.703, "permille": 14.30789748390524}, "CCVC->CVCC": {"count": 0.003, "permille": 0.005572334473804455}, "CVC->CvVC": {"count": 18.861, "permille": 35.03326683680861}, "CV->CvV": {"count": 0.009, "permille": 0.016717003421413367}, "V->CVC": {"count": 0.022, "permille": 0.04086378614123267}, "Ṽ->CVC": {"count": 0.076, "permille": 0.14116580666971287}, "CV->CCVC": {"count": 0.051, "permille": 0.09472968605467574}, "V->CV": {"count": 0.013, "permille": 0.024146782719819307}, "CṼ->CV": {"count": 0.009, "permille": 0.016717003421413367}, "CVC->CVC": {"count": 0.009, "permille": 0.016717003421413367}, "CVC->CṼ": {"count": 0.019, "permille": 0.03529145166742822}, "Ṽ->CVCC": {"count": 0.003, "permille": 0.005572334473804455}, "V->CCV": {"count": 0.911, "permille": 1.692132235211953}, "CṼ->CVC": {"count": 0.832, "permille": 1.5453940940684356}, "V->CvVC": {"count": 0.006, "permille": 0.01114466894760891}, "V->CCVC": {"count": 0.038, "permille": 0.07058290333485644}, "CV->CṼ": {"count": 0.778, "permille": 1.4450920735399555}, "CCvV->vVC": {"count": 0.098, "permille": 0.18202959281094555}, "CV->CVv": {"count": 0.044, "permille": 0.08172757228246534}, "CCṼ->CṼ": {"count": 0.092, "permille": 0.17088492386333665}, "CV->CṼC": {"count": 0.111, "permille": 0.20617637553076484}, "CVC->CVCC": {"count": 0.019, "permille": 0.03529145166742822}, "CṼ->CCV": {"count": 0.032, "permille": 0.059438234387247525}, "CV->CCVv": {"count": 0.566, "permille": 1.0513137707244407}, "CVC->CCV": {"count": 0.032, "permille": 0.059438234387247525}, "CVC->CV": {"count": 0.038, "permille": 0.07058290333485644}, "Ṽ->CvVC": {"count": 17.291, "permille": 32.117078462184274}, "Ṽ->CCVC": {"count": 0.003, "permille": 0.005572334473804455}, "CCV->vVC": {"count": 0.247, "permille": 0.45878887167656685}, "CV->CvṼ": {"count": 0.085, "permille": 0.15788281009112623}, "VC->CV": {"count": 0.006, "permille": 0.01114466894760891}, "VC->CCVC": {"count": 0.003, "permille": 0.005572334473804455}, "CCV->CVC": {"count": 0.089, "permille": 0.16531258938953217}, "VC->CvVC": {"count": 0.054, "permille": 0.1003020205284802}}, "lemma": {"CCV->CV": {"count": 0.006, "permille": 0.01591165847216255}, "CV->CV": {"count": 0.133, "permille": 0.3527084294662699}, "CV->CCV": {"count": 0.003, "permille": 0.007955829236081275}, "CCVC->CVCC": {"count": 0.003, "permille": 0.007955829236081275}, "CVC->CvVC": {"count": 0.009, "permille": 0.023867487708243828}, "CV->CVC": {"count": 10.247, "permille": 27.174460727374942}, "V->CVC": {"count": 0.025, "permille": 0.06629857696734397}, "CV->CCVC": {"count": 0.136, "permille": 0.3606642587023512}, "V->CV": {"count": 0.013, "permille": 0.03447526002301886}, "Ṽ->CVCC": {"count": 0.003, "permille": 0.007955829236081275}, "CVC->CṼ": {"count": 0.006, "permille": 0.01591165847216255}, "CV->CṼ": {"count": 1.449, "permille": 3.8426655210272562}, "CCvV->vVC": {"count": 0.101, "permille": 0.26784625094806963}, "CVC->CVCC": {"count": 0.013, "permille": 0.03447526002301886}, "VC->CV": {"count": 0.006, "permille": 0.01591165847216255}, "CV->CvVC": {"count": 0.022, "permille": 0.05834274773126269}, "VC->CCVC": {"count": 0.003, "permille": 0.007955829236081275}, "CCV->CVC": {"count": 0.203, "permille": 0.538344444974833}}}}}};
 
+        const MEASURE_COLORS = { tokens: '#74c476', types: '#c7e9c0', form: '#238b45', lemma: '#00441b' };
+        const MEASURE_LABELS = { tokens: 'Tokens (unweighted)', types: 'Types', form: 'Word-form weighted', lemma: 'Lemma weighted' };
+        const SOURCE_LABELS = { lexique: 'Lexique', wikipron: 'WikiPron', rhapsodie: 'Rhapsodie' };
+        const SIDE_COLORS = { onset: '#238b45', coda: '#2171b5' };
         let currentData = {};
 
-        async function loadData() {
+        function populateSources() {
+            const select = document.getElementById('source-select');
+            const sources = Object.keys(window.SYLVIZ_DATA || {});
+            select.innerHTML = sources.map(source => `<option value="${source}">${SOURCE_LABELS[source] || source}</option>`).join('');
+        }
+
+        function populateMeasures() {
+            const source = document.getElementById('source-select').value;
+            const bundle = (window.SYLVIZ_DATA || {})[source] || {};
+            const measures = (bundle.margins && bundle.margins.measures) || [];
+            document.getElementById('measure-select').innerHTML = measures.map(measure =>
+                `<option value="${measure}">${MEASURE_LABELS[measure] || measure}</option>`).join('');
+        }
+
+        function sourceChanged() {
+            populateMeasures();
+            loadData();
+        }
+
+        function showError(message) {
+            document.querySelectorAll('.chart-container').forEach(element => {
+                element.innerHTML = `<div class="error">${message}</div>`;
+            });
+        }
+
+        function loadData() {
+            if (typeof d3 === 'undefined') {
+                showError('The D3 library could not be loaded.');
+                return;
+            }
             const source = document.getElementById('source-select').value;
             const measure = document.getElementById('measure-select').value;
-            
-            document.querySelectorAll('.chart-container').forEach(el => {
-                el.innerHTML = '<div class="loading">Daten werden geladen...</div>';
-            });
-            
-            try {
-                const [margins, positions, adjacency, dependency] = await Promise.all([
-                    fetch(`data/margins_${source}.json`).then(r => r.json()),
-                    fetch(`data/positions_${source}.json`).then(r => r.json()),
-                    fetch(`data/adjacency_${source}.json`).then(r => r.json()),
-                    fetch(`data/dependency_${source}.json`).then(r => r.json())
-                ]);
-                
-                currentData = { margins, positions, adjacency, dependency, source, measure };
-                
-                updateStats();
-                renderMargins();
-                renderPositions();
-                renderAdjacency();
-                renderDependency();
-            } catch (err) {
-                console.error('Error loading data:', err);
-                document.querySelectorAll('.chart-container').forEach(el => {
-                    el.innerHTML = '<div class="error">Fehler beim Laden der Daten. Bitte stellen Sie sicher, dass die JSON-Dateien exportiert wurden.</div>';
-                });
+            const selected = (window.SYLVIZ_DATA || {})[source];
+            if (!selected) {
+                showError('No compiled sample data is available for this source.');
+                return;
             }
+            currentData = { ...selected, source, measure };
+            document.getElementById('dataset-label').textContent = `Compiled sample: ${SOURCE_LABELS[source] || source}`;
+            updateStats();
+            renderMargins();
+            renderPositions();
+            renderAdjacency();
+            renderDependency();
         }
 
         function updateStats() {
             const { margins } = currentData;
-            document.getElementById('stat-syllables').textContent = 
-                margins.total_syllables.toLocaleString('de-DE');
+            document.getElementById('stat-syllables').textContent = (margins.total_syllables || 0).toLocaleString('de-DE');
             const structures = new Set();
-            Object.values(margins.data.onset).forEach(m => {
-                Object.keys(m).forEach(k => structures.add(k));
-            });
+            Object.values(margins.data.onset || {}).forEach(measure => Object.keys(measure).forEach(key => structures.add(key)));
             document.getElementById('stat-structures').textContent = structures.size;
             document.getElementById('stat-measures').textContent = margins.measures.length;
         }
@@ -235,118 +147,67 @@
             const { margins, measure } = currentData;
             const container = document.getElementById('margins-chart');
             container.innerHTML = '';
-            
-            // Legend
-            const legend = document.getElementById('margins-legend');
-            legend.innerHTML = margins.measures.map(m => `
-                <div class="legend-item">
-                    <div class="legend-color" style="background: ${MEASURE_COLORS[m]}"></div>
-                    <span>${MEASURE_LABELS[m]}</span>
-                </div>
-            `).join('');
-            
+            document.getElementById('margins-legend').innerHTML = margins.measures.map(item =>
+                `<div class="legend-item"><div class="legend-color" style="background: ${MEASURE_COLORS[item]}"></div><span>${MEASURE_LABELS[item]}</span></div>`).join('');
             const sides = ['onset', 'coda'];
             const sideNames = { onset: 'Anlaut', coda: 'Auslaut' };
-            
             sides.forEach(side => {
                 const section = document.createElement('div');
                 section.style.marginBottom = '30px';
                 section.innerHTML = `<h3 style="color: ${SIDE_COLORS[side]}; margin-bottom: 10px;">${sideNames[side]}</h3>`;
-                
                 const chart = document.createElement('div');
                 chart.className = 'chart-container';
                 section.appendChild(chart);
                 container.appendChild(section);
-                
-                const data = margins.data[side][measure] || {};
+                const data = (margins.data[side] || {})[measure] || {};
                 const entries = Object.entries(data).sort((a, b) => b[1].share - a[1].share);
-                
-                if (entries.length === 0) {
-                    chart.innerHTML = '<div class="loading">Keine Daten für dieses Maß</div>';
+                if (!entries.length) {
+                    chart.innerHTML = '<div class="loading">No data for this measure</div>';
                     return;
                 }
-                
-                renderBarChart(chart, entries, SIDE_COLORS[side], sideNames[side]);
+                renderBarChart(chart, entries, SIDE_COLORS[side]);
             });
         }
 
-        function renderBarChart(container, entries, color, label) {
-            const width = Math.max(600, entries.length * 60);
+        function renderBarChart(container, entries, color, valueKey = 'share', unit = '%') {
+            const width = Math.max(640, entries.length * 70);
             const height = 400;
-            const margin = { top: 20, right: 20, bottom: 80, left: 60 };
-            
-            const svg = d3.select(container).append('svg')
-                .attr('width', width)
-                .attr('height', height);
-            
-            const x = d3.scaleBand()
-                .domain(entries.map(d => d[0]))
-                .range([margin.left, width - margin.right])
-                .padding(0.2);
-            
-            const maxShare = d3.max(entries, d => d[1].share) || 1;
-            const y = d3.scaleLinear()
-                .domain([0, maxShare * 1.1])
-                .range([height - margin.bottom, margin.top]);
-            
-            svg.append('g')
-                .attr('transform', `translate(0,${height - margin.bottom})`)
-                .call(d3.axisBottom(x))
-                .selectAll('text')
-                .attr('transform', 'rotate(-45)')
-                .style('text-anchor', 'end');
-            
-            svg.append('g')
-                .attr('transform', `translate(${margin.left},0)`)
-                .call(d3.axisLeft(y));
-            
-            svg.selectAll('.bar')
-                .data(entries)
-                .enter().append('rect')
+            const margin = { top: 20, right: 20, bottom: 90, left: 60 };
+            const svg = d3.select(container).append('svg').attr('width', width).attr('height', height);
+            const x = d3.scaleBand().domain(entries.map(entry => entry[0])).range([margin.left, width - margin.right]).padding(0.2);
+            const maxValue = d3.max(entries, entry => entry[1][valueKey]) || 1;
+            const y = d3.scaleLinear().domain([0, maxValue * 1.1]).range([height - margin.bottom, margin.top]);
+            svg.append('g').attr('transform', `translate(0,${height - margin.bottom})`).call(d3.axisBottom(x))
+                .selectAll('text').attr('transform', 'rotate(-45)').style('text-anchor', 'end');
+            svg.append('g').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y));
+            svg.selectAll('.bar').data(entries).enter().append('rect')
                 .attr('class', 'bar')
-                .attr('x', d => x(d[0]))
-                .attr('y', d => y(d[1].share))
+                .attr('x', entry => x(entry[0]))
+                .attr('y', entry => y(entry[1][valueKey]))
                 .attr('width', x.bandwidth())
-                .attr('height', d => height - margin.bottom - y(d[1].share))
+                .attr('height', entry => height - margin.bottom - y(entry[1][valueKey]))
                 .attr('fill', color)
                 .attr('opacity', 0.8)
-                .on('mouseover', function(event, d) {
+                .on('mouseover', function(event, entry) {
                     d3.select(this).attr('opacity', 1);
-                    const tooltip = d3.select('body').append('div')
-                        .attr('class', 'tooltip')
-                        .style('position', 'absolute')
-                        .style('background', 'rgba(0,0,0,0.8)')
-                        .style('color', 'white')
-                        .style('padding', '8px')
-                        .style('border-radius', '4px')
-                        .style('font-size', '12px')
-                        .style('pointer-events', 'none')
-                        .style('left', (event.pageX + 10) + 'px')
-                        .style('top', (event.pageY - 28) + 'px');
-                    tooltip.html(`<strong>${d[0]}</strong><br>${d[1].share.toFixed(2)}%<br>n=${d[1].count}`);
+                    const tooltip = d3.select('body').append('div').attr('class', 'tooltip')
+                        .style('left', (event.pageX + 10) + 'px').style('top', (event.pageY - 28) + 'px');
+                    tooltip.html(`<strong>${entry[0]}</strong><br>${entry[1][valueKey].toFixed(2)}${unit}<br>n=${entry[1].count}`);
                 })
                 .on('mouseout', function() {
                     d3.select(this).attr('opacity', 0.8);
                     d3.selectAll('.tooltip').remove();
                 });
-            
-            svg.append('text')
-                .attr('transform', 'rotate(-90)')
-                .attr('x', -(height / 2))
-                .attr('y', 15)
-                .attr('text-anchor', 'middle')
-                .text('% aller Silben');
+            svg.append('text').attr('transform', 'rotate(-90)').attr('x', -(height / 2)).attr('y', 15)
+                .attr('text-anchor', 'middle').text(unit === '%' ? '% aller Silben' : '‰ aller Bigramme');
         }
 
         function renderPositions() {
             const { positions, measure } = currentData;
             const container = document.getElementById('positions-chart');
             container.innerHTML = '';
-            
             const data = positions.data[measure] || {};
-            const groups = positions.groups;
-            
-            groups.forEach(group => {
+            positions.groups.forEach(group => {
                 const section = document.createElement('div');
                 section.style.marginBottom = '20px';
                 section.innerHTML = `<h4 style="margin-bottom: 10px;">${group}</h4>`;
@@ -354,55 +215,40 @@
                 chart.className = 'chart-container';
                 section.appendChild(chart);
                 container.appendChild(section);
-                
-                const groupData = data[group] || {};
-                const entries = Object.entries(groupData).sort((a, b) => b[1].share - a[1].share);
-                
-                if (entries.length === 0) {
-                    chart.innerHTML = '<div class="loading">Keine Daten</div>';
+                const entries = Object.entries(data[group] || {}).sort((a, b) => b[1].share - a[1].share);
+                if (!entries.length) {
+                    chart.innerHTML = '<div class="loading">No data</div>';
                     return;
                 }
-                
-                renderBarChart(chart, entries, MEASURE_COLORS[measure] || '#667eea', group);
+                renderBarChart(chart, entries, MEASURE_COLORS[measure] || '#667eea');
             });
         }
 
-        function renderAdjacency() {
-            const { adjacency, measure } = currentData;
-            const container = document.getElementById('adjacency-chart');
+        function renderPermille(containerId, plotData, measure) {
+            const container = document.getElementById(containerId);
             container.innerHTML = '';
-            
-            const data = adjacency.data[measure] || {};
+            const data = plotData.data[measure] || {};
             const entries = Object.entries(data).sort((a, b) => b[1].permille - a[1].permille).slice(0, 50);
-            
-            if (entries.length === 0) {
-                container.innerHTML = '<div class="loading">Keine Daten</div>';
+            if (!entries.length) {
+                container.innerHTML = '<div class="loading">No data</div>';
                 return;
             }
-            
-            renderBarChart(container, entries.map(e => [e[0], { share: e[1].permille / 10, count: e[1].count }]), 
-                          MEASURE_COLORS[measure] || '#667eea', 'Permille');
+            renderBarChart(container, entries, MEASURE_COLORS[measure] || '#667eea', 'permille', '‰');
+        }
+
+        function renderAdjacency() {
+            renderPermille('adjacency-chart', currentData.adjacency, currentData.measure);
         }
 
         function renderDependency() {
-            const { dependency, measure } = currentData;
-            const container = document.getElementById('dependency-chart');
-            container.innerHTML = '';
-            
-            const data = dependency.data[measure] || {};
-            const entries = Object.entries(data).sort((a, b) => b[1].permille - a[1].permille).slice(0, 50);
-            
-            if (entries.length === 0) {
-                container.innerHTML = '<div class="loading">Keine Daten</div>';
-                return;
-            }
-            
-            renderBarChart(container, entries.map(e => [e[0], { share: e[1].permille / 10, count: e[1].count }]), 
-                          MEASURE_COLORS[measure] || '#667eea', 'Permille');
+            renderPermille('dependency-chart', currentData.dependency, currentData.measure);
         }
 
-        // Load data on page load
-        window.addEventListener('load', loadData);
+        window.addEventListener('load', () => {
+            populateSources();
+            populateMeasures();
+            loadData();
+        });
     </script>
 </body>
 </html>
