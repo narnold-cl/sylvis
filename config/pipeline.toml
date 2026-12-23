@@ -1,0 +1,52 @@
+# Command line arguments override everything in this file.
+source = "lexique"
+cache_dir = ".cache"
+log_dir = "logs"
+
+[sources]
+lexique = "data/Lexique4.1/Lexique4.1.tsv"
+wikipron = "data/fr.tsv"
+rhapsodie = "data/rhapsodie"          # folder with *.TextGrid
+
+[sample]                              # used with --sample
+lexique = "data/sample/lexique_sample.tsv"
+wikipron = "data/sample/fr.tsv.sample"
+rhapsodie = "data/sample/rhapsodie"   # `make fetch-rhapsodie-sample`
+
+[options]
+lemma_mode = "lemma-rows"             # or "repeat": every form gets its lemma frequency
+
+[filters]                             # see `make help`
+multiword = true
+not_one_vowel = true
+zero_frequency = false
+syllable_count_mismatch = false       # false = only log
+cv_mismatch = false
+ipa_mismatch = false
+resyllabify_undotted = true           # WikiPron only
+disfluency = false                    # Rhapsodie only
+
+[defaults]
+ref = "types"
+symbol = "C"
+max_syl = 2
+
+[ref]                                 # per plot, overrides [defaults] ref
+margins = ["tokens", "types"]         # one set of figures per sorting
+adjacency = ["tokens", "types"]
+positions = ["types", "tokens", "form"]
+
+[panels.positions]                    # "a+b" = subdivided panel
+lexique = "types+tokens,form"
+
+[panels.adjacency]
+lexique = "types,tokens,form"
+
+[measures]                            # panels for --measures auto
+lexique = "types,form"
+wikipron = "types,tokens"
+rhapsodie = "types,tokens"
+
+[compare]
+series = ["lexique:types", "lexique:tokens", "lexique:form", "lexique:form:d1", "lexique:form:d4",
+          "rhapsodie:tokens"]
