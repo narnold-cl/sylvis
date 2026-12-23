@@ -5,7 +5,7 @@ from pathlib import Path
 
 from sylviz import phonology as ph
 from sylviz.filters import FilterLog
-from sylviz.model import Syllable, totals
+from sylviz.model import Syllable, SyllableSet, totals
 from sylviz.plots.base import Selection
 from sylviz.plots.bars import nasals
 from sylviz.sources import lexique, rhapsodie
@@ -44,6 +44,12 @@ class Pipeline(unittest.TestCase):
         twice = [(s, 5), (s._replace(index=2), 7)]
         self.assertEqual(totals(twice, lambda x: "k", "types")["k"], 1)
         self.assertEqual(totals(twice, lambda x: "k", "tokens")["k"], 12)
+
+    def test_word_records(self):
+        data = SyllableSet("x", ("tokens",))
+        syllable = Syllable(("t",), "a", (), 1, 1)
+        data.add([syllable], {"tokens": 1})
+        self.assertEqual(data.words, [((syllable,), {"tokens": 1})])
 
     def test_textgrid_encodings_and_liaison(self):
         with tempfile.TemporaryDirectory() as d:
