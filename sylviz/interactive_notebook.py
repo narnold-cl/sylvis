@@ -24,13 +24,14 @@ def _():
         sys.path.insert(0, str(ROOT))
 
     from sylviz import cache
+    from sylviz import phonology as ph
     from sylviz.plots.base import Selection
 
-    return Path, Selection, cache, mo, pl, px, tomllib, ROOT
+    return Path, Selection, cache, mo, ph, pl, px, tomllib, ROOT
 
 
 @app.cell
-def _(Path, Selection, cache, pl, px, tomllib, ROOT):
+def _(Path, Selection, cache, ph, pl, px, tomllib, ROOT):
     def load_source(source, sample):
         with open(ROOT / "config" / "pipeline.toml", "rb") as handle:
             config = tomllib.load(handle)
@@ -71,7 +72,13 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
             return "2. Silbe (Zweisilber)"
         return "andere"
 
-    def make_frame(selection, measure, scheme):
+    def structure_key(selection, syllable, nasal_merge):
+        onset, nucleus, coda = selection.classes(syllable)
+        if nasal_merge:
+            nucleus = nucleus.replace(ph.NASAL_MARK, "")
+        return "".join((onset, nucleus, coda))
+
+    def make_frame(selection, measure, scheme, nasal_merge):
         rows = []
         seen = set()
         for syllable, weight in selection.items(measure):
@@ -84,7 +91,7 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
             rows.append({
                 "onset": onset or "∅",
                 "coda": coda or "∅",
-                "structure": "".join((onset, nucleus, coda)),
+                "structure": structure_key(selection, syllable, nasal_merge),
                 "position": position_group(syllable, scheme),
                 "weight": float(weight),
                 "onset_length": len(syllable.onset),
@@ -172,7 +179,7 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
             return counts
         return counts.group_by(["first", "second"]).agg(pl.col("weight").sum())
 
-    def dependency_counts(selection, measure):
+    def dependency_counts(selection, measure, nasal_merge):
         schema = {"first": pl.String, "second": pl.String, "weight": pl.Float64}
         if selection.max_syl and selection.max_syl < 2:
             return pl.DataFrame(schema=schema)
@@ -190,8 +197,8 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
                 seen.add((first.form, second.form))
                 weight = 1.0
             rows.append({
-                "first": "".join(selection.classes(first)),
-                "second": "".join(selection.classes(second)),
+                "first": structure_key(selection, first, nasal_merge),
+                "second": structure_key(selection, second, nasal_merge),
                 "weight": float(weight),
             })
         counts = pl.DataFrame(rows, schema=schema)
@@ -199,7 +206,7 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
             return counts
         return counts.group_by(["first", "second"]).agg(pl.col("weight").sum())
 
-    def word_presence_matrix(selection, measure, weighted):
+    def word_presence_matrix(selection, measure, weighted, nasal_merge, order):
         word_rows = []
         presence_rows = []
         weight_measure = measure if weighted and measure != "types" else "tokens"
@@ -211,7 +218,7 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
                 continue
             length = len(syllables)
             word_rows.append({"length": length, "weight": weight})
-            structures = {"".join(selection.classes(syllable)) for syllable in syllables}
+            structures = {structure_key(selection, syllable, nasal_merge) for syllable in syllables}
             for structure in structures:
                 presence_rows.append({
                     "structure": structure,
@@ -230,7 +237,7 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
             },
         )
         if words.is_empty() or presence.is_empty():
-            return None, [], [], 0, 0.0
+            return None, [], [], 0, 0.0, {}
         totals = words.group_by("length").agg(pl.col("weight").sum().alias("total"))
         counts = presence.group_by(["structure", "length"]).agg(pl.col("weight").sum())
         counts = counts.join(totals, on="length", how="left")
@@ -246,7 +253,17 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
             (row["structure"], "alle"): row["percent"]
             for row in all_counts.to_dicts()
         })
-        structures = sorted({key[0] for key in values})
+        structures = list({key[0] for key in values})
+        accumulated = {row["structure"]: row["weight"] for row in all_counts.to_dicts()}
+        lengths = {structure: len(ph.segment(ph.nfd(structure))) for structure in structures}
+        if order == "segment_length":
+            structures.sort(key=lambda structure: (lengths[structure], structure))
+        else:
+            structures.sort(key=lambda structure: (-accumulated[structure], structure))
+        row_meta = {
+            structure: {"length": lengths[structure], "count": accumulated[structure]}
+            for structure in structures
+        }
         max_length = words["length"].max()
         columns = [str(index) for index in range(1, max_length + 1)] + ["alle"]
         matrix = pl.DataFrame({
@@ -256,9 +273,9 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
                 for column in columns
             },
         })
-        return matrix, structures, columns, words.height, total_weight
+        return matrix, structures, columns, words.height, total_weight, row_meta
 
-    def word_heatmap_figure(matrix, structures, columns, title, unit):
+    def word_heatmap_figure(matrix, structures, columns, title, unit, row_meta=None, group_by_length=False):
         if matrix is None:
             return None
         fig = px.imshow(
@@ -275,6 +292,17 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
         fig.update_traces(
             hovertemplate="Struktur: %{y}<br>Wortlänge: %{x}<br>Anteil: %{z:.2f}<extra></extra>"
         )
+        if group_by_length and row_meta:
+            for index in range(1, len(structures)):
+                if row_meta[structures[index]]["length"] != row_meta[structures[index - 1]]["length"]:
+                    fig.add_shape(
+                        type="line",
+                        x0=-0.5,
+                        x1=len(columns) - 0.5,
+                        y0=index - 0.5,
+                        y1=index - 0.5,
+                        line={"color": "black", "width": 1},
+                    )
         return fig
 
     def heatmap_matrix(counts, scale):
@@ -335,6 +363,7 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
         margin_table,
         position_group,
         position_table,
+        structure_key,
         word_heatmap_figure,
         word_presence_matrix,
     )
@@ -356,6 +385,8 @@ def _(mo):
     bigrams_ui = mo.ui.dropdown(["sliding", "exact"], value="sliding", label="Bigram mode")
     values_ui = mo.ui.dropdown(["permille", "count"], value="permille", label="Heatmap values")
     word_weight_ui = mo.ui.checkbox(value=False, label="Weight word heatmap by selected measure")
+    word_order_ui = mo.ui.dropdown(["segment_length", "accumulated"], value="segment_length", label="Word heatmap rows")
+    nasal_merge_ui = mo.ui.checkbox(value=True, label="Nasal merge (V/Ṽ)")
     mo.vstack([
         mo.md("## Sylviz interactive notebook"),
         mo.hstack([source_ui, sample_ui, measure_ui]),
@@ -378,6 +409,8 @@ def _(mo):
         sample_ui,
         values_ui,
         word_weight_ui,
+        word_order_ui,
+        nasal_merge_ui,
     )
 
 
@@ -393,7 +426,7 @@ def _(load_source, sample_ui, source_ui):
 
 
 @app.cell
-def _(Selection, data, data_error, glides_ui, make_frame, measure_ui, max_syl_ui, band_ui, scheme_ui, semivowel_ui):
+def _(Selection, data, data_error, glides_ui, make_frame, measure_ui, max_syl_ui, band_ui, scheme_ui, semivowel_ui, nasal_merge_ui):
     if data is None:
         frame = None
         selection = None
@@ -410,7 +443,7 @@ def _(Selection, data, data_error, glides_ui, make_frame, measure_ui, max_syl_ui
             glides=glides_ui.value,
             semivowel=semivowel_ui.value,
         )
-        frame = make_frame(selection, measure_ui.value, scheme_ui.value)
+        frame = make_frame(selection, measure_ui.value, scheme_ui.value, nasal_merge_ui.value)
         frame_error = None
     return frame, frame_error, selection
 
@@ -451,7 +484,7 @@ def _(bar_figure, by_length_ui, frame, format_count, margin_table, min_share_ui,
 
 
 @app.cell
-def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, word_weight_ui, adjacency_counts, dependency_counts, format_count, heatmap_figure, heatmap_matrix, word_presence_matrix, word_heatmap_figure):
+def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, word_weight_ui, word_order_ui, nasal_merge_ui, adjacency_counts, dependency_counts, format_count, heatmap_figure, heatmap_matrix, word_presence_matrix, word_heatmap_figure):
     if frame is None:
         adjacency_fig = None
         dependency_fig = None
@@ -472,7 +505,7 @@ def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, word_weigh
             unit,
             diagonal=True,
         )
-        dep_counts = dependency_counts(selection, measure_ui.value)
+        dep_counts = dependency_counts(selection, measure_ui.value, nasal_merge_ui.value)
         dep_matrix, dep_labels = heatmap_matrix(dep_counts, scale)
         dep_total = dep_counts["weight"].sum() or 0
         dependency_fig = heatmap_figure(
@@ -483,8 +516,12 @@ def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, word_weigh
             unit,
         )
         word_selection = type(selection)(**{**selection.__dict__, "band": 0, "max_syl": 0})
-        word_matrix, word_structures, word_columns, word_count, word_weight = word_presence_matrix(
-            word_selection, measure_ui.value, word_weight_ui.value
+        word_matrix, word_structures, word_columns, word_count, word_weight, row_meta = word_presence_matrix(
+            word_selection,
+            measure_ui.value,
+            word_weight_ui.value,
+            nasal_merge_ui.value,
+            word_order_ui.value,
         )
         word_measure = "tokens" if measure_ui.value == "types" else measure_ui.value
         if word_weight_ui.value:
@@ -493,14 +530,25 @@ def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, word_weigh
         else:
             word_title = f"Wortvorkommen — n={word_count} Wort-Einträge, alle Längen"
             word_unit = "% der Wörter"
+        order_title = (
+            "gruppiert nach Segmentlänge"
+            if word_order_ui.value == "segment_length"
+            else "sortiert nach akkumulierten Anzahlen"
+        )
         word_fig = word_heatmap_figure(
-            word_matrix, word_structures, word_columns, word_title, word_unit
+            word_matrix,
+            word_structures,
+            word_columns,
+            f"{word_title} — {order_title}",
+            word_unit,
+            row_meta=row_meta,
+            group_by_length=word_order_ui.value == "segment_length",
         )
     return adjacency_fig, dependency_fig, word_fig
 
 
 @app.cell
-def _(mo, adjacency_fig, data_error, dependency_fig, frame_error, margin_coda_fig, margin_onset_fig, position_all_fig, position_within_fig, summary, word_fig):
+def _(mo, adjacency_fig, data_error, dependency_fig, frame_error, margin_coda_fig, margin_onset_fig, position_all_fig, position_within_fig, summary, word_fig, word_order_ui, nasal_merge_ui):
     if data_error or frame_error:
         output = mo.md(f"**Error:** {data_error or frame_error}")
     elif summary is None:
@@ -522,6 +570,7 @@ def _(mo, adjacency_fig, data_error, dependency_fig, frame_error, margin_coda_fi
             mo.ui.plotly(dependency_fig) if dependency_fig else mo.md("No data"),
             mo.md("#### Wortvorkommen (Heatmap)"),
             mo.ui.plotly(word_fig) if word_fig else mo.md("No data"),
+            mo.hstack([word_order_ui, nasal_merge_ui]),
         ])
     output
     return
