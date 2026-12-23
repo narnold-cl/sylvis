@@ -8,6 +8,8 @@ SRC     := $(strip $(SOURCE))
 FLAGS   := --source $(SRC) $(if $(SAMPLE),--sample) $(ARGS)
 RUN     := $(PY) -m sylviz
 PLOT     = $(RUN) $(1) $(FLAGS) --out $(OUT)
+PREF_OUT ?= $(OUT)/.preferred
+PREFERRED_PLOT = $(RUN) $(1) $(FLAGS) --out $(PREF_OUT)
 # only Lexique has frequency weights; elsewhere tokens stand in for them
 FREQ    := $(if $(filter lexique,$(SRC)),form,tokens)
 
@@ -16,7 +18,7 @@ FREQ    := $(if $(filter lexique,$(SRC)),form,tokens)
 
 help:
 	@echo 'make load        parse + cache + filter report (log: logs/rejected_SOURCE.tsv)'
-	@echo 'make preferred   the recommended figures'
+	@echo 'make preferred   recommended figures + symlinks in OUT/pref/'
 	@echo 'make all         every plot family         make all-sources  for all three backends'
 	@echo 'make margins | positions | nasals | adjacency | dependency | compare'
 	@echo 'make sample      all, on the tiny sample data'
@@ -35,10 +37,22 @@ load:
 
 # ---------------------------------------------------------------- recommended
 preferred:
-	$(call PLOT,adjacency) --margin onset coda --order sonority          # * preferred figure
-	$(call PLOT,margins) --sort onset
-	$(call PLOT,positions)
-	$(call PLOT,nasals)
+	$(call PREFERRED_PLOT,adjacency) --margin onset coda --order sonority          # * preferred figure
+	$(call PREFERRED_PLOT,margins) --sort onset
+	$(call PREFERRED_PLOT,positions) --total-share no
+	$(call PREFERRED_PLOT,positions) --total-share yes
+	$(call PREFERRED_PLOT,nasals)
+	@mkdir -p $(OUT)/pref
+	@if [ -d "$(PREF_OUT)" ]; then \
+		find "$(PREF_OUT)" -type f | while IFS= read -r file; do \
+			rel=$${file#$(PREF_OUT)/}; \
+			dest="$(OUT)/$$rel"; \
+			mkdir -p "$$(dirname "$$dest")"; \
+			mv "$$file" "$$dest"; \
+			ln -sfn "../$$rel" "$(OUT)/pref/$$(basename "$$file")"; \
+		done; \
+	fi
+	@rm -rf $(PREF_OUT)
 
 # ---------------------------------------------------------------- families
 margins:                     # sorted by tokens (config [ref])

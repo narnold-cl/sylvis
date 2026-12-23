@@ -16,6 +16,15 @@ def _common_rows(table, min_share):
     return table[table.max(axis=1) >= max(min_share, 1e-9)]
 
 
+def _measure_total(items, measure):
+    """Denominator used by shares(), including distinct types."""
+    return totals(items, lambda _: "all", measure)["all"]
+
+
+def _format_total(value):
+    return f"{value:,.2f}".rstrip("0").rstrip(".")
+
+
 def margins(sel, measures, ref, sort="onset", by_length=True, mirrormerge=False,
             mirror=False, empty=True, min_share=0.1, left_labels=True):
     """Onset and coda structures (e.g. C, Cv); one bar per weighting."""
@@ -61,12 +70,12 @@ def margins(sel, measures, ref, sort="onset", by_length=True, mirrormerge=False,
     shown = [m for m in ("tokens", "form", "lemma", "types") if m in measures]
     fig, axes = base.bar_figure(len(table), len(shown), 2)
     # total syllable count for the x-axis label
-    total_syl = sum(w for _, w in sel.items(ref))
+    total_syl = _measure_total(sel.items(ref), ref)
     for ax, side in zip(axes, ("onset", "coda")):
         frame = table[side][shown].rename(columns=base.MEASURE_TEXT)
         base.barh(ax, frame, [base.SHADES[side][m] for m in shown])
         side_name = "Anlaut" if side == "onset" else "Auslaut"
-        ax.set_xlabel(f"{side_name}: % aller Silben (n={total_syl:,})")
+        ax.set_xlabel(f"{side_name}: % aller Silben (n={_format_total(total_syl)})")
         if by_length:
             _length_strips(ax, order.length.tolist(), strip=side == "coda")
     base.label_only(axes, 1, left_labels)
@@ -131,15 +140,17 @@ def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
             return o + n + c
         return f
 
+    totals_by_measure = {}
+
     def table_for(m):
         items = sel.items(m, max_syl)
+        totals_by_measure[m] = _measure_total(items, m)
         out = {}
         for name, (test, _) in groups.items():
             chosen = [(s, w) for s, w in items if test(s)]
             if total_share:
-                # percentage of ALL syllables, not just within the group
-                total = sum(w for _, w in items)
                 counts = totals(chosen, key(test), m)
+                total = totals_by_measure[m]
                 out[name] = {k: v / total * 100 if total else 0 for k, v in counts.items()}
             else:
                 out[name] = base.shares(chosen, key(test), m)
@@ -167,6 +178,12 @@ def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
     fig.set_size_inches(10 * len(panels), max(6, len(order) * (.2 + .055 * series) + 2))
     mirrored = len(panels) == 2
     height = .84 / series
+
+    def total_label(panel):
+        if len(panel) == 1:
+            return f"n={_format_total(totals_by_measure[panel[0]])}"
+        return "; ".join(f"n={_format_total(totals_by_measure[m])} {m}" for m in panel)
+
     for i, (ax, panel) in enumerate(zip(axes, panels)):
         n = len(groups) * len(panel)
         slot = .84 / n
@@ -183,7 +200,7 @@ def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
         ax.grid(False, axis="y")
         ax.margins(x=.08)
         ax.set_xlim(left=0)
-        ax.set_xlabel("% aller Silben" if total_share else "% innerhalb der Gruppe")
+        ax.set_xlabel(f"% aller Silben ({total_label(panel)})" if total_share else "% innerhalb der Gruppe")
         left = mirrored and i == 0
         if left:
             ax.invert_xaxis()
