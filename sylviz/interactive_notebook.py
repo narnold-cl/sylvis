@@ -199,6 +199,84 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
             return counts
         return counts.group_by(["first", "second"]).agg(pl.col("weight").sum())
 
+    def word_presence_matrix(selection, measure, weighted):
+        word_rows = []
+        presence_rows = []
+        weight_measure = measure if weighted and measure != "types" else "tokens"
+        for word_index, (syllables, weights) in enumerate(selection.data.words):
+            if not syllables:
+                continue
+            weight = float(weights.get(weight_measure, 0.0))
+            if weight <= 0:
+                continue
+            length = len(syllables)
+            word_rows.append({"length": length, "weight": weight})
+            structures = {"".join(selection.classes(syllable)) for syllable in syllables}
+            for structure in structures:
+                presence_rows.append({
+                    "structure": structure,
+                    "length": length,
+                    "weight": weight,
+                    "word": word_index,
+                })
+        words = pl.DataFrame(word_rows, schema={"length": pl.Int64, "weight": pl.Float64})
+        presence = pl.DataFrame(
+            presence_rows,
+            schema={
+                "structure": pl.String,
+                "length": pl.Int64,
+                "weight": pl.Float64,
+                "word": pl.Int64,
+            },
+        )
+        if words.is_empty() or presence.is_empty():
+            return None, [], [], 0, 0.0
+        totals = words.group_by("length").agg(pl.col("weight").sum().alias("total"))
+        counts = presence.group_by(["structure", "length"]).agg(pl.col("weight").sum())
+        counts = counts.join(totals, on="length", how="left")
+        counts = counts.with_columns((pl.col("weight") / pl.col("total") * 100).alias("percent"))
+        all_counts = presence.group_by("structure").agg(pl.col("weight").sum())
+        total_weight = words["weight"].sum()
+        all_counts = all_counts.with_columns((pl.col("weight") / total_weight * 100).alias("percent"))
+        values = {
+            (row["structure"], str(row["length"])): row["percent"]
+            for row in counts.to_dicts()
+        }
+        values.update({
+            (row["structure"], "alle"): row["percent"]
+            for row in all_counts.to_dicts()
+        })
+        structures = sorted({key[0] for key in values})
+        max_length = words["length"].max()
+        columns = [str(index) for index in range(1, max_length + 1)] + ["alle"]
+        matrix = pl.DataFrame({
+            "structure": structures,
+            **{
+                column: [values.get((structure, column), 0.0) for structure in structures]
+                for column in columns
+            },
+        })
+        return matrix, structures, columns, words.height, total_weight
+
+    def word_heatmap_figure(matrix, structures, columns, title, unit):
+        if matrix is None:
+            return None
+        fig = px.imshow(
+            matrix.select(columns).to_numpy(),
+            x=columns,
+            y=structures,
+            title=title,
+            color_continuous_scale="Viridis",
+            labels={"color": unit},
+        )
+        fig.update_xaxes(title="Wortlänge (Silben)", side="bottom")
+        fig.update_yaxes(title="Silbenstruktur", autorange="reversed")
+        fig.update_layout(template="plotly_white")
+        fig.update_traces(
+            hovertemplate="Struktur: %{y}<br>Wortlänge: %{x}<br>Anteil: %{z:.2f}<extra></extra>"
+        )
+        return fig
+
     def heatmap_matrix(counts, scale):
         if counts.is_empty():
             return None, []
@@ -257,6 +335,8 @@ def _(Path, Selection, cache, pl, px, tomllib, ROOT):
         margin_table,
         position_group,
         position_table,
+        word_heatmap_figure,
+        word_presence_matrix,
     )
 
 
@@ -275,12 +355,13 @@ def _(mo):
     margin_ui = mo.ui.dropdown(["onset", "coda"], value="onset", label="Heatmap margin")
     bigrams_ui = mo.ui.dropdown(["sliding", "exact"], value="sliding", label="Bigram mode")
     values_ui = mo.ui.dropdown(["permille", "count"], value="permille", label="Heatmap values")
+    word_weight_ui = mo.ui.checkbox(value=False, label="Weight word heatmap by selected measure")
     mo.vstack([
         mo.md("## Sylviz interactive notebook"),
         mo.hstack([source_ui, sample_ui, measure_ui]),
         mo.hstack([scheme_ui, max_syl_ui, band_ui]),
         mo.hstack([glides_ui, semivowel_ui, min_share_ui, by_length_ui]),
-        mo.hstack([margin_ui, bigrams_ui, values_ui]),
+        mo.hstack([margin_ui, bigrams_ui, values_ui, word_weight_ui]),
     ])
     return (
         band_ui,
@@ -296,6 +377,7 @@ def _(mo):
         source_ui,
         sample_ui,
         values_ui,
+        word_weight_ui,
     )
 
 
@@ -369,10 +451,11 @@ def _(bar_figure, by_length_ui, frame, format_count, margin_table, min_share_ui,
 
 
 @app.cell
-def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, adjacency_counts, dependency_counts, format_count, heatmap_figure, heatmap_matrix):
+def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, word_weight_ui, adjacency_counts, dependency_counts, format_count, heatmap_figure, heatmap_matrix, word_presence_matrix, word_heatmap_figure):
     if frame is None:
         adjacency_fig = None
         dependency_fig = None
+        word_fig = None
     else:
         scale = 1000 if values_ui.value == "permille" else 1
         unit = "‰" if values_ui.value == "permille" else "Anzahl"
@@ -399,11 +482,25 @@ def _(frame, selection, measure_ui, margin_ui, bigrams_ui, values_ui, adjacency_
             "PuOr_r",
             unit,
         )
-    return adjacency_fig, dependency_fig
+        word_selection = type(selection)(**{**selection.__dict__, "band": 0, "max_syl": 0})
+        word_matrix, word_structures, word_columns, word_count, word_weight = word_presence_matrix(
+            word_selection, measure_ui.value, word_weight_ui.value
+        )
+        word_measure = "tokens" if measure_ui.value == "types" else measure_ui.value
+        if word_weight_ui.value:
+            word_title = f"Wortvorkommen ({word_measure} gewichtet) — n={format_count(word_weight)} Gewicht, alle Längen"
+            word_unit = f"% des Gewichts ({word_measure})"
+        else:
+            word_title = f"Wortvorkommen — n={word_count} Wort-Einträge, alle Längen"
+            word_unit = "% der Wörter"
+        word_fig = word_heatmap_figure(
+            word_matrix, word_structures, word_columns, word_title, word_unit
+        )
+    return adjacency_fig, dependency_fig, word_fig
 
 
 @app.cell
-def _(mo, adjacency_fig, data_error, dependency_fig, frame_error, margin_coda_fig, margin_onset_fig, position_all_fig, position_within_fig, summary):
+def _(mo, adjacency_fig, data_error, dependency_fig, frame_error, margin_coda_fig, margin_onset_fig, position_all_fig, position_within_fig, summary, word_fig):
     if data_error or frame_error:
         output = mo.md(f"**Error:** {data_error or frame_error}")
     elif summary is None:
@@ -423,6 +520,8 @@ def _(mo, adjacency_fig, data_error, dependency_fig, frame_error, margin_coda_fi
             mo.ui.plotly(adjacency_fig) if adjacency_fig else mo.md("No data"),
             mo.md("#### Silben-Abhängigkeit (Heatmap)"),
             mo.ui.plotly(dependency_fig) if dependency_fig else mo.md("No data"),
+            mo.md("#### Wortvorkommen (Heatmap)"),
+            mo.ui.plotly(word_fig) if word_fig else mo.md("No data"),
         ])
     output
     return

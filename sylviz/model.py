@@ -49,11 +49,13 @@ class SyllableSet:
     tokens: every word entry (or spoken occurrence) counts 1; form / lemma:
     weighted by the frequency of the word the syllable belongs to.
     pairs: the same for (1st, 2nd) syllable of two-syllable words.
+    words: one (syllables, weights) record per input word or occurrence.
     """
     source: str
     measures: tuple
     counts: dict = field(default_factory=dict)
     pairs: dict = field(default_factory=dict)
+    words: list = field(default_factory=list)
 
     def __post_init__(self):
         for m in self.measures:
@@ -61,6 +63,8 @@ class SyllableSet:
             self.pairs.setdefault(m, Counter())
 
     def add(self, syllables, weights: dict):
+        syllables = tuple(syllables)
+        self.words.append((syllables, dict(weights)))
         for m, w in weights.items():
             for s in syllables:
                 self.counts[m][s] += w
