@@ -39,7 +39,8 @@ code. Changing plot code or plot options reuses it.
 
 Run `marimo edit sylviz/interactive_notebook.py` from the repository root.
 The notebook uses Polars for aggregation and Plotly for interactive charts,
-with UI controls for the source, measure, selection, and plot parameters.
+including adjacency and syllable-dependency heatmaps, with UI controls for the
+source, measure, selection, and plot parameters.
 
 ## Credits
 Lexique 4: New et al. (2026), CC BY-SA. Rhapsodie: Lacheret et al. (2014), CC BY-NC-SA.
