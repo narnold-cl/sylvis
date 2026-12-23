@@ -1,0 +1,19 @@
+1_Orthographic	2_Phonological	3_Phono_IPA	5_CGram	10_FreqMot	12_FreqLemme	14_IsLem	25_SyllPhono	26_SyllNb	27_SyllCV
+tar	t a R	t a ʁ	CVC	326.405	1500.0	1	taR	1	CVC
+pej	p e j	p e j	CV	89.456	890.0	0	pej	1	CV
+nɔ	n O	n ɔ	C	234.567	2300.0	1	nO	1	C
+le	l @	l @	C-V	123.456	1200.0	1	l@	1	CV
+les	l e	l e	C-V	67.890	1200.0	0	le	1	CV
+la	l a	l a	C-V	56.789	560.0	1	la	1	CV
+de	d @	d @	C-V	45.123	450.0	1	d@	1	CV
+du	d y	d y	V	34.567	340.0	1	dy	1	V
+un	1	1	V	23.456	230.0	1	1	1	V
+une	y n	y n	V	12.345	120.0	0	yn	1	V
+chat	S a	S a	C-V	78.901	780.0	1	Sa	1	CV
+chien	S j 5	S j ɛ̃	C-V	56.789	560.0	1	Sj5	1	CV
+maison	m @ z O~	m @ z ɔ̃	CVC	45.678	450.0	1	m@zO~	1	CVC
+table	t a b	ab	CCVC	34.567	340.0	1	tab	1	CCVC
+petit	p @ t i	p @ t i	CVCV	23.456	230.0	1	p@-ti	2	CV-CV
+grand	g R @	g R ɑ̃	CCVC	12.345	120.0	1	gR@	1	CCVC
+trois	t R w a	t R w a	CCV	9.876	98.0	1	tRwa	1	CCV
+quatre	k a t R	kat ʁ	CVC	8.765	87.0	1	katR	1	CVC

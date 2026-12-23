@@ -1,0 +1,233 @@
+{
+  "source": "lexique",
+  "total_syllables": 18,
+  "measures": [
+    "types",
+    "tokens",
+    "form",
+    "lemma"
+  ],
+  "groups": [
+    "Einsilber",
+    "1. Silbe (Zweisilber)",
+    "2. Silbe (Zweisilber)"
+  ],
+  "data": {
+    "types": {
+      "Einsilber": {
+        "CVC": {
+          "count": 2,
+          "share": 12.5
+        },
+        "CVv": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CV": {
+          "count": 5,
+          "share": 31.25
+        },
+        "CṼ": {
+          "count": 2,
+          "share": 12.5
+        },
+        "Ṽ": {
+          "count": 1,
+          "share": 6.25
+        },
+        "VC": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CvṼ": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CCṼ": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CCvV": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CVCC": {
+          "count": 1,
+          "share": 6.25
+        }
+      },
+      "1. Silbe (Zweisilber)": {
+        "CṼ": {
+          "count": 1,
+          "share": 100.0
+        }
+      },
+      "2. Silbe (Zweisilber)": {
+        "CV": {
+          "count": 1,
+          "share": 100.0
+        }
+      }
+    },
+    "tokens": {
+      "Einsilber": {
+        "CVC": {
+          "count": 2,
+          "share": 12.5
+        },
+        "CVv": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CV": {
+          "count": 5,
+          "share": 31.25
+        },
+        "CṼ": {
+          "count": 2,
+          "share": 12.5
+        },
+        "Ṽ": {
+          "count": 1,
+          "share": 6.25
+        },
+        "VC": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CvṼ": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CCṼ": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CCvV": {
+          "count": 1,
+          "share": 6.25
+        },
+        "CVCC": {
+          "count": 1,
+          "share": 6.25
+        }
+      },
+      "1. Silbe (Zweisilber)": {
+        "CṼ": {
+          "count": 1,
+          "share": 100.0
+        }
+      },
+      "2. Silbe (Zweisilber)": {
+        "CV": {
+          "count": 1,
+          "share": 100.0
+        }
+      }
+    },
+    "form": {
+      "Einsilber": {
+        "CVC": {
+          "count": 360.972,
+          "share": 29.70236905052839
+        },
+        "CVv": {
+          "count": 89.456,
+          "share": 7.360834429773133
+        },
+        "CV": {
+          "count": 472.714,
+          "share": 38.89699390354785
+        },
+        "CṼ": {
+          "count": 168.579,
+          "share": 13.871424022276035
+        },
+        "Ṽ": {
+          "count": 23.456,
+          "share": 1.9300631862005746
+        },
+        "VC": {
+          "count": 12.345,
+          "share": 1.0158010757864129
+        },
+        "CvṼ": {
+          "count": 56.789,
+          "share": 4.672849517443061
+        },
+        "CCṼ": {
+          "count": 12.345,
+          "share": 1.0158010757864129
+        },
+        "CCvV": {
+          "count": 9.876,
+          "share": 0.8126408606291302
+        },
+        "CVCC": {
+          "count": 8.765,
+          "share": 0.7212228780289921
+        }
+      },
+      "1. Silbe (Zweisilber)": {
+        "CṼ": {
+          "count": 23.456,
+          "share": 100.0
+        }
+      },
+      "2. Silbe (Zweisilber)": {
+        "CV": {
+          "count": 23.456,
+          "share": 100.0
+        }
+      }
+    },
+    "lemma": {
+      "Einsilber": {
+        "CVC": {
+          "count": 1840.0,
+          "share": 21.482778750729715
+        },
+        "CV": {
+          "count": 3980.0,
+          "share": 46.468184471687096
+        },
+        "CṼ": {
+          "count": 1650.0,
+          "share": 19.264448336252187
+        },
+        "Ṽ": {
+          "count": 230.0,
+          "share": 2.6853473438412143
+        },
+        "CvṼ": {
+          "count": 560.0,
+          "share": 6.538237011091653
+        },
+        "CCṼ": {
+          "count": 120.0,
+          "share": 1.4010507880910683
+        },
+        "CCvV": {
+          "count": 98.0,
+          "share": 1.144191476941039
+        },
+        "CVCC": {
+          "count": 87.0,
+          "share": 1.0157618213660247
+        }
+      },
+      "1. Silbe (Zweisilber)": {
+        "CṼ": {
+          "count": 230.0,
+          "share": 100.0
+        }
+      },
+      "2. Silbe (Zweisilber)": {
+        "CV": {
+          "count": 230.0,
+          "share": 100.0
+        }
+      }
+    }
+  }
+}

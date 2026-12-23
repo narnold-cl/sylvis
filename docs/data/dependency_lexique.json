@@ -1,0 +1,35 @@
+{
+  "source": "lexique",
+  "measures": [
+    "types",
+    "tokens",
+    "form",
+    "lemma"
+  ],
+  "data": {
+    "types": {
+      "CṼ->CV": {
+        "count": 1,
+        "permille": 1000.0
+      }
+    },
+    "tokens": {
+      "CṼ->CV": {
+        "count": 1,
+        "permille": 1000.0
+      }
+    },
+    "form": {
+      "CṼ->CV": {
+        "count": 23.456,
+        "permille": 1000.0
+      }
+    },
+    "lemma": {
+      "CṼ->CV": {
+        "count": 230.0,
+        "permille": 1000.0
+      }
+    }
+  }
+}

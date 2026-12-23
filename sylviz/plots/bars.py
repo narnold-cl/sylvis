@@ -57,12 +57,16 @@ def margins(sel, measures, ref, sort="onset", by_length=True, mirrormerge=False,
         return f"{k}/{reverse(k)}" if mirrormerge else f"{k} | {reverse(k)}"
 
     table.index = [label(k) for k in table.index]
-    shown = [m for m in ("lemma", "form", "tokens", "types") if m in measures]
+    # tokens (unweighted) first, then form (weighted by word form) as a pair
+    shown = [m for m in ("tokens", "form", "lemma", "types") if m in measures]
     fig, axes = base.bar_figure(len(table), len(shown), 2)
+    # total syllable count for the x-axis label
+    total_syl = sum(w for _, w in sel.items(ref))
     for ax, side in zip(axes, ("onset", "coda")):
         frame = table[side][shown].rename(columns=base.MEASURE_TEXT)
         base.barh(ax, frame, [base.SHADES[side][m] for m in shown])
-        ax.set_xlabel("% aller Silben")
+        side_name = "Anlaut" if side == "onset" else "Auslaut"
+        ax.set_xlabel(f"{side_name}: % aller Silben (n={total_syl:,})")
         if by_length:
             _length_strips(ax, order.length.tolist(), strip=side == "coda")
     base.label_only(axes, 1, left_labels)
@@ -103,11 +107,13 @@ SCHEMES = {
 
 
 def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
-              glide_merge=True, by_length=True, min_share=0.1, left_labels=True):
+              glide_merge=True, by_length=True, min_share=0.1, left_labels=True,
+              total_share=False):
     """Syllable structures by position in the word (or independent of it).
 
     measures: one entry per panel; "types+tokens" subdivides a panel. Two
     panels are mirrored (butterfly) with the structures named in the middle.
+    total_share: show % of all syllables instead of % within each group.
     """
     groups = SCHEMES[scheme]
     if glide_merge:  # glides next to the vowel count as part of it (vV, Vv -> V)
@@ -130,7 +136,13 @@ def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
         out = {}
         for name, (test, _) in groups.items():
             chosen = [(s, w) for s, w in items if test(s)]
-            out[name] = base.shares(chosen, key(test), m)
+            if total_share:
+                # percentage of ALL syllables, not just within the group
+                total = sum(w for _, w in items)
+                counts = totals(chosen, key(test), m)
+                out[name] = {k: v / total * 100 if total else 0 for k, v in counts.items()}
+            else:
+                out[name] = base.shares(chosen, key(test), m)
         return pd.DataFrame(out, columns=list(groups))
 
     wanted = {ref, *(m for panel in panels for m in panel)}
@@ -171,7 +183,7 @@ def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
         ax.grid(False, axis="y")
         ax.margins(x=.08)
         ax.set_xlim(left=0)
-        ax.set_xlabel("% innerhalb der Gruppe")
+        ax.set_xlabel("% aller Silben" if total_share else "% innerhalb der Gruppe")
         left = mirrored and i == 0
         if left:
             ax.invert_xaxis()
@@ -190,7 +202,8 @@ def positions(sel, measures, ref, scheme="disyllable", nasal_merge=True,
     return base.figure_output(
         fig, title, f"Sortiert nach {base.REF_TEXT[ref]}" + (" innerhalb der Segmentlänge" if by_length
         else "") + f". {hidden} Strukturen unter {min_share} % ({base.REF_TEXT[ref]}) ausgeblendet. "
-        "Die x-Achsen sind je Seite eigen skaliert. Schraffiert = Types.",
+        + ("Anteile an allen Silben." if total_share else "Anteile innerhalb jeder Gruppe.")
+        + " Die x-Achsen sind je Seite eigen skaliert. Schraffiert = Types.",
         axes, [" und ".join(base.MEASURE_TEXT[m] for m in p) for p in panels])
 
 

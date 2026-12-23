@@ -1,0 +1,91 @@
+{
+  "source": "lexique",
+  "measures": [
+    "types",
+    "tokens",
+    "form",
+    "lemma"
+  ],
+  "inventory": [
+    "j",
+    "t",
+    "w",
+    "ɡ",
+    "ʁ",
+    "ʃ"
+  ],
+  "data": {
+    "types": {
+      "ʃ->j": {
+        "count": 1,
+        "permille": 250.0
+      },
+      "ɡ->ʁ": {
+        "count": 1,
+        "permille": 250.0
+      },
+      "t->ʁ": {
+        "count": 1,
+        "permille": 250.0
+      },
+      "ʁ->w": {
+        "count": 1,
+        "permille": 250.0
+      }
+    },
+    "tokens": {
+      "ʃ->j": {
+        "count": 1,
+        "permille": 250.0
+      },
+      "ɡ->ʁ": {
+        "count": 1,
+        "permille": 250.0
+      },
+      "t->ʁ": {
+        "count": 1,
+        "permille": 250.0
+      },
+      "ʁ->w": {
+        "count": 1,
+        "permille": 250.0
+      }
+    },
+    "form": {
+      "ʃ->j": {
+        "count": 56.789,
+        "permille": 638.8970141529601
+      },
+      "ɡ->ʁ": {
+        "count": 12.345,
+        "permille": 138.8857637873231
+      },
+      "t->ʁ": {
+        "count": 9.876,
+        "permille": 111.10861102985848
+      },
+      "ʁ->w": {
+        "count": 9.876,
+        "permille": 111.10861102985848
+      }
+    },
+    "lemma": {
+      "ʃ->j": {
+        "count": 560.0,
+        "permille": 639.269406392694
+      },
+      "ɡ->ʁ": {
+        "count": 120.0,
+        "permille": 136.986301369863
+      },
+      "t->ʁ": {
+        "count": 98.0,
+        "permille": 111.87214611872146
+      },
+      "ʁ->w": {
+        "count": 98.0,
+        "permille": 111.87214611872146
+      }
+    }
+  }
+}
