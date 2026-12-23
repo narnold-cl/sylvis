@@ -40,7 +40,9 @@ code. Changing plot code or plot options reuses it.
 Run `marimo edit sylviz/interactive_notebook.py` from the repository root.
 The notebook uses Polars for aggregation and Plotly for interactive charts,
 including adjacency, syllable-dependency, and word-presence heatmaps, with UI
-controls for the source, measure, selection, and plot parameters.
+controls for the source, measure, selection, and plot parameters. The
+word-presence heatmap supports segment-length groups or accumulated-count
+sorting, and a nasal-merge toggle is available below the heatmaps.
 
 ## Credits
 Lexique 4: New et al. (2026), CC BY-SA. Rhapsodie: Lacheret et al. (2014), CC BY-NC-SA.
