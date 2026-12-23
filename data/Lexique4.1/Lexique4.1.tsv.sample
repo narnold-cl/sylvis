@@ -1,0 +1,400 @@
+1_Mot	2_Phono	3_Phono_IPA	4_Lemme	5_Cgram	6_CgramOrtho	7_Genre	8_Nombre	9_InfoVER	10_FreqMot	11_FreqOrtho	12_FreqLemme	13_CDOrtho	14_IsLem	15_NbLettres	16_NbPhons	17_OLD20	18_PLD20	19_CVOrtho	20_CVPhono	21_VoisOrtho	22_VoisPhono	23_NbHomog	24_NbHomoph	25_SyllPhono	26_SyllNb	27_SyllCV	28_PUOrtho	29_PUPhon	30_MorphoBase	31_MorphoStruct	32_MorphoDecomp	33_Preval	34_PrevalNb	35_RT_FLP	36_zRT_FLP	37_Err_FLP
+feeder	NOM	ɲɔM	m	s	s		0.013	0.013	0.013	0.00459			0	6	3	1.9500		CVVCVC	CVM	1	0	0	0	NOM	1	CVM	0	0		0-1-0	/§feeder§					
+nonante-deux	nOn@td2	nɔnɑ̃tdø	nonante-deux	ADJ:num	ADJ:num				0.003	0.003	0.003	0.00153	1	12	7	4.6000	3.5000	CVCVCCV-CVVC	CVCVCCV	0	0	0	0	nO-n@t-d2	3	CV-CVC-CV	9	6								
+adapteriez	adapt°Rje	adaptəʁje	adapter	VER	VER		p	cnd:pre:2	0.009	0.009	17.275	0.00459	0	10	9	2.6500	2.4500	VCVCCVCVVC	VCVCCVVCYV	1	1	0	0	a-dap-t°-Rje	4	V-CVC-CV-CYV	0	0								
+repieute	R°pj2t	ʁəpjøt	repieuter	VER	VER		s	ind:pre:1	0.003	0.003	0.006	0.00153	0	8	6	2.4500	2.3500	CVCVVVCV	CVVCYVC	0	0	0	1	R°-pj2t	2	CV-CYVC	0	0								
+antislash	@tislaS	ɑ̃tislaʃ	antislash	NOM	NOM	m	s		0.003	0.003	0.006	0.00153	1	9	7	3.7500	2.8000	VCCVCCVCC	VCVCCVC	0	0	0	1	@-ti-slaS	3	V-CV-CCVC	9	5								
+immobilisé	imobilize	imobilize	immobiliser	VER	VER	m	s	par:pas:	0.791	0.791	3.038	0.37508	0	10	9	2.0000	1.9500	VCCVCVCVCVV	VCVCVCVCV	3	6	0	5	i-mo-bi-li-ze	5	V-CV-CV-CV-CV	0	9				100	28	708.9583333	0.029156838	0
+checkais	tSEkE	tʃɛkɛ	checkais	NOM	NOM				0.006	0.006	0.006	0.00306	1	8	5	2.5000	1.8500	CCVCCVVC	CCVCV	1	2	0	1	tSE-kE	2	CCV-CV	8	5								
+payes	pej	pej	paye	NOM	NOM,VER	f	p		0.377	4.241	6.161	1.82486	0	5	3	1.0000	1.4000	CVVVC	CVY	18	33	1	2	pej	1	CVY	0	0				95	21	662.4166667	-0.358314332	0.04
+tard	taR	taʁ	tard	ADV	ADV				326.405	356.595	326.418	70.98132	1	4	3	1.1500	1.0000	CVCC	CVC	14	66	0	4	taR	1	CVC	4	3	tard	0-1-0	/tard	100	14	603.9583333	-0.668046326	0
+fluctuent	flykty	flykty	fluctuer	VER	VER		p	ind:pre:3	0.054	0.054	0.396	0.02603	0	9	6	2.5500	2.5000	CCVCCVVCC	CCVCCV	1	0	0	2	flyk-ty	2	CCVC-CV	0	0				92	25	868.2857143	0.546668415	0.12
+certifies	sERtifi	sɛʁtifi	certifier	VER	VER		s	ind:pre:2	0.016	0.016	2.658	0.00765	0	9	7	1.8500	1.9500	CVCCVCVVC	CVCCVCV	3	0	0	2	sER-ti-fi	3	CVC-CV-CV	0	0								
+appliqueraient	aplik°RE	aplikəʁɛ	appliquer	VER	VER		p	cnd:pre:3	0.009	0.009	18.310	0.00459	0	14	8	2.9000	1.7500	VCCCVCVVCVVVCC	VCCVCVVCV	0	4	0	3	a-pli-k°-RE	4	V-CCV-CV-CV	0	0								
+étendage	et@daZ	etɑ̃daʒ	étendage	NOM	NOM	m	s		0.013	0.013	0.013	0.00459	1	8	6	2.5500	1.9000	VVCVCCVCV	VCVCVC	0	2	0	0	e-t@-daZ	3	V-CV-CVC	8	6	étendre	0-1-1	/étend(re).age	47	23			
+démontre	dem§tR	demɔ̃tʁ	démontrer	VER	VER		s	imp:pre:2,ind:pre:1,ind:pre:3	1.589	1.589	7.687	0.72719	0	8	6	1.6000	1.5000	CVVCVCCCV	CVCVVCC	3	28	0	2	de-m§tR	2	CV-CVCC	0	0				100	20	734.25	-0.079453731	0
+exportaient	EkspORtE	ɛkspɔʁtɛ	exporter	VER	VER		p	ind:imp:3	0.013	0.013	0.981	0.00612	0	11	8	2.1000	2.2000	VCCVCCVVVCC	VCCCVCCV	2	4	0	2	Ek-spOR-tE	3	VC-CCVC-CV	0	0				100	17			
+fripe	fRip	fʁip	fripe	NOM	NOM,VER	f	s		0.044	0.057	0.237	0.02449	1	5	4	1.3500	1.3000	CCVCV	CCVC	7	77	1	4	fRip	1	CCVC	5	4	friper	0-1-1	/frip(er).e	69	26			
+hypnothérapeutes	ipnOteRap2t	ipnɔteʁapøt	hypnothérapeutes	NOM	NOM				0.006	0.006	0.006	0.00306	1	16	11	4.5500	4.1500	CVCCVCCVVCVCVVCVC	VCCVCVCVCVC	0	0	0	1	ip-nO-te-Ra-p2t	5	VC-CV-CV-CV-CVC	17	10								
+demandés	d°m@de	dəmɑ̃de	demander	VER	VER	m	p	par:pas:,ind:imp:3	2.073	2.073	926.332	0.96295	0	8	6	1.8500	1.7000	CVCVCCVVC	CVVCVCV	3	5	0	5	d°-m@-de	3	CV-CV-CV	0	7				100	24	730.3333333	-0.178608931	0
+farios	faRio	faʁio	farios	NOM	NOM	e	p		0.003	0.003	0.003	0.00153	1	6	5	1.9500	1.8500	CVCVVC	CVCVV	0	2	0	1	fa-Ri-o	3	CV-CV-V	6	5								
+céder	sede	sede	céder	VER	VER			inf	6.582	6.582	18.918	2.88426	1	5	4	1.8500	1.0000	CVVCVC	CVCV	2	19	0	6	se-de	2	CV-CV	5	4	céder	0-1-1	/{ced/(ss)}.er	100	22	631.32	-0.555915632	0
+réglè	Regle	ʁegle	réglè	NOM	NOM				0.003	0.003	0.003	0.00153	1	5	5	1.8500	1.5500	CVVCCVV	CVCCV	3	5	0	10	Re-gle	2	CV-CCV	7	5								
+retouches	R°tuS	ʁətuʃ	retoucher	VER	VER,NOM		s	ind:pre:2,sub:pre:2	0.114	0.975	2.019	0.43938	0	9	5	1.6500	1.6000	CVCVVCCVC	CVVCVC	5	25	1	4	R°-tuS	2	CV-CVC	0	6				100	15	770.4166667	0.148213125	0
+affilé	afile	afile	affilé	ADJ	ADJ,VER	m	s		0.367	0.380	4.006	0.18065	1	6	5	1.5500	1.3500	VCCVCVV	VCVCV	6	10	1	9	a-fi-le	3	V-CV-CV	6	5	fil	1-1-1	_a(d)/f/fil.é	39	28			
+échancrés	eS@kRe	eʃɑ̃kʁe	échancré	ADJ	ADJ,VER	m	p		0.013	0.016	0.063	0.00612	0	9	6	2.6500	2.1000	VVCCVCCCVVC	VCVCCV	1	1	1	5	e-S@-kRe	3	V-CV-CCV	0	6				88	18	925.7894737	1.127770275	0.166666667
+dirai	diRE	diʁɛ	dire	VER	VER		s	ind:fut:1	66.766	66.766	6099.386	23.55940	0	5	4	1.3500	1.0000	CVCVV	CVCV	9	21	0	3	di-RE	2	CV-CV	0	0				100	23	682.4545455	-0.297098508	0.08
+lamentables	lam@tabl	lamɑ̃tabl	lamentable	ADJ	ADJ	e	p		0.326	0.326	3.399	0.15156	0	11	8	3.3000	2.9500	CVCVCCVCCVC	CVCVCVCC	0	0	0	1	la-m@-tabl	3	CV-CV-CVCC	0	8				87	16	736.8636364	0.047783647	0.08
+call	kal	kal	call	NOM	NOM	m	s		1.598	3.320	1.617	0.78383	1	4	3	1.2500	1.0000	CVCC	CVC	10	131	0	11	kal	1	CVC	4	3								
+visitera	vizit°Ra	vizitəʁa	visiter	VER	VER		s	ind:fut:3	0.203	0.203	32.054	0.09492	0	8	8	1.8500	2.0000	CVCVCVCV	CVCVCVVCV	0	3	0	1	vi-zi-t°-Ra	4	CV-CV-CV-CV	0	0				100	19			
+boulangerie	bul@Z°Ri	bulɑ̃ʒəʁi	boulangerie	NOM	NOM	f	s		3.212	3.212	3.335	1.02725	1	11	8	3.1500	2.9000	CVVCVCCVCVV	CVCVCVVCV	0	0	0	1	bu-l@-Z°-Ri	4	CV-CV-CV-CV	10	6	boulanger	0-1-1	/boulang(er).erie	100	21	661.1363636	-0.318029684	0
+éclaterais	eklat°RE	eklatəʁɛ	éclater	VER	VER		s	cnd:pre:2,cnd:pre:1	0.104	0.104	33.753	0.04899	0	10	8	2.1000	1.8500	VVCCVCVCVVC	VCCVCVVCV	1	3	0	3	e-kla-t°-RE	4	V-CCV-CV-CV	0	0				100	15			
+envisageraient	°vizaZ°RE	əvizaʒəʁɛ	envisager	VER	VER		p	cnd:pre:3	0.038	0.038	22.079	0.01837	0	14	9	3.0500	2.7500	VCCVCVCVCVVVCC	VVCVCVCVVCV	0	1	0	0	°-vi-za-Z°-RE	5	V-CV-CV-CV-CV	0	0								
+drys	dRys	dʁys	drys	NOM	NOM				0.003	0.003	0.003	0.00153	1	4	4	1.9000	1.4500	CCVC	CCVC	1	9	0	0	dRys	1	CCVC	4	4								
+glasnost	glasnOst	glasnɔst	glasnost	NOM	NOM	f	s		0.073	0.073	0.073	0.02756	1	8	8	3.4500	3.7000	CCVCCVCC	CCVCCVCC	0	0	0	0	glas-nOst	2	CCVC-CVCC	5	5		0-1-0	/§glastnost§	45	24			
+incorrectes	5kOREkt	ɛ̃kɔʁɛkt	incorrect	ADJ	ADJ	f	p		0.133	0.133	2.190	0.06277	0	11	7	3.1500	2.7500	VCCVCCVCCVC	VCVCVCC	0	1	0	0	5-kO-REkt	3	V-CV-CVCC	0	0								
+haches	aS	aʃ	hacher	VER	VER,NOM		s	sub:pre:2,ind:pre:2	0.047	0.728	1.427	0.26638	0	6	2	1.1500	1.0000	CVCCVC	VC	13	72	1	8	aS	1	VC	0	2				90	32	682.8571429	-0.194531511	0.12
+marnière	maRnjER	maʁnjɛʁ	marnière	NOM	NOM	f	s		0.009	0.009	0.009	0.00459	1	8	7	1.9000	1.8000	CVCCVVVCV	CVCCYVC	0	1	0	0	maR-njER	2	CVC-CYVC	5	5								
+pléonasme	pleonasm	pleonasm	pléonasme	NOM	NOM	m	s		0.066	0.066	0.066	0.03062	1	9	8	3.9000	3.8000	CCVVVCVCCV	CCVVCVCC	0	0	0	0	ple-o-nasm	3	CCV-V-CVCC	9	4		0-1-0	/§pléonasme§	92	13			
+chiffes	Sif	ʃif	chiffe	NOM	NOM	f	p		0.117	0.117	0.601	0.05511	0	7	3	1.8500	1.0000	CCVCCVC	CVC	1	67	0	1	Sif	1	CVC	0	3				60	20			
+percutez	pERkyte	pɛʁkyte	percuter	VER	VER		p	imp:pre:2,ind:pre:2	0.079	0.079	6.731	0.03674	0	8	7	1.7500	1.7000	CVCCVCVC	CVCCVCV	3	5	0	6	pER-ky-te	3	CVC-CV-CV	0	7				100	15			
+ingéniés	5Zenje	ɛ̃ʒenje	ingénier	VER	VER	m	p	par:pas:	0.006	0.006	0.066	0.00306	0	8	6	2.5000	1.8000	VCCVVCVVVC	VCVCYV	1	4	0	3	5-Ze-nje	3	V-CV-CYV	0	6				59	22			
+balisons	baliz§	balizɔ̃	baliser	VER	VER		p	ind:pre:1	0.003	0.003	0.642	0.00153	0	8	6	1.9000		CVCVCVCC	CVCVCVV	0	4	0	0	ba-li-z§	3	CV-CV-CV	0	0								
+model	modEl	modɛl	model	NOM	NOM	m	s		1.304	1.623	1.316	0.61696	1	5	5	1.6500	1.6000	CVCVC	CVCVC	5	8	0	6	mo-dEl	2	CV-CVC	5	4		0-1-0	/§model§	54	22			
+assiettée	asjete	asjete	assiettée	NOM	NOM	f	s		0.009	0.009	0.013	0.00153	1	9	6	2.6500	1.8500	VCCVVCCVVV	VCYVCV	0	2	0	1	a-sje-te	3	V-CYV-CV	8	5	{seoir}	0-1-1	/assiett(e).ée	81	22			
+craquée	kRake	kʁake	craquer	VER	VER,NOM	f	s	par:pas:	0.095	0.098	24.032	0.04440	0	7	5	1.5500	1.1000	CCVCVVVV	CCVCV	5	15	1	10	kRa-ke	2	CCV-CV	6	5	crac	0-1-1	/craqu(er).ée	100	15			
+géomètre	ZeomEtR	ʒeomɛtʁ	géomètre	NOM	NOM	e	s		0.440	0.440	0.535	0.09492	1	8	7	2.6000	2.5000	CVVVCVVCCV	CVVCVCC	0	0	0	1	Ze-o-mEtR	3	CV-V-CVCC	7	5	mètre	1-1-0	_géo/mètre	95	20	731.125	-0.037819596	0
+responsabilisait	REsp§sabilizE	ʁɛspɔ̃sabilizɛ	responsabiliser	VER	VER		s	ind:imp:3	0.003	0.003	0.199	0.00153	0	16	13	3.6500	3.4500	CVCCVCCVCVCVCVVC	CVCCVVCVCVCVCV	1	2	0	1	REs-p§-sa-bi-li-zE	6	CVC-CV-CV-CV-CV-CV	0	0								
+vanillée	vanije	vanije	vanillé	ADJ	ADJ	f	s		0.019	0.019	0.051	0.00459	0	8	6	1.8500	1.7000	CVCVCCVVV	CVCVYV	1	4	0	3	va-ni-je	3	CV-CV-YV	0	6				100	19			
+châtié	Sasje	ʃasje	châtier	VER	VER	m	s	par:pas:	0.367	0.367	1.816	0.16534	0	6	5	1.8000	1.2500	CCVVCVVV	CVCYV	2	12	0	3	Sa-sje	2	CV-CYV	0	0				88	17	748.3	0.064403536	0.166666667
+gélifie	Zelifi	ʒelifi	gélifier	VER	VER		s	imp:pre:2	0.003	0.003	0.079	0.00153	0	7	6	2.5000	2.5000	CVVCVCVV	CVCVCV	1	0	0	0	Ze-li-fi	3	CV-CV-CV	0	0								
+achalandée	aSal@de	aʃalɑ̃de	achalandé	ADJ	ADJ	f	s		0.013	0.013	0.047	0.00459	0	10	7	3.0000	2.7500	VCCVCVCCVVV	VCVCVCV	1	0	0	4	a-Sa-l@-de	4	V-CV-CV-CV	0	7				77	22			
+ubique	ybik	ybik	ubique	ADJ	ADJ	m	s		0.006	0.006	0.006	0.00306	1	6	4	1.8000	1.6500	VCVCVV	VCVC	2	4	0	0	y-bik	2	V-CVC	6	4		0-1-0	/§ubique§					
+dupiez	dypje	dypje	duper	VER	VER		p	ind:imp:2	0.003	0.003	7.655	0.00153	0	6	5	1.9000	1.8000	CVCVVC	CVCYV	1	3	0	0	dy-pje	2	CV-CYV	0	0								
+enchantons	@S@t§	ɑ̃ʃɑ̃tɔ̃	enchanter	VER	VER		p	ind:pre:1,imp:pre:1	0.013	0.013	12.516	0.00459	0	10	5	2.4500		VCCCVCCVCC	VCVCVV	0	4	0	0	@-S@-t§	3	V-CV-CV	0	0								
+sous-virer	suviRe	suviʁe	sous-virer	VER	VER			inf	0.009	0.009	0.022	0.00306	1	10	6	3.0000	1.7000	CVVC-CVCVC	CVCVCV	0	5	0	0	su-vi-Re	3	CV-CV-CV	7	4								
+étamines	etamin	etamin	étamine	NOM	NOM	f	p		0.044	0.044	0.101	0.01225	0	8	6	2.1000	1.9500	VVCVCVCVC	VCVCVC	0	0	0	1	e-ta-min	3	V-CV-CVC	0	5				76	30			
+mimétiques	mimetik	mimetik	mimétique	ADJ	ADJ	e	p		0.009	0.009	0.051	0.00459	0	10	7	2.6000	2.3500	CVCVVCVCVVC	CVCVCVC	0	0	0	1	mi-me-tik	3	CV-CV-CVC	0	7								
+mérités	meRite	meʁite	mériter	VER	VER	m	p	par:pas:	0.288	0.288	116.329	0.13472	0	7	6	1.7000	1.5500	CVVCVCVVC	CVCVCV	4	6	0	5	me-Ri-te	3	CV-CV-CV	0	6				97	36			
+inserts	5sER	ɛ̃sɛʁ	insert	NOM	NOM	m	p		0.104	0.104	0.256	0.02756	0	7	4	2.0500	1.4500	VCCVCCC	VCVC	0	11	0	4	5-sER	2	V-CVC	0	3				86	22			
+doubleur	dubl9R	dublœʁ	doubleur	NOM	NOM	m	s		0.082	0.082	0.136	0.02603	1	8	6	1.8500	1.8000	CVVCCVVC	CVCCVC	0	3	0	1	du-bl9R	2	CV-CCVC	8	5	double	0-1-1	/doubl(e).eur	78	19			
+glucocorticoïde	glykokORtikOid	glykokɔʁtikɔid	glucocorticoïde	NOM	NOM	m	s		0.006	0.006	0.019	0.00153	1	15	14	6.8500	7.4500	CCVCVCVCCVCVVVCV	CCVCVCVCCVCVVC	0	0	0	1	gly-ko-kOR-ti-kO-id	6	CCV-CV-CVC-CV-CV-VC	6	5								
+éméchée	emeSe	emeʃe	éméché	ADJ	ADJ,VER	f	s		0.089	0.146	0.370	0.06124	0	7	5	2.1500	1.9000	VVCVVCCVVV	VCVCV	1	1	1	7	e-me-Se	3	V-CV-CV	0	1				84	25			
+entretuerait	@tR°tyRE	ɑ̃tʁətyʁɛ	entretuer	VER	VER		s	cnd:pre:3	0.028	0.028	4.500	0.01378	0	12	8	2.6500	1.8500	VCCCVCVVCVVC	VCCVVCVCV	0	4	0	1	@-tR°-ty-RE	4	V-CCV-CV-CV	0	0				93	16			
+colloque	kOlOk	kɔlɔk	colloquer	VER	VER,NOM		s	ind:pre:3	0.006	0.560	0.009	0.18677	0	8	5	2.5000	1.6000	CVCCVCVV	CVCVC	0	5	1	0	kO-lOk	2	CV-CVC	8	0	colloque	0-1-1	/colloqu(e).e	94	19	716.7142857	-0.139362453	0.086956522
+banderas	b@d°Ra	bɑ̃dəʁa	bander	VER	VER,NOM		s	ind:fut:2	0.019	0.203	9.636	0.06889	0	8	6	1.8000	1.7500	CVCCVCVC	CVCVVCV	2	5	1	2	b@-d°-Ra	3	CV-CV-CV	8	7				95	21			
+découler	dekule	dekule	découler	VER	VER			inf	0.120	0.120	1.307	0.05664	1	8	6	1.5000	1.2000	CVVCVVCVC	CVCVCV	6	13	0	2	de-ku-le	3	CV-CV-CV	9	6	couler	1-1-1	_dé/coul(er).er	96	28			
+condenseront	k§d@s°R§	kɔ̃dɑ̃səʁɔ̃	condenser	VER	VER		p	ind:fut:3	0.003	0.003	0.380	0.00153	0	12	8	2.7000	2.1500	CVCCVCCVCVCC	CVVCVCVVCVV	0	3	0	0	k§-d@-s°-R§	4	CV-CV-CV-CV	0	0								
+zippée	zipe	zipe	zipper	VER	VER	f	s	par:pas:	0.009	0.009	0.437	0.00459	0	6	4	1.6000	1.5000	CVCCVVV	CVCV	5	9	0	5	zi-pe	2	CV-CV	0	1								
+privatives	pRivativ	pʁivativ	privatif	ADJ	ADJ	f	p		0.006	0.006	0.073	0.00306	0	10	8	2.4500	2.4000	CCVCVCVCVC	CCVCVCVC	0	3	0	1	pRi-va-tiv	3	CCV-CV-CVC	0	0				94	17			
+hypogées	ipoZe	ipoʒe	hypogée	NOM	NOM	m	p		0.003	0.003	0.006	0.00153	0	8	5	2.8000	1.9000	CVCVCVVVC	VCVCV	0	2	0	1	i-po-Ze	3	V-CV-CV	0	4				23	34			
+valses	vals	vals	valser	VER	VER,NOM		s	ind:pre:2	0.032	0.158	1.737	0.06736	0	6	4	1.6500	1.4500	CVCCVC	CVCC	4	30	1	4	vals	1	CVCC	0	4				96	26	658.826087	-0.254437016	0.041666667
+élu	ely	ely	élu	ADJ	ADJ,VER,NOM	m	s		1.687	11.351	5.614	3.81813	1	3	3	1.5500	1.1500	VVCV	VCV	5	15	2	9	e-ly	2	V-CV	4	3	lire	1-1-1	_é/l(ire).u	100	24	649.9583333	-0.271339037	0.04
+tripoux	tRipu	tʁipu	tripoux	NOM	NOM	m	p		0.006	0.006	0.006	0.00306	1	7	5	2.4000	1.6000	CCVCVVC	CCVCV	0	6	0	0	tRi-pu	2	CCV-CV	6	5	tripe	0-1-1	/trip(e).oux	47	23			
+mangeait	m@ZE	mɑ̃ʒɛ	manger	VER	VER		s	ind:imp:3	4.788	4.788	395.060	2.09430	0	8	4	1.7000	1.4000	CVCCVVVC	CVCV	3	11	0	3	m@-ZE	2	CV-CV	0	0				100	20	639.3809524	-0.69090362	0
+expropriée	EkspRopRije	ɛkspʁopʁije	exproprié	NOM	NOM,VER,ADJ	f	s		0.003	0.016	0.006	0.00612	0	10	11	2.5000	3.1500	VCCCVCCVVVV	VCCCCVCCVYV	1	1	2	5	Ek-spRo-pRi-je	4	VC-CCCV-CCV-YV	0	11				95	23			
+biométrique	bjometRik	bjometʁik	biométrique	ADJ	ADJ,NOM	e	s		0.551	0.595	0.797	0.22198	1	11	9	2.6000	2.6500	CVVCVVCCVCVV	CYVCVCCVC	0	1	1	2	bjo-me-tRik	3	CYV-CV-CCVC	10	5	mètre	1-1-1	_bio/métr(e).ique					
+rallongerais	Ral§Z°RE	ʁalɔ̃ʒəʁɛ	rallonger	VER	VER		s	cnd:pre:1	0.006	0.006	1.190	0.00306	0	12	8	2.2500	1.8000	CVCCVCCVCVVC	CVCVVCVVCV	1	3	0	2	Ra-l§-Z°-RE	4	CV-CV-CV-CV	0	0								
+désopilante	dezopil@t	dezopilɑ̃t	désopilant	ADJ	ADJ	f	s		0.022	0.022	0.241	0.01072	0	11	9	3.0500	3.3500	CVVCVCVCVCCV	CVCVCVCVC	1	0	0	1	de-zo-pi-l@t	4	CV-CV-CV-CVC	0	0				95	23			
+inondons	in§d§	inɔ̃dɔ̃	inonder	VER	VER		p	imp:pre:1,ind:pre:1	0.013	0.013	5.275	0.00612	0	8	5	2.4000		VCVCCVCC	VCVVCVV	0	4	0	0	i-n§-d§	3	V-CV-CV	0	0								
+stratégiques	stRateZik	stʁateʒik	stratégique	ADJ	ADJ	e	p		0.994	0.994	3.829	0.44091	0	12	9	3.3500	3.1500	CCCVCVVCVCVVC	CCCVCVCVC	0	1	0	1	stRa-te-Zik	3	CCCV-CV-CVC	0	9				100	11	764.2083333	0.16298727	0
+improbable	5pRobabl	ɛ̃pʁobabl	improbable	ADJ	ADJ	e	s		3.592	3.592	3.934	1.58757	1	10	8	2.6500	2.7000	VCCCVCVCCV	VCCVCVCC	0	0	0	1	5-pRo-babl	3	V-CCV-CVCC	10	8	probable	1-1-1	_i(n)/m/prob(able).able	100	21	747.9130435	0.135389516	0.041666667
+cultive	kyltiv	kyltiv	cultiver	VER	VER		s	ind:pre:3,ind:pre:1,imp:pre:2	1.253	1.253	7.060	0.55879	0	7	6	1.7000	1.8000	CVCCVCV	CVCCVC	2	0	0	2	kyl-tiv	2	CVC-CVC	0	0				100	23	776.3157895	-0.089468535	0.130434783
+traînaillant	tREnaj@	tʁɛnajɑ̃	traînailler	VER	VER	e		par:p	0.003	0.003	0.044	0.00153	0	12	7	2.9500	1.8000	CCVVVCVVCCVCC	CCVCVYV	2	3	0	0	tRE-na-j@	3	CCV-CV-YV	0	0				70	24			
+pertes	pERt	pɛʁt	perte	NOM	NOM	f	p		8.877	8.877	45.595	3.37722	0	6	4	1.3000	1.0000	CVCCVC	CVCC	13	24	0	1	pERt	1	CVCC	0	4				100	26	678.24	-0.322224262	0
+clona	klona	klona	cloner	VER	VER		s	ind:pas:3	0.003	0.003	2.003	0.00153	0	5	5	1.8000	1.7000	CCVCV	CCVCV	4	5	0	0	klo-na	2	CCV-CV	0	0								
+sortant	sORt@	sɔʁtɑ̃	sortir	VER	VER,ADJ	e		par:p	10.706	11.522	920.845	5.15615	0	7	5	1.7000	1.6500	CVCCVCC	CVCCV	3	6	1	2	sOR-t@	2	CVC-CV	6	1	sort	0-1-1	/sort(ir).ant	100	13	660.04	-0.456854383	0
+fluorite	flyORit	flyɔʁit	fluorite	NOM	NOM	f	s		0.022	0.022	0.022	0.00765	1	8	7	2.4000	2.3500	CCVVCVCV	CCVVCVC	2	2	0	0	fly-O-Rit	3	CCV-V-CVC	7	7	fluor	0-1-1	/fluor.ité					
+coulées	kule	kule	coulée	NOM	NOM,ADJ,VER	f	p		0.130	0.215	0.563	0.09951	0	7	4	1.2500	1.0000	CVVCVVVC	CVCV	9	26	2	13	ku-le	2	CV-CV	0	4				100	16	583.8695652	-0.777350139	0
+inverseur	5vERs9R	ɛ̃vɛʁsœʁ	inverseur	ADJ	ADJ,NOM	m	s		0.013	0.114	0.025	0.03980	1	9	7	2.4500	2.0500	VCCVCCVVC	VCVCCVC	0	1	1	3	5-vER-s9R	3	V-CVC-CVC	8	6	vers	1-1-1	_in/vers.eur	82	23			
+nippo	nipo	nipo	nippo	ADV	ADV				0.070	0.076	0.073	0.02449	1	5	4	1.7500	1.4000	CVCCV	CVCV	4	12	0	0	ni-po	2	CV-CV	5	4		1-0-0	_§nippo(n)§					
+colonialistes	kolonjalist	kolonjalist	colonialiste	NOM	NOM,ADJ		p		0.044	0.057	0.063	0.02296	0	13	11	3.9000	4.4500	CVCVCVVCVCCVC	CVCVCYVCVCC	0	0	1	3	ko-lo-nja-list	4	CV-CV-CYV-CVCC	0	10				85	14			
+engatse	@gats	ɑ̃gats	engatse	NOM	NOM	f	s		0.003	0.003	0.003	0.00153	1	7	5	2.8000	2.0000	VCCVCCV	VCVCC	0	0	0	0	@-gats	2	V-CVCC	5	4								
+gagé	gaZe	gaʒe	gager	VER	VER,ADJ	m	s	par:pas:	0.133	0.142	1.057	0.05971	0	4	4	1.3000	1.0000	CVCVV	CVCV	10	19	1	7	ga-Ze	2	CV-CV	4	3	gage	0-1-1	/gag(e).é	87	40	720	0.105800289	0.2
+dédoublait	dedublE	dedublɛ	dédoubler	VER	VER		s	ind:imp:3	0.006	0.006	0.427	0.00306	0	10	7	2.5000	2.2500	CVVCVVCCVVC	CVCVCCV	1	3	0	0	de-du-blE	3	CV-CV-CCV	0	0				100	21			
+prédit	pRedi	pʁedi	prédire	VER	VER,ADJ		s	ind:pre:3,par:pas:	4.329	4.430	9.611	1.74832	0	6	5	1.8000	1.6500	CCVVCVC	CCVCV	2	4	1	4	pRe-di	2	CCV-CV	7	5	dire	1-1-1	_pré/di(re)[ct].t	100	35	702.12	-0.041917574	0
+tigresses	tigREs	tigʁɛs	tigresse	NOM	NOM	f	p		0.051	0.070	0.051	0.03062	0	9	6	2.3000	1.9500	CVCCVCCVC	CVCCVC	1	1	0	1	ti-gREs	2	CV-CCVC	0	0				100	29			
+petit-déjeuner	p°tideZ9ne	pətideʒœne	petit-déjeuner	NOM	NOM,VER	m	s		16.244	16.956	16.513	6.16197	1	14	10	3.1500	3.9000	CVCVC-CVVCVVCVC	CVVCVCVCVCV	2	1	1	2	p°-ti-de-Z9-ne	5	CV-CV-CV-CV-CV	7	6	petit	0-2-0	/petit/déjeuner					
+riait	RjE	ʁjɛ	rire	VER	VER		s	ind:imp:3	2.253	2.253	93.041	0.93846	0	5	3	1.4000	1.0000	CVVVC	CYV	6	20	0	2	RjE	1	CYV	0	0				96	31	662.4347826	-0.224641071	0.08
+centres	s@tR	sɑ̃tʁ	centres	ADJ:num	ADJ:num,NOM		p		0.117	4.364	0.117	1.67789	1	7	4	1.4000	1.0000	CVCCCVC	CVCC	8	40	1	5	s@tR	1	CVCC	7	1				92	26	650.125	-0.389458667	0
+faudrait	fodRE	fodʁɛ	falloir	VER	VER		s	cnd:pre:3	48.263	48.263	1197.820	17.33007	0	8	5	1.9000	1.7000	CVVCCVVC	CVCCV	1	6	0	0	fo-dRE	2	CV-CCV	0	0				91	23	676.9166667	-0.309513536	0
+cavatelli	kavatEli	kavatɛli	cavatelli	NOM	NOM	m	s		0.022	0.022	0.022	0.00919	1	9	8	3.7500	3.0000	CVCVCVCCV	CVCVCVCV	0	0	0	0	ka-va-tE-li	4	CV-CV-CV-CV	6	6								
+gâches	gaS	gaʃ	gâche	NOM	NOM,VER	f	p		0.035	2.918	0.557	1.33344	0	6	3	1.4500	1.0000	CVVCCVC	CVC	9	99	1	4	gaS	1	CVC	0	3				89	19	677.6666667	-0.299147442	0.208333333
+ouvrais	uvRE	uvʁɛ	ouvrir	VER	VER		s	ind:imp:1,ind:imp:2	0.911	0.915	322.617	0.43172	0	7	4	1.7000	1.3000	VVCCVVC	VCCV	1	9	0	2	u-vRE	2	V-CCV	0	0				96	26	651.3181818	-0.052819181	0.041666667
+songeriez	s§Z°Rje	sɔ̃ʒəʁje	songer	VER	VER		p	cnd:pre:2	0.032	0.032	13.022	0.01378	0	9	7	1.8500	1.9000	CVCCVCVVC	CVVCVVCYV	1	1	0	0	s§-Z°-Rje	3	CV-CV-CYV	0	0				92	27			
+toulousain	tuluz5	tuluzɛ̃	toulousain	ADJ	ADJ,NOM	m	s		0.003	0.006	0.013	0.00306	1	10	6	3.8000	2.8500	CVVCVVCVVC	CVCVCV	0	0	1	1	tu-lu-z5	3	CV-CV-CV	7	5	Toulouse	0-1-0	/Toulous(e)	100	22			
+alimentairement	alim@tERm@	alimɑ̃tɛʁmɑ̃	alimentairement	ADV	ADV				0.003	0.003	0.003	0.00153	1	15	10	4.5000	3.5500	VCVCVCCVVCVCVCC	VCVCVCVCCV	0	0	0	0	a-li-m@-tER-m@	5	V-CV-CV-CVC-CV	12	9								
+ébréchées	ebReSe	ebʁeʃe	ébréché	ADJ	ADJ,VER	f	p		0.028	0.041	0.218	0.01837	0	9	6	2.5000	1.9500	VVCCVVCCVVVC	VCCVCV	0	1	1	8	e-bRe-Se	3	V-CCV-CV	0	4				91	23			
+berrichon	bERiS§	bɛʁiʃɔ̃	berrichon	ADJ	ADJ	m	s		0.003	0.003	0.013	0.00153	1	9	6	3.4500	2.8000	CVCCVCCVC	CVCVCVV	0	1	0	2	bE-Ri-S§	3	CV-CV-CV	4	4	Berry	0-1-1	/Berr(y).ichon	80	26			
+colleté	kOl°te	kɔləte	colleter	VER	VER	m	s	par:pas:	0.025	0.025	0.168	0.01225	0	7	6	1.8000	1.9500	CVCCVCVV	CVCVVCV	2	2	0	1	kO-l°-te	3	CV-CV-CV	0	4				55	18			
+pas-grand-chose	pagR@Soz	pagʁɑ̃ʃoz	pas-grand-chose	NOM	NOM				0.013	0.013	0.016	0.00612	1	15	8	7.6000	3.7500	CVC-CCVCC-CCVCV	CVCCVCVC	0	0	0	0	pa-gR@-Soz	3	CV-CCV-CVC	5	4								
+passavant	pasav@	pasavɑ̃	passavant	NOM	NOM	m	s		0.051	0.051	0.054	0.01072	1	9	6	2.7500	1.9500	CVCCVCVCC	CVCVCV	0	1	0	1	pa-sa-v@	3	CV-CV-CV	6	5	pas	0-2-0	/pas[s]/avant					
+nullitude	nylityd	nylityd	nullitude	NOM	NOM	f	s		0.003	0.003	0.003	0.00153	1	9	7	3.1500	2.6500	CVCCVCVCV	CVCVCVC	0	0	0	0	ny-li-tyd	3	CV-CV-CVC	7	6								
+léviter	levite	levite	léviter	VER	VER			inf	0.430	0.430	0.557	0.15003	1	7	6	1.8000	1.8000	CVVCVCVC	CVCVCV	1	2	0	1	le-vi-te	3	CV-CV-CV	8	6		0-1-1	/§levit(ation)§.er	85	27			
+boufferont	buf°R§	bufəʁɔ̃	bouffer	VER	VER		p	ind:fut:3	0.177	0.177	24.085	0.08267	0	10	6	2.4500	1.6500	CVVCCVCVCC	CVCVVCVV	0	7	0	0	bu-f°-R§	3	CV-CV-CV	0	0				96	28			
+roudoudous	Rududu	ʁududu	roudoudou	NOM	NOM	m	p		0.016	0.016	0.168	0.00765	0	10	6	4.0500	2.9500	CVVCVVCVVC	CVCVCV	0	0	0	1	Ru-du-du	3	CV-CV-CV	0	3				75	16			
+confesses	k§fEs	kɔ̃fɛs	confesser	VER	VER,NOM		s	ind:pre:2	0.161	0.168	11.035	0.07961	0	9	5	1.7500	1.6000	CVCCVCCVC	CVVCVC	3	21	1	4	k§-fEs	2	CV-CVC	0	6								
+écoulèrent	ekulER	ekulɛʁ	écouler	VER	VER		p	ind:pas:3	0.082	0.082	9.411	0.03827	0	10	6	1.8000	1.7000	VVCVVCVVCVCC	VCVCVC	1	1	0	0	e-ku-lER	3	V-CV-CVC	0	0				100	26	717.5652174	0.116253875	0
+dépucelé	depys°le	depysəle	dépuceler	VER	VER	m	s	par:pas:	0.263	0.263	0.785	0.12400	0	8	8	2.4500	2.4500	CVVCVCVCVV	CVCVCVVCV	0	2	0	5	de-py-s°-le	4	CV-CV-CV-CV	0	9				100	19			
+feintes	f5t	fɛ̃t	feinter	VER	VER,NOM,ADJ		s	sub:pre:2,ind:pre:2	0.028	0.187	0.604	0.08114	0	7	3	1.5000	1.0000	CVVCCVC	CVC	6	23	2	6	f5t	1	CVC	0	3				86	23	733.5909091	0.077506859	0.12
+terrorisiez	tERORizje	tɛʁɔʁizje	terroriser	VER	VER		p	ind:imp:2	0.019	0.019	5.627	0.00919	0	11	9	2.4000	2.7500	CVCCVCVCVVC	CVCVCVCYV	0	0	0	0	tE-RO-Ri-zje	4	CV-CV-CV-CYV	0	0								
+grondera	gR§d°Ra	gʁɔ̃dəʁa	gronder	VER	VER		s	ind:fut:3	0.114	0.114	5.016	0.05205	0	8	7	1.8500	1.8000	CCVCCVCV	CCVVCVVCV	0	4	0	1	gR§-d°-Ra	3	CCV-CV-CV	0	0				100	17			
+vanneur	van9R	vanœʁ	vanneur	NOM	NOM	m	s		0.032	0.032	0.038	0.01072	1	7	5	1.9000	1.7500	CVCCVVC	CVCVC	1	5	0	0	va-n9R	2	CV-CVC	6	4		0-1-1	/§vanne§.eur	71	14			
+aluminiums	aluminjOm	aluminjɔm	aluminium	NOM	NOM	m	p		0.006	0.006	2.570	0.00306	0	10	9	3.8500	3.6500	VCVCVCVVCC	VCVCVCYVC	0	1	0	0	a-lu-mi-njOm	4	V-CV-CV-CYVC	0	0								
+embrumée	@bRyme	ɑ̃bʁyme	embrumé	ADJ	ADJ,VER	f	s		0.047	0.073	0.218	0.03368	0	8	6	1.8500	1.7500	VCCCVCVVV	VCCVCV	2	3	1	9	@-bRy-me	3	V-CCV-CV	0	4				94	18			
+concluants	k§kly@	kɔ̃klyɑ̃	concluant	ADJ	ADJ	m	p		0.446	0.446	2.446	0.20361	0	10	6	2.4000	1.7000	CVCCCVVCCC	CVVCCVV	1	6	0	2	k§-kly-@	3	CV-CCV-V	0	7				96	28			
+dégagés	degaZe	degaʒe	dégager	VER	VER,NOM,ADJ	m	p	par:pas:	0.259	0.408	96.475	0.17299	0	7	6	1.8000	1.5500	CVVCVCVVC	CVCVCV	2	8	2	11	de-ga-Ze	3	CV-CV-CV	0	6				95	20			
+soumissionnons	sumisjOn§	sumisjɔnɔ̃	soumissionner	VER	VER		p	ind:pre:1	0.003	0.003	0.041	0.00153	0	14	9	3.9000		CVVCVCCVVCCVCC	CVCVCYVCVV	0	2	0	0	su-mi-sjO-n§	4	CV-CV-CYV-CV	0	0								
+possèdes	posEd	posɛd	posséder	VER	VER		s	ind:pre:2	1.835	1.839	48.044	0.82364	0	8	5	2.4000	1.9500	CVCCVVCVC	CVCVC	0	0	0	2	po-sEd	2	CV-CVC	0	0				100	17	658.2608696	-0.289149617	0.04
+couverais	kuv°RE	kuvəʁɛ	couver	VER	VER		s	cnd:pre:1,cnd:pre:2	0.006	0.006	2.323	0.00306	0	9	6	1.6500		CVVCVCVVC	CVCVVCV	4	34	0	1	ku-v°-RE	3	CV-CV-CV	0	0								
+précité	pResite	pʁesite	précité	ADJ	ADJ	m	s		0.003	0.003	0.035	0.00153	1	7	7	1.8000	1.8000	CCVVCVCVV	CCVCVCV	1	3	0	3	pRe-si-te	3	CCV-CV-CV	7	6	citer	1-1-1	_pré/cit(er).é	89	28			
+argumenteras	aRgym@t°Ra	aʁgymɑ̃təʁa	argumenter	VER	VER		s	ind:fut:2	0.006	0.006	1.934	0.00306	0	12	10	2.4000	2.6500	VCCVCVCCVCVC	VCCVCVCVVCV	1	3	0	1	aR-gy-m@-t°-Ra	5	VC-CV-CV-CV-CV	0	0								
+couchages	kuSaZ	kuʃaʒ	couchage	NOM	NOM	m	p		0.028	0.028	1.981	0.01378	0	9	5	2.2000	1.6000	CVVCCVCVC	CVCVC	0	7	0	1	ku-SaZ	2	CV-CVC	0	5								
+cannisses	kanis	kanis	cannisse	NOM	NOM	f	p		0.003	0.003	0.003	0.00153	0	9	5	2.3500	1.6000	CVCCVCCVC	CVCVC	1	7	0	2	ka-nis	2	CV-CVC	0	5								
+liquidions	likidj§	likidjɔ̃	liquider	VER	VER		p	ind:imp:1	0.009	0.009	5.604	0.00459	0	10	7	2.6500	2.2500	CVCVVCVVCC	CVCVCYVV	0	2	0	0	li-ki-dj§	3	CV-CV-CYV	0	0				100	26			
+opéreraient	opeR°RE	opeʁəʁɛ	opérer	VER	VER		p	cnd:pre:3	0.009	0.009	28.130	0.00459	0	11	7	2.3500	1.8500	VCVVCVCVVVCC	VCVCVVCV	1	3	0	2	o-pe-R°-RE	4	V-CV-CV-CV	0	0				100	16			
+assoiffes	aswaf	aswaf	assoiffer	VER	VER		s	ind:pre:2	0.006	0.006	2.222	0.00306	0	9	5	2.3000	1.7500	VCCVVCCVC	VCYVC	3	1	0	2	a-swaf	2	V-CYVC	0	0								
+reversais	R°vERsE	ʁəvɛʁsɛ	reverser	VER	VER		s	ind:imp:2	0.003	0.003	0.668	0.00153	0	9	7	1.8500	1.6500	CVCVCCVVC	CVVCVCCV	2	6	0	2	R°-vER-sE	3	CV-CVC-CV	0	0								
+étrennes	etREn	etʁɛn	étrenner	VER	VER,NOM		s	sub:pre:2,ind:pre:2	0.016	0.209	0.203	0.08420	0	8	5	1.8500	1.6500	VVCCVCCVC	VCCVC	2	6	1	3	e-tREn	2	V-CCVC	0	4				84	19	768.7894737	0.39535531	0.208333333
+pulsoréacteur	pylsOReakt9R	pylsɔʁeaktœʁ	pulsoréacteur	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	13	12	4.9500	5.0000	CVCCVCVVVCCVVC	CVCCVCVVCCVC	0	0	0	0	pyl-sO-Re-ak-t9R	5	CVC-CV-CV-VC-CVC	6	6								
+gouttières	gutjER	gutjɛʁ	gouttière	NOM	NOM	f	p		0.627	0.627	1.953	0.22964	0	10	6	2.8000	1.8500	CVVCCVVVCVC	CVCYVC	0	2	0	1	gu-tjER	2	CV-CYVC	0	5				85	21	728.6666667	-0.083542518	0
+diamantin	djam@t5	djamɑ̃tɛ̃	diamantin	ADJ	ADJ	m	s		0.013	0.013	0.025	0.00459	1	9	7	2.7000	2.5500	CVVCVCCVC	CYVCVCV	0	1	0	1	dja-m@-t5	3	CYV-CV-CV	9	7	diamant	0-1-1	/diam(ant).in	32	25			
+ôtes	ot	ot	ôter	VER	VER		s	ind:pre:2,sub:pre:2	0.348	0.351	13.661	0.16687	0	4	2	1.4500	1.0000	VVCVC	VC	6	50	0	7	ot	1	VC	0	2				89	28			
+indigènes	5diZEn	ɛ̃diʒɛn	indigène	NOM	NOM,ADJ	e	p		1.946	2.544	2.383	0.83588	0	9	6	2.2500	2.2500	VCCVCVVCVC	VCVCVC	0	0	1	3	5-di-ZEn	3	V-CV-CVC	0	5				100	22	646.12	-0.331233743	0
+reconnaîtrez	R°konEtRe	ʁəkonɛtʁe	reconnaître	VER	VER		p	ind:fut:2	0.592	0.592	107.842	0.27250	0	12	9	2.4500	2.1000	CVCVCCVVVCCVC	CVVCVCVCCV	1	4	0	0	R°-ko-nE-tRe	4	CV-CV-CV-CCV	0	0				100	18			
+berthon	bERt§	bɛʁtɔ̃	berthon	NOM	NOM	m	s		0.006	0.006	0.006	0.00306	1	7	5	2.8000		CVCCCVC	CVCCVV	0	3	0	0	bER-t§	2	CVC-CV	6	5								
+tisa	tiza	tiza	tiser	VER	VER		s	ind:pas:3	0.009	0.009	0.101	0.00153	0	4	4	1.5500	1.3000	CVCV	CVCV	7	12	0	0	ti-za	2	CV-CV	0	0				56	23			
+briquais	bRikE	bʁikɛ	briquer	VER	VER		s	ind:imp:1	0.006	0.006	0.320	0.00306	0	8	5	1.9000	1.1000	CCVCVVVC	CCVCV	2	13	0	2	bRi-kE	2	CCV-CV	0	5				84	13			
+récompensiez	Rek§p@sje	ʁekɔ̃pɑ̃sje	récompenser	VER	VER		p	ind:imp:2	0.006	0.006	9.946	0.00306	0	12	9	2.5000	2.3000	CVVCVCCVCCVVC	CVCVVCVCYV	0	1	0	0	Re-k§-p@-sje	4	CV-CV-CV-CYV	0	0								
+quittes	kit	kit	quitte	ADJ	ADJ,VER	f	p		5.104	11.642	11.475	4.91427	0	7	3	1.6500	1.0000	CVVCCVC	CVC	5	101	1	7	kit	1	CVC	0	3				90	21	767.9545455	0.087078565	0.12
+thébain	teb5	tebɛ̃	thébain	ADJ	ADJ,NOM	m	s		0.009	0.013	0.022	0.00306	1	7	4	2.7500	1.9500	CCVVCVVC	CVCV	0	1	1	3	te-b5	2	CV-CV	7	4								
+baccalauréat	bakaloRea	bakaloʁea	baccalauréat	NOM	NOM	m	s		0.282	0.282	0.288	0.11482	1	12	9	5.0500	3.7000	CVCCVCVVCVVVC	CVCVCVCVV	0	1	0	0	ba-ka-lo-Re-a	5	CV-CV-CV-CV-V	6	5		0-2-0	/§bacca§/lauréat	100	14	795.0833333	0.186929557	0
+votent	vOt	vɔt	voter	VER	VER		p	ind:pre:3	1.579	1.579	38.987	0.61084	0	6	3	1.6000	1.0000	CVCVCC	CVC	8	23	0	4	vOt	1	CVC	0	2				100	25	677.7272727	-0.279922507	0.041666667
+cureter	kyR°te	kyʁəte	cureter	VER	VER			inf	0.016	0.016	0.022	0.00765	1	7	6	2.1000	1.7500	CVCVCVC	CVCVVCV	1	6	0	0	ky-R°-te	3	CV-CV-CV	6	4	cure	0-1-2	/cur(e).et.er					
+balais	balE	balɛ	balais	ADJ	ADJ,NOM	e	i		0.215	1.778	0.215	0.69351	1	6	4	1.3500	1.0000	CVCVVC	CVCV	10	35	1	9	ba-lE	2	CV-CV	6	4	§balais§	0-1-0	/§balais§	92	13	729.2173913	-0.093387946	0.04
+tubard	tybaR	tybaʁ	tubard	NOM	NOM,ADJ	m	s		0.032	0.066	0.035	0.02603	1	6	5	1.8000	1.7500	CVCVCC	CVCVC	1	3	1	4	ty-baR	2	CV-CVC	6	5	tubercule	0-1-1	/tub(erculeux).ard	31	16			
+possédé	posede	posede	possédé	NOM	NOM,ADJ,VER	m	s		0.339	3.620	0.788	1.33956	1	7	6	2.3000	1.6500	CVCCVVCVV	CVCVCV	1	5	2	13	po-se-de	3	CV-CV-CV	8	6	posséder	0-1-1	/posséd(er).é	100	17	724.8333333	-0.208773905	0
+troublerai	tRubl°Re	tʁubləʁe	troubler	VER	VER		s	ind:fut:1	0.016	0.016	9.380	0.00459	0	10	8	2.2000	1.7500	CCVVCCVCVV	CCVCCVVCV	1	4	0	0	tRu-bl°-Re	3	CCV-CCV-CV	0	0								
+reviendrais	R°vj5dRE	ʁəvjɛ̃dʁɛ	revenir	VER	VER		s	cnd:pre:2,cnd:pre:1	6.028	6.028	579.816	2.67759	0	11	8	1.7000	1.7500	CVCVVCCCVVC	CVVCYVCCV	3	5	0	3	R°-vj5-dRE	3	CV-CYV-CCV	0	0				100	27	671.3478261	-0.315364737	0
+musiquent	myzik	myzik	musiquer	VER	VER		p	ind:pre:3	0.003	0.003	0.111	0.00153	0	9	5	2.7000	1.8000	CVCVCVVCC	CVCVC	0	2	0	3	my-zik	2	CV-CVC	0	5								
+entre-tueraient	@tR2tyRE	ɑ̃tʁøtyʁɛ	entre-tuer	VER	VER		p	cnd:pre:3	0.022	0.022	1.427	0.01072	0	15	8	3.4000	2.2500	VCCCV-CVVCVVVCC	VCCVCVCV	0	4	0	1	@-tR2-ty-RE	4	V-CCV-CV-CV	0	0								
+méchait	meSE	meʃɛ	mécher	VER	VER		s	ind:imp:3	0.003	0.003	1.127	0.00153	0	7	4	1.7000	1.4500	CVVCCVVC	CVCV	6	11	0	0	me-SE	2	CV-CV	0	0								
+hommes-sandwichs	Oms@dwiS	ɔmsɑ̃dwiʃ	homme-sandwich	NOM	NOM	m	p		0.013	0.013	0.079	0.00306	0	16	8	7.9000	3.9000	CVCCVC-CVCCCVCCC	VCCVCYVC	0	0	0	0	Om-s@-dwiS	3	VC-CV-CYVC	0	0								
+redonneras	R°dOn°Ra	ʁədɔnəʁa	redonner	VER	VER		s	ind:fut:2	0.022	0.022	8.769	0.01072	0	10	8	1.8000	1.7000	CVCVCCVCVC	CVVCVCVVCV	1	5	0	1	R°-dO-n°-Ra	4	CV-CV-CV-CV	0	0				93	33			
+local	lokal	lokal	local	NOM	NOM,ADJ	m	s		3.671	12.472	7.930	4.96785	1	5	5	1.7500	1.8000	CVCVC	CVCVC	4	4	1	3	lo-kal	2	CV-CVC	5	5	local	0-1-0	/local	100	17	605.7826087	-0.779689484	0
+tabassait	tabasE	tabasɛ	tabasser	VER	VER		s	ind:imp:3	0.339	0.339	12.905	0.15462	0	9	6	2.0500	1.8000	CVCVCCVVC	CVCVCV	2	3	0	2	ta-ba-sE	3	CV-CV-CV	0	0				92	26			
+piraterie	piRat°Ri	piʁatəʁi	piraterie	NOM	NOM	f	s		0.737	0.737	0.756	0.24036	1	9	8	2.3500	2.4000	CVCVCVCVV	CVCVCVVCV	0	4	0	1	pi-Ra-t°-Ri	4	CV-CV-CV-CV	8	6	pirate	0-1-2	/pirat(e).erie	90	20	911.375	1.040573358	0.291666667
+dorsales	dORsal	dɔʁsal	dorsal	ADJ	ADJ,NOM	f	p		0.114	0.133	1.089	0.05971	0	8	6	2.2500	2.0000	CVCCVCVC	CVCCVC	0	0	1	4	dOR-sal	2	CVC-CVC	0	6				90	33			
+décocherait	dekOS°RE	dekɔʃəʁɛ	décocher	VER	VER		s	cnd:pre:3	0.003	0.003	0.468	0.00153	0	11	8	1.9500	1.6000	CVVCVCCVCVVC	CVCVCVVCV	0	7	0	0	de-kO-S°-RE	4	CV-CV-CV-CV	0	0								
+libidineuse	libidin2z	libidinøz	libidineux	ADJ	ADJ	f	s		0.025	0.025	0.231	0.01225	0	11	9	3.6000	3.6500	CVCVCVCVVCV	CVCVCVCVC	0	0	0	1	li-bi-di-n2z	4	CV-CV-CV-CVC	0	0				93	15			
+pointeras	pw5t°Ra	pwɛ̃təʁa	pointer	VER	VER		s	ind:fut:2	0.035	0.035	33.263	0.01684	0	9	7	1.8000	1.8000	CVVCCVCVC	CYVCVVCV	1	3	0	1	pw5-t°-Ra	3	CYV-CV-CV	0	0				100	15			
+pingre	p5gR	pɛ̃gʁ	pingre	NOM	NOM,ADJ	m	s		0.130	0.392	0.171	0.17453	1	6	4	1.9500	1.8000	CVCCCV	CVCC	0	4	1	3	p5gR	1	CVCC	6	4	pingre	0-1-0	/pingre	95	20	724.1176471	-0.117584375	0.291666667
+modèleront	mOdEl°R§	mɔdɛləʁɔ̃	modeler	VER	VER		p	ind:fut:3	0.003	0.003	1.949	0.00153	0	10	8	2.9000	2.6500	CVCVVCVCVCC	CVCVCVVCVV	0	2	0	0	mO-dE-l°-R§	4	CV-CV-CV-CV	0	0								
+ranimée	Ranime	ʁanime	ranimer	VER	VER	f	s	par:pas:	0.079	0.079	2.168	0.03521	0	7	6	1.7000	1.7000	CVCVCVVV	CVCVCV	1	4	0	5	Ra-ni-me	3	CV-CV-CV	0	6				95	24	774.5833333	0.335617127	0
+éventrations	ev@tRasj§	evɑ̃tʁasjɔ̃	éventration	NOM	NOM	f	p		0.013	0.013	0.051	0.00459	0	12	9	3.5000	2.9500	VVCVCCCVCVVCC	VCVCCVCYVV	0	0	0	1	e-v@-tRa-sj§	4	V-CV-CCV-CYV	0	6								
+sédater	sedate	sedate	sédater	NOM	NOM				0.142	0.142	0.142	0.06583	1	7	6	1.9000	1.9000	CVVCVCVC	CVCVCV	1	2	0	5	se-da-te	3	CV-CV-CV	7	6								
+demain	d°m5	dəmɛ̃	demain	ADV	ADV,NOM				311.190	359.174	311.225	61.80955	1	6	4	1.9500	1.8500	CVCVVC	CVVCV	0	3	1	2	d°-m5	2	CV-CV	2	5	demain	0-1-0	/demain	100	22	643.52	-0.720826822	0
+maoïste	maoist	maoist	maoïste	ADJ	ADJ,NOM	e	s		0.022	0.032	0.032	0.01531	1	7	6	2.4000	1.8500	CVVVVCCV	CVVVCC	2	3	1	3	ma-o-ist	3	CV-V-VCC	7	5		0-1-1	/§mao§.iste	77	22			
+barons	baR§	baʁɔ̃	baron	NOM	NOM	m	p		0.820	0.820	9.244	0.24648	0	6	4	1.3500		CVCVCC	CVCVV	8	108	0	2	ba-R§	2	CV-CV	0	4				100	15	750.5238095	0.134087384	0.083333333
+acrobaties	akRobasi	akʁobasi	acrobatie	NOM	NOM	f	p		0.478	0.478	0.741	0.20208	0	10	8	3.2000	3.0000	VCCVCVCVVC	VCCVCVCV	0	0	0	1	a-kRo-ba-si	4	V-CCV-CV-CV	0	7				96	29	794.68	0.716563487	0
+assainies	aseni	aseni	assainir	VER	VER	f	p	par:pas:	0.013	0.013	0.370	0.00459	0	9	5	2.5500	1.5500	VCCVVCVVC	VCVCV	0	5	0	0	a-se-ni	3	V-CV-CV	0	0								
+encarts	@kaR	ɑ̃kaʁ	encart	NOM	NOM	m	p		0.076	0.076	0.250	0.02909	0	7	4	1.7500	1.3000	VCCVCCC	VCVC	2	10	0	1	@-kaR	2	V-CVC	0	4				94	18	787.6470588	0.8189518	0.291666667
+revêtions	R°vEtj§	ʁəvɛtjɔ̃	revêtir	VER	VER		p	ind:imp:1	0.006	0.006	1.525	0.00306	0	9	7	2.3000	1.9000	CVCVVCVVCC	CVVCVCYVV	0	2	0	0	R°-vE-tj§	3	CV-CV-CYV	0	0								
+fraîche	fRES	fʁɛʃ	frais	ADJ	ADJ,NOM	f	s		8.854	9.491	35.484	3.93601	0	7	4	1.8000	1.2000	CCVVVCCV	CCVC	3	13	1	4	fRES	1	CCVC	4	4				100	17	620.9166667	-0.681688737	0
+ml	mililitR	mililitʁ	ml	NOM	NOM,ADJ:num				0.851	1.003	0.854	0.34140	1	2	8	1.0000	2.9000	CC	CVCVCVCC	23	0	1	3	mi-li-litR	3	CV-CV-CVCC	2	5	millimètre	0-1-0	/millimètre					
+gaffe	gaf	gaf	gaffer	VER	VER,NOM		s	imp:pre:2,ind:pre:1,ind:pre:3	0.763	24.478	1.560	8.64360	0	5	3	1.5500	1.0000	CVCCV	CVC	4	34	1	4	gaf	1	CVC	5	3	gaffe	0-1-1	/gaff(e).e	100	20	719.625	-0.217766735	0.04
+sémite	semit	semit	sémite	NOM	NOM,ADJ	e	s		0.057	0.101	0.104	0.03674	1	6	5	1.9000	1.9000	CVVCVCV	CVCVC	1	2	1	3	se-mit	2	CV-CVC	7	5	Sem	0-1-1	/Sem.ite	61	21			
+clignoteras	kliNOt°Ra	kliɲɔtəʁa	clignoter	VER	VER		s	ind:fut:2	0.003	0.003	1.987	0.00153	0	11	9	2.6000	2.6000	CCVCCVCVCVC	CCVCVCVVCV	0	2	0	1	kli-NO-t°-Ra	4	CCV-CV-CV-CV	0	0								
+maquillait	makijE	makijɛ	maquiller	VER	VER		s	ind:imp:3	0.079	0.079	7.481	0.03827	0	10	6	2.4500	1.8000	CVCVVCCVVC	CVCVYV	2	4	0	2	ma-ki-jE	3	CV-CV-YV	0	0				100	29	761.6956522	0.061975103	0.08
+recraché	R°kRaSe	ʁəkʁaʃe	recracher	VER	VER	m	s	par:pas:	0.377	0.377	2.323	0.17146	0	8	7	1.7500	1.6500	CVCCVCCVV	CVVCCVCV	2	5	0	5	R°-kRa-Se	3	CV-CCV-CV	0	7				87	24			
+perforante	pERfoR@t	pɛʁfoʁɑ̃t	perforant	ADJ	ADJ	f	s		0.117	0.117	0.491	0.05511	0	10	8	2.2000	2.6000	CVCCVCVCCV	CVCCVCVC	1	0	0	1	pER-fo-R@t	3	CVC-CV-CVC	0	0								
+subsume	sypsym	sypsym	subsumer	VER	VER		s	ind:pre:3	0.003	0.003	0.016	0.00153	0	7	6	2.6000	2.5500	CVCCVCV	CVCCVC	1	0	0	0	syp-sym	2	CVC-CVC	0	0								
+rondelet	R§d°lE	ʁɔ̃dəlɛ	rondelet	NOM	NOM,ADJ	m	s		0.013	0.136	0.013	0.05818	1	8	6	2.5500		CVCCVCVC	CVVCVVCV	0	18	1	1	R§-d°-lE	3	CV-CV-CV	8	7	rond	0-1-1	/rond.elet	90	21			
+boxons	bOks§	bɔksɔ̃	boxon	NOM	NOM,VER	m	p		0.019	0.028	0.320	0.01225	0	6	5	1.8500		CVCVCC	CVCCVV	1	52	1	3	bOk-s§	2	CVC-CV	0	5				100	16	802.4	0.435983357	0.2
+morte	mORt	mɔʁt	mort	ADJ	ADJ,NOM,VER	f	s		14.791	141.139	86.972	33.55787	0	5	4	1.0000	1.0000	CVCCV	CVCC	15	24	2	5	mORt	1	CVCC	0	0				100	29	610.68	-0.670280489	0
+net	nEt	nɛt	net	NOM	NOM,ADJ,ADV	m	s		4.158	16.326	4.396	6.26761	1	3	3	1.0000	1.0000	CVC	CVC	18	31	2	6	nEt	1	CVC	3	3	net	0-1-0	/net			654.0833333	-0.562596244	0
+bourrue	buRy	buʁy	bourru	ADJ	ADJ	f	s		0.070	0.070	0.456	0.03368	0	7	4	1.7500	1.1500	CVVCCVV	CVCV	2	18	0	3	bu-Ry	2	CV-CV	0	4				96	50	667.1428571	-0.178741699	0.125
+anti-immigrés	@tiimigRe	ɑ̃tiimigʁe	anti-immigré	ADJ	ADJ		p		0.009	0.009	0.009	0.00459	0	13	9	5.6000	3.9500	VCCV-VCCVCCVVC	VCVVCVCCV	0	0	0	0	@-ti-i-mi-gRe	5	V-CV-V-CV-CCV	0	0								
+humour	ymuR	ymuʁ	humour	NOM	NOM	m	s		17.212	17.212	17.234	6.76822	1	6	4	1.9500	1.8500	CVCVVC	VCVC	1	2	0	1	y-muR	2	V-CVC	5	3	humeur	0-1-1	/hum(eu/or).our	100	28	626.6363636	-0.64711811	0.083333333
+évacué	evak8e	evakɥe	évacué	ADJ	ADJ,NOM,VER	m	s		0.123	2.342	0.370	0.99510	1	6	6	1.7000	1.7000	VVCVCVVV	VCVCYV	4	6	2	12	e-va-k8e	3	V-CV-CYV	7	6	vacuité	1-1-1	_é/vacu(ité).é	100	25	666.3043478	-0.366454044	0
+faxerons	faks°R§	faksəʁɔ̃	faxer	VER	VER		p	ind:fut:1	0.006	0.006	2.744	0.00306	0	8	7	1.8500	1.8000	CVCVCVCC	CVCCVVCVV	2	3	0	1	fak-s°-R§	3	CVC-CV-CV	0	0								
+différent	difeR@	difeʁɑ̃	différent	ADJ	ADJ	m	s		74.791	74.791	152.772	25.96295	1	9	6	1.7500	1.6000	CVCCVVCVCC	CVCVCV	3	5	0	5	di-fe-R@	3	CV-CV-CV	10	6	{fér}	1-1-1	_di(s)/f/{fér}.ent	89	19	621.0909091	-0.69829331	0
+révérent	ReveR@	ʁeveʁɑ̃	révérent	NOM	NOM				0.006	0.013	0.006	0.00612	1	8	6	1.7500	1.6000	CVVCVVCVCC	CVCVCV	4	5	0	5	Re-ve-R@	3	CV-CV-CV	10	6								
+trois-huit	tRwa8it	tʁwaɥit	trois-huit	NOM	NOM	m			0.098	0.098	0.101	0.02296	1	10	7	4.2500	2.7500	CCVVC-CVVC	CCYVYVC	0	0	0	0	tRwa-8it	2	CCYV-YVC	7	5	trois	0-2-0	/trois/huit					
+provincial	pRov5sjal	pʁovɛ̃sjal	provincial	NOM	NOM,ADJ	m	s		0.165	0.544	0.285	0.22658	1	10	9	3.3000	3.5500	CCVCVCCVVC	CCVCVCYVC	0	0	1	3	pRo-v5-sjal	3	CCV-CV-CYVC	10	7		0-1-1	/§provinc(e)§.ial	100	21	823.5217391	0.479276682	0.115384615
+dégraissera	degREs°Ra	degʁɛsəʁa	dégraisser	VER	VER		s	ind:fut:3	0.003	0.003	0.266	0.00153	0	11	9	2.3500	2.0000	CVVCCVVCCVCV	CVCCVCVVCV	0	0	0	0	de-gRE-s°-Ra	4	CV-CCV-CV-CV	0	0								
+épatée	epate	epate	épater	VER	VER,ADJ	f	s	par:pas:	0.354	0.377	4.972	0.17606	0	6	5	1.7500	1.6000	VVCVCVVV	VCVCV	1	7	1	8	e-pa-te	3	V-CV-CV	0	5				93	15			
+peaufinez	pofine	pofine	peaufiner	VER	VER		p	imp:pre:2,ind:pre:2	0.028	0.028	1.136	0.01378	0	9	6	2.3000	1.7500	CVVVCVCVC	CVCVCV	2	4	0	4	po-fi-ne	3	CV-CV-CV	0	6								
+dilacération	dilaseRasj§	dilaseʁasjɔ̃	dilacération	NOM	NOM	f	s		0.003	0.003	0.003	0.00153	1	12	11	3.5500	3.5500	CVCVCVVCVCVVC	CVCVCVCVCYVV	0	0	0	0	di-la-se-Ra-sj§	5	CV-CV-CV-CV-CYV	9	6								
+bouillonnements	bujOn°m@	bujɔnəmɑ̃	bouillonnement	NOM	NOM	m	p		0.016	0.016	0.133	0.00765	0	15	8	3.4500	2.6000	CVVVCCVCCVCVCCC	CVYVCVVCV	0	1	0	1	bu-jO-n°-m@	4	CV-YV-CV-CV	0	5				100	23			
+biomécanicien	bjOmekanisj5	bjɔmekanisjɛ̃	biomécanicien	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	13	12	4.7000	5.0000	CVVCVVCVCVCVVC	CYVCVCVCVCYV	0	0	0	0	bjO-me-ka-ni-sj5	5	CYV-CV-CV-CV-CYV	11	3								
+dièse	djEz	djɛz	diéser	VER	VER,NOM		s	ind:pre:3	0.361	0.652	0.364	0.20208	0	5	4	1.8000	1.8000	CVVVCV	CYVC	2	4	1	3	djEz	1	CYVC	3	3		0-1-0	/diese	94	19	850.75	0.564195294	0.291666667
+persuadiez	pERsyadje	pɛʁsyadje	persuader	VER	VER		p	ind:imp:2	0.051	0.051	16.984	0.02449	0	10	9	2.5500	2.7500	CVCCVVCVVC	CVCCVVCYV	0	0	0	0	pER-sy-a-dje	4	CVC-CV-V-CYV	0	0				100	27			
+amendons	am@d§	amɑ̃dɔ̃	amender	VER	VER		p	ind:pre:1	0.019	0.019	0.962	0.00919	0	8	5	1.9000		VCVCCVCC	VCVCVV	1	5	0	0	a-m@-d§	3	V-CV-CV	0	0								
+efficacement	efikas°m@	efikasəmɑ̃	efficacement	ADV	ADV				1.259	1.259	1.259	0.59247	1	12	9	3.7000	2.9500	VCCVCVCVCVCC	VCVCVCVVCV	0	0	0	0	e-fi-ka-s°-m@	5	V-CV-CV-CV-CV	9	7	effet	0-1-1	/efficace.ment			711.2173913	-0.120728934	0.08
+quenouilles	k°nuj	kənuj	quenouille	NOM	NOM	f	p		0.044	0.044	0.120	0.01225	0	11	5	2.8000	2.0000	CVVCVVVCCVC	CVVCVY	0	1	0	1	k°-nuj	2	CV-CVY	0	5				90	10			
+repérages	R°peRaZ	ʁəpeʁaʒ	repérage	NOM	NOM	m	p		0.241	0.241	1.858	0.10563	0	9	7	2.6000	1.9500	CVCVVCVCVC	CVVCVCVC	0	0	0	1	R°-pe-RaZ	3	CV-CV-CVC	0	8				100	20			
+hypersensibilité	ipERs@sibilite	ipɛʁsɑ̃sibilite	hypersensibilité	NOM	NOM	f	s		0.142	0.142	0.142	0.06889	1	16	14	5.3500	4.6500	CVCVCCVCCVCVCVCVV	VCVCCVCVCVCVCV	0	0	0	0	i-pER-s@-si-bi-li-te	7	V-CVC-CV-CV-CV-CV-CV	12	10	sensible	1-1-0	_hyper/sensibilité	100	28			
+impliquerais	5plik°RE	ɛ̃plikəʁɛ	impliquer	VER	VER		s	cnd:pre:1,cnd:pre:2	0.127	0.127	69.342	0.05818	0	12	8	2.4000	1.8000	VCCCVCVVCVVC	VCCVCVVCV	1	4	0	3	5-pli-k°-RE	4	V-CCV-CV-CV	0	0				94	19			
+tarpéiennes	taRpejEn	taʁpejɛn	tarpéiennes	NOM	NOM				0.003	0.003	0.003	0.00153	1	11	8	2.9000	2.9000	CVCCVVVVCCVC	CVCCVYVC	0	0	0	1	taR-pe-jEn	3	CVC-CV-YVC	12	6								
+reconfigurer	R°k§figyRe	ʁəkɔ̃figyʁe	reconfigurer	VER	VER			inf	0.430	0.430	0.915	0.18830	1	12	10	2.2500	3.4000	CVCVCCVCVCVC	CVVCVVCVCVCV	2	0	0	3	R°-k§-fi-gy-Re	5	CV-CV-CV-CV-CV	11	12	figure	2-1-1	_re_con/figur(e).er	96	28			
+trempant	tR@p@	tʁɑ̃pɑ̃	tremper	VER	VER	e		par:p	0.092	0.092	12.190	0.04287	0	8	5	1.8500	1.5000	CCVCCVCC	CCVCV	3	9	0	0	tR@-p@	2	CCV-CV	0	0				100	19	803.4347826	0.195405909	0.08
+piquerons	pik°R§	pikəʁɔ̃	piquer	VER	VER	m	p		0.003	0.003	36.93	0.00153	0	9	6	1.9500	1.6000	CVCVVCVCC	CVCVVCVV	1	8	0	1	pi-k°-R§	3	CV-CV-CV	0	0								
+dédaigniez	dedeNje	dedeɲje	dédaigner	VER	VER		p	ind:imp:2	0.006	0.006	0.854	0.00306	0	10	7	2.5000	2.2000	CVVCVVCCVVC	CVCVCYV	0	0	0	0	de-de-Nje	3	CV-CV-CYV	0	0								
+rétame	Retam	ʁetam	rétamer	VER	VER		s	imp:pre:2,ind:pre:3,ind:pre:1	0.063	0.063	0.592	0.02756	0	6	5	1.7000	1.8500	CVVCVCV	CVCVC	2	1	0	2	Re-tam	2	CV-CVC	0	0				100	24			
+roulantes	Rul@t	ʁulɑ̃t	roulant	ADJ	ADJ,NOM	f	p		0.111	0.123	7.566	0.05205	0	9	5	1.7000	1.5500	CVVCVCCVC	CVCVC	3	7	1	3	Ru-l@t	2	CV-CVC	0	5				95	21			
+secco	seko	seko	secco	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	5	4	2.0500	1.7000	CVCCV	CVCV	0	5	0	0	se-ko	2	CV-CV	5	4	Seccotine	0-1-0	/Secco(tine)	4	25			
+élaboreront	elabOR°R§	elabɔʁəʁɔ̃	élaborer	VER	VER		p	ind:fut:3	0.006	0.006	4.215	0.00306	0	11	9	2.7500	2.5000	VVCVCVCVCVCC	VCVCVCVVCVV	1	3	0	1	e-la-bO-R°-R§	5	V-CV-CV-CV-CV	0	0								
+exterminerez	EkstERmin°Re	ɛkstɛʁminəʁe	exterminer	VER	VER		p	ind:fut:2	0.003	0.003	5.339	0.00153	0	12	12	2.5500	2.8500	VCCVCCVCVCVC	VCCCVCCVCVVCV	0	3	0	1	Ek-stER-mi-n°-Re	5	VC-CCVC-CV-CV-CV	0	0								
+dépolies	depoli	depoli	dépolir	VER	VER,ADJ	f	p	par:pas:	0.003	0.009	0.025	0.00459	0	8	6	1.8000	1.9000	CVVCVCVVC	CVCVCV	1	1	1	7	de-po-li	3	CV-CV-CV	0	6				81	16			
+sablière	sablijER	sablijɛʁ	sablière	NOM	NOM	f	s		0.047	0.047	0.047	0.00919	1	8	8	2.4000	2.5500	CVCCVVVCV	CVCCVYVC	0	0	0	0	sa-bli-jER	3	CV-CCV-YVC	6	7	sable	0-1-1	/sabl(e).ière	88	18			
+corniste	kORnist	kɔʁnist	corniste	NOM	NOM	e	s		0.013	0.013	0.013	0.00612	1	8	7	2.2000	2.3500	CVCCVCCV	CVCCVCC	0	0	0	0	kOR-nist	2	CVC-CVCC	6	6								
+élèveras	elEv°Ra	elɛvəʁa	élever	VER	VER		s	ind:fut:2	0.120	0.120	49.930	0.05358	0	8	7	2.0000	1.7500	VVCVVCVCVC	VCVCVVCV	1	4	0	1	e-lE-v°-Ra	4	V-CV-CV-CV	0	0				100	21			
+conseilliez	k§seje	kɔ̃seje	conseiller	VER	VER		p	ind:imp:2	0.057	0.057	28.690	0.02756	0	11	6	2.5000	1.8500	CVCCVVCCVVC	CVVCVYV	0	2	0	6	k§-se-je	3	CV-CV-YV	0	6								
+cigarière	sigaRjER	sigaʁjɛʁ	cigarier	NOM	NOM	f	s		0.013	0.013	0.013	0.00459	0	9	8	2.8500	2.8500	CVCVCVVVCV	CVCVCYVC	0	0	0	1	si-ga-RjER	3	CV-CV-CYVC	7	0								
+babacools	babakOOl	babakɔɔl	babacools	NOM	NOM	e	p		0.003	0.003	0.003	0.00153	1	9	8	3.8000	3.7000	CVCVCVVCC	CVCVCVVC	0	0	0	0	ba-ba-kO-Ol	4	CV-CV-CV-VC	9	6								
+ontologie	§toloZi	ɔ̃toloʒi	ontologie	NOM	NOM	f	s		0.038	0.038	0.038	0.01531	1	9	7	2.4000	1.8000	VCCVCVCVV	VVCVCVCV	1	3	0	0	§-to-lo-Zi	4	V-CV-CV-CV	9	8		1-0-2	_onto.log(ie).ie	42	28			
+emménagent	@menaZ	ɑ̃menaʒ	emménager	VER	VER		p	ind:pre:3	0.389	0.389	21.617	0.17912	0	10	6	2.0500	1.7000	VCCVVCVCVCC	VCVCVC	0	22	0	2	@-me-naZ	3	V-CV-CVC	0	0				93	15	877.7272727	0.742628885	0.12
+épinglette	ep5glEt	epɛ̃glɛt	épinglette	NOM	NOM	f	s		0.041	0.041	0.047	0.01531	1	10	7	2.7000	2.5500	VVCVCCCVCCV	VCVCCVC	0	0	0	1	e-p5-glEt	3	V-CV-CCVC	9	6	épingle	0-1-1	/épingl(e).ette					
+saussaies	sosE	sosɛ	saussaie	NOM	NOM	f	p		0.003	0.003	0.003	0.00153	0	9	4	2.7500	1.2000	CVVCCVVVC	CVCV	0	13	0	0	so-sE	2	CV-CV	0	0								
+essayai	esejE	esejɛ	essayer	VER	VER		s	ind:pas:1	0.301	0.301	837.753	0.13625	0	7	5	1.7500	1.6500	VCCVVVV	VCVYV	2	6	0	3	e-se-jE	3	V-CV-YV	0	0				100	24	669.7894737	-0.373488469	0.130434783
+rassis	Rasi	ʁasi	rassis	ADJ	ADJ,VER	m	i		0.073	0.718	0.076	0.30006	1	6	4	1.4500	1.0000	CVCCVC	CVCV	6	17	1	5	Ra-si	2	CV-CV	6	4	asseoir	1-1-1	_r/ass(eoir).is	82	28	764.3684211	0.445538578	0.130434783
+verbalisations	vERbalizasj§	vɛʁbalizasjɔ̃	verbalisation	NOM	NOM	f	p		0.003	0.003	0.051	0.00153	0	14	12	3.5000	3.2000	CVCCVCVCVCVVCC	CVCCVCVCVCYVV	0	0	0	1	vER-ba-li-za-sj§	5	CVC-CV-CV-CV-CYV	0	9								
+infirmé	5fiRme	ɛ̃fiʁme	infirmer	VER	VER	m	s	par:pas:	0.038	0.038	0.424	0.01837	0	7	6	1.7500	1.7000	VCCVCCVV	VCVCCV	3	4	0	5	5-fiR-me	3	V-CVC-CV	0	6				90	30			
+méconnaissent	mekonEs	mekonɛs	méconnaître	VER	VER		p	ind:pre:3	0.006	0.006	0.190	0.00306	0	13	7	3.1500	2.3000	CVVCVCCVVCCVCC	CVCVCVC	0	0	0	1	me-ko-nEs	3	CV-CV-CVC	0	0				95	21			
+instruisant	5stR8iz@	ɛ̃stʁɥizɑ̃	instruire	VER	VER	e		par:p	0.022	0.022	3.136	0.01072	0	11	8	2.4500	2.1500	VCCCCVVCVCC	VCCCYVCV	2	4	0	0	5s-tR8i-z@	3	VC-CCYV-CV	0	0				100	22			
+déguster	degyste	degyste	déguster	VER	VER			inf	1.206	1.206	2.475	0.54501	1	8	7	1.8000	1.7500	CVVCVCCVC	CVCVCCV	2	4	0	4	de-gys-te	3	CV-CVC-CV	8	7	goût	1-1-1	_dé/g(o)û/st.er	100	24	675.1818182	-0.529550493	0.12
+retraçables	R°tRasabl	ʁətʁasabl	retraçable	ADJ	ADJ	e	p		0.006	0.006	0.009	0.00306	0	11	9	3.1000	2.8500	CVCCVVCVCCVC	CVVCCVCVCC	0	0	0	1	R°-tRa-sabl	3	CV-CCV-CVCC	0	8								
+cerisaie	s°RizE	səʁizɛ	cerisaie	NOM	NOM	f	s		0.108	0.108	0.111	0.02756	1	8	6	2.7500		CVCVCVVV	CVVCVCV	0	1	0	0	s°-Ri-zE	3	CV-CV-CV	6	7	cerise	0-1-1	/ceris(e).aie	68	29			
+estimés	Estime	ɛstime	estimer	VER	VER	m	p	par:pas:	0.456	0.456	19.699	0.20667	0	7	6	1.9500	1.7000	VCCVCVVC	VCCVCV	2	5	0	5	Es-ti-me	3	VC-CV-CV	0	6				100	25			
+tenant	t°n@	tənɑ̃	tenant	NOM	NOM,VER,ADJ	m	s		0.304	5.278	0.592	2.35915	1	6	4	1.6500	1.5500	CVCVCC	CVVCV	3	8	2	4	t°-n@	2	CV-CV	6	5	tenir	0-1-1	/ten(ir).ant	88	25	645.64	-0.518357722	0
+hackers	ak9R	akœʁ	hacker	NOM	NOM	m	p		1.570	1.573	5.582	0.34599	0	7	4	1.8000	1.3000	CVCCVCC	VCVC	1	12	0	3	a-k9R	2	V-CVC	0	4				86	23			
+ventraux	v@tRO	vɑ̃tʁɔ	ventral	ADJ	ADJ	m	p		0.032	0.032	0.332	0.01378	0	8	5	2.3500	1.8500	CVCCCVVC	CVCCV	1	3	0	0	v@-tRO	2	CV-CCV	0	0								
+chicaneuse	Sikan2z	ʃikanøz	chicaneur	ADJ	ADJ,NOM	f	s		0.006	0.013	0.032	0.00459	0	10	7	2.6500	2.5000	CCVCVCVVCV	CVCVCVC	0	1	1	1	Si-ka-n2z	3	CV-CV-CVC	0	0								
+féériquement	feeRikm@	feeʁikmɑ̃	féériquement	NOM	NOM				0.003	0.003	0.003	0.00153	1	12	8	3.2500	2.9000	CVVVVCVCVVCVCC	CVVCVCCV	0	0	0	0	fe-e-Rik-m@	4	CV-V-CVC-CV	11	7								
+ionisée	jOnize	jɔnize	ioniser	VER	VER,ADJ	f	s	par:pas:	0.019	0.073	0.111	0.02603	0	7	6	1.9000	2.3500	VVCVCVVV	YVCVCV	1	2	1	4	jO-ni-ze	3	YV-CV-CV	0	0				80	15			
+dorsales	dORsal	dɔʁsal	dorsale	NOM	ADJ,NOM	f	p		0.009	0.133	0.104	0.05971	0	8	6	2.2500	2.0000	CVCCVCVC	CVCCVC	0	0	1	4	dOR-sal	2	CVC-CVC	0	6				90	33			
+patrouillent	patRuj	patʁuj	patrouiller	VER	VER		p	ind:pre:3	0.566	0.566	4.025	0.25413	0	12	6	2.3000	1.7500	CVCCVVVCCVCC	CVCCVY	1	18	0	4	pa-tRuj	2	CV-CCVY	0	6				100	16			
+élevées	El°ve	ɛləve	élevé	ADJ	ADJ,VER	f	p		1.516	1.823	25.411	0.82670	0	7	5	1.8500	1.7000	VVCVCVVVC	VCVVCV	0	5	1	9	E-l°-ve	3	V-CV-CV	0	6				100	21	713.1818182	-0.309790426	0
+cèdres	sEdR	sɛdʁ	cèdre	NOM	NOM	m	p		0.203	0.203	0.744	0.07655	0	6	4	1.8000	1.7000	CVVCCVC	CVCC	2	20	0	1	sEdR	1	CVCC	0	4				94	19	718.8181818	-0.100527391	0.083333333
+prononcée	pRon§se	pʁonɔ̃se	prononcé	ADJ	ADJ,VER	f	s		0.149	0.703	0.848	0.30925	0	9	7	2.3000	2.0000	CCVCVCCVVV	CCVCVVCV	1	4	1	9	pRo-n§-se	3	CCV-CV-CV	0	8				100	22	696.88	-0.256485585	0
+brassée	bRase	bʁase	brasser	VER	VER,NOM	f	s	par:pas:	0.057	0.130	1.513	0.06124	0	7	5	1.7000	1.0000	CCVCCVVV	CCVCV	3	17	1	6	bRa-se	2	CCV-CV	6	5	bras	0-1-1	/bras[s}.ée	100	23	709.7826087	-0.310723242	0.08
+affligèrent	afliZER	afliʒɛʁ	affliger	VER	VER		p	ind:pas:3	0.003	0.003	1.513	0.00153	0	11	7	2.7500	1.9000	VCCCVCVVCVCC	VCCVCVC	0	1	0	0	a-fli-ZER	3	V-CCV-CVC	0	0				96	28			
+mafique	mafik	mafik	mafique	ADJ	ADJ	e	s		0.003	0.003	0.003	0.00153	1	7	5	1.8500	1.7500	CVCVCVV	CVCVC	3	5	0	0	ma-fik	2	CV-CVC	5	4								
+imparti	5paRti	ɛ̃paʁti	impartir	VER	VER,ADJ	m	s	par:pas:	0.149	0.421	0.158	0.19443	0	7	6	1.9000	1.9000	VCCVCCV	VCVCCV	0	0	1	5	5-paR-ti	3	V-CVC-CV	7	6	part	1-1-1	_i(n)/m/part.i	85	21			
+palmitique	palmitik	palmitik	palmitique	ADJ	ADJ	m	s		0.019	0.019	0.022	0.00765	1	10	8	2.8000	2.8500	CVCCVCVCVV	CVCCVCVC	0	0	0	1	pal-mi-tik	3	CVC-CV-CVC	7	6								
+niches	niS	niʃ	nicher	VER	VER,NOM		s	ind:pre:2	0.006	0.206	0.997	0.07502	0	6	3	1.5000	1.0000	CVCCVC	CVC	8	93	1	4	niS	1	CVC	0	3				100	29	713.56	-0.105931866	0
+hl	aSEl	aʃɛl	hl	NOM	NOM				0.022	0.114	0.025	0.02909	1	2	4	1.0000	1.3500	CC	VCVC	20	10	0	0	a-SEl	2	V-CVC	2	2								
+identique	id@tik	idɑ̃tik	identique	ADJ	ADJ	e	s		4.804	4.804	10.003	2.07134	1	9	6	2.8500	2.3000	VCVCCVCVV	VCVCVC	0	1	0	1	i-d@-tik	3	V-CV-CVC	9	6	idem	0-1-1	/ide(m/n)[t].ique	100	29	589.5	-0.649077664	0.04
+quantifient	k@tifi	kɑ̃tifi	quantifier	VER	VER		p	ind:pre:3	0.003	0.003	0.323	0.00153	0	11	6	2.8500	2.0000	CVVCCVCVVCC	CVCVCV	0	0	0	2	k@-ti-fi	3	CV-CV-CV	0	0								
+pesant	p2z@	pøzɑ̃	pesant	ADJ	ADJ,VER	m	s		0.778	1.734	1.449	0.71800	1	6	4	1.6000	1.5500	CVCVCC	CVCV	4	8	1	2	p2-z@	2	CV-CV	6	4	peser	0-1-1	/pes(er).ant	96	29	653.6	-0.207667941	0
+panthères	p@tER	pɑ̃tɛʁ	panthère	NOM	NOM	f	p		0.832	0.832	2.547	0.12707	0	9	5	2.6500	1.2500	CVCCCVVCVC	CVCVC	0	12	0	1	p@-tER	2	CV-CVC	0	5				100	19	792.0526316	0.182617701	0.166666667
+trichophyton	tRikOfit§	tʁikɔfitɔ̃	trichophyton	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	12	9	5.3500	3.4000	CCVCCVCCVCVC	CCVCVCVCVV	0	0	0	0	tRi-kO-fi-t§	4	CCV-CV-CV-CV	11	7								
+anti-bombe	@tib§b	ɑ̃tibɔ̃b	anti-bombe	NOM	NOM	f	s		0.082	0.085	0.139	0.03215	1	10	6	3.7000	2.8500	VCCV-CVCCV	VCVCVVC	0	0	0	1	@-ti-b§b	3	V-CV-CVC	8	5	bombe	1-1-0	_anti/bombe					
+bava	bava	bava	baver	VER	VER		s	ind:pas:3	0.003	0.009	8.301	0.00459	0	4	4	1.1500	1.0000	CVCV	CVCV	16	21	0	0	ba-va	2	CV-CV	0	0				100	24			
+contre-offensives	k§tRof@siv	kɔ̃tʁofɑ̃siv	contre-offensive	NOM	NOM	f	p		0.009	0.009	0.177	0.00459	0	17	10	6.3000	4.1000	CVCCCV-VCCVCCVCVC	CVVCCVCVCVC	0	0	0	1	k§-tRo-f@-siv	4	CV-CCV-CV-CVC	0	7								
+jouxtait	ZukstE	ʒukstɛ	jouxter	VER	VER		s	ind:imp:3	0.032	0.032	0.152	0.01378	0	8	6	2.1000	2.4500	CVVCCVVC	CVCCCV	1	2	0	0	Zuk-stE	2	CVC-CCV	0	0						893.5	0.756862403	0.44
+merveilleuse	mERvEj2z	mɛʁvɛjøz	merveilleux	ADJ	ADJ,NOM	f	s		18.725	20.411	69.266	7.67759	0	12	8	3.4500	2.8500	CVCCVVCCVVCV	CVCCVYVC	0	0	1	3	mER-vE-j2z	3	CVC-CV-YVC	0	0				100	20	722.25	-0.109522082	0
+accumuler	akymyle	akymyle	accumuler	VER	VER			inf	1.013	1.013	5.475	0.47612	1	9	7	2.0000	1.9000	VCCVCVCVC	VCVCVCV	2	4	0	5	a-ky-my-le	4	V-CV-CV-CV	8	7	cumul	1-1-1	_a(d)c/cumul(er).er	100	32	672.25	-0.399246607	0
+autoradios	otoRadjo	otoʁadjo	autoradio	NOM	NOM	m	p		0.158	0.158	0.677	0.04440	0	10	8	3.7000	3.5000	VVCVCVCVVC	VCVCVCYV	0	0	0	1	o-to-Ra-djo	4	V-CV-CV-CYV	0	6				96	29			
+entre-déchirez	@tRdeSiRe	ɑ̃tʁdeʃiʁe	entre-déchirer	VER	VER		p	imp:pre:2,ind:pre:2	0.006	0.006	0.136	0.00306	0	14	9	2.8500	3.0000	VCCCV-CVVCCVCVC	VCCCVCVCV	1	29	0	2	@t-Rde-Si-Re	4	VC-CCV-CV-CV	0	0								
+itinérant	itineR@	itineʁɑ̃	itinérant	NOM	NOM,ADJ	m	s		0.089	0.693	0.171	0.28628	1	9	7	2.6500	2.6000	VCVCVVCVCC	VCVCVCV	0	1	1	3	i-ti-ne-R@	4	V-CV-CV-CV	10	5	itinéraire	0-1-1	/itinér(aire).ant	100	26			
+encourageons	@kuRaZ§	ɑ̃kuʁaʒɔ̃	encourager	VER	VER		p	ind:pre:1,imp:pre:1	0.519	0.519	20.297	0.23117	0	12	7	2.4000		VCCVVCVCVVCC	VCVCVCVV	1	4	0	0	@-ku-Ra-Z§	4	V-CV-CV-CV	0	0				89	19			
+daterais	dat°RE	datəʁɛ	dater	VER	VER		s	cnd:pre:1	0.003	0.003	22.532	0.00153	0	8	6	1.8000	1.5500	CVCVCVVC	CVCVVCV	3	12	0	3	da-t°-RE	3	CV-CV-CV	0	0				93	15			
+antigels	@tiZEl	ɑ̃tiʒɛl	antigel	NOM	NOM	m	p		0.003	0.003	0.541	0.00153	0	8	6	2.7500	2.1000	VCCVCVCC	VCVCVC	0	1	0	3	@-ti-ZEl	3	V-CV-CVC	0	6								
+critiquée	kRitike	kʁitike	critiquer	VER	VER	f	s	par:pas:	0.259	0.259	10.794	0.12094	0	9	7	2.3000	2.0000	CCVCVCVVVV	CCVCVCV	1	4	0	5	kRi-ti-ke	3	CCV-CV-CV	0	7				100	25			
+socialisme	sosjalizm	sosjalizm	socialisme	NOM	NOM	m	s		1.171	1.171	1.177	0.33987	1	10	9	2.3000	2.5500	CVCVVCVCCV	CVCYVCVCC	2	1	0	0	so-sja-lizm	3	CV-CYV-CVCC	9	9	social	0-1-1	/social.isme	100	21	802	0.305438293	0
+dystopie	distOpi	distɔpi	dystopie	NOM	NOM	f	s		0.028	0.032	0.028	0.01225	1	8	7	2.6000	2.2500	CVCCVCVV	CVCCVCV	2	2	0	1	dis-tO-pi	3	CVC-CV-CV	8	7								
+réattribuées	ReatRib8e	ʁeatʁibɥe	réattribué	ADJ	ADJ	f	p		0.013	0.013	0.057	0.00612	0	12	9	2.8000	2.7500	CVVVCCCVCVVVVC	CVVCCVCYV	0	0	0	5	Re-a-tRi-b8e	4	CV-V-CCV-CYV	0	8								
+assignais	asiNE	asiɲɛ	assigner	VER	VER		s	ind:imp:1	0.006	0.006	7.864	0.00306	0	9	5	1.9000	1.7000	VCCVCCVVC	VCVCV	2	5	0	2	a-si-NE	3	V-CV-CV	0	0				96	28			
+exsanguino-transfusion	Eks@ginotR@sfyzj§	ɛksɑ̃ginotʁɑ̃sfyzjɔ̃	exsanguino-transfusion	NOM	NOM	f	s		0.003	0.003	0.003	0.00153	1	22	17	11.8000	9.0500	VCCVCCVVCV-CCVCCCVCVVC	VCCVCVCVCCVCCVCYVV	0	0	0	0	Ek-s@-gi-no-tR@s-fy-zj§	7	VC-CV-CV-CV-CCVC-CV-CYV	10	8								
+marlous	maRlu	maʁlu	marlou	NOM	NOM	m	p		0.038	0.038	0.111	0.01378	0	7	5	1.9500	1.8500	CVCCVVC	CVCCV	0	2	0	1	maR-lu	2	CVC-CV	0	5				36	22			
+inquiètes	5kjEt	ɛ̃kjɛt	inquiéter	VER	VER,ADJ		s	sub:pre:2,ind:pre:2	17.291	17.826	238.377	7.29026	0	9	5	2.3500	1.9000	VCCVVVVCVC	VCYVC	0	0	1	4	5-kjEt	2	V-CYVC	0	0				100	23	674.5	-0.326174847	0
+jésuites	Zez8it	ʒezɥit	jésuite	NOM	NOM	m	p		0.396	0.396	0.715	0.13166	0	8	6	2.6000	2.4500	CVVCVVCVC	CVCYVC	0	0	0	1	Ze-z8it	2	CV-CYVC	0	6				92	25	771.625	0.343871994	0.04
+morfondra	mORf§dRa	mɔʁfɔ̃dʁa	morfondre	VER	VER		s	ind:fut:3	0.003	0.003	1.601	0.00153	0	9	8	2.4500	2.3500	CVCCVCCCV	CVCCVVCCV	1	1	0	0	mOR-f§-dRa	3	CVC-CV-CCV	0	0				85	28			
+décathlonien	dekatlOnj5	dekatlɔnjɛ̃	décathlonien	NOM	NOM	m	s		0.006	0.013	0.006	0.00612	1	12	10	4.4500	4.0000	CVVCVCCCVCVVC	CVCVCCVCYV	0	0	0	1	de-kat-lO-nj5	4	CV-CVC-CV-CYV	11	7								
+pirole	piROl	piʁɔl	pirole	NOM	NOM	f	s		0.009	0.009	0.009	0.00153	1	6	5	1.8000	1.6500	CVCVCV	CVCVC	4	7	0	1	pi-ROl	2	CV-CVC	5	5								
+congolais	k§golE	kɔ̃golɛ	congolais	ADJ	ADJ,NOM	m	i		0.098	0.171	0.168	0.05511	1	9	6	2.2000	1.9000	CVCCVCVVC	CVVCVCV	2	1	1	1	k§-go-lE	3	CV-CV-CV	7	7	Congo	0-1-1	/Congo[l].ais	89	19			
+intérioriserais	5teRjORiz°RE	ɛ̃teʁjɔʁizəʁɛ	intérioriser	VER	VER		s	cnd:pre:1	0.003	0.003	0.364	0.00153	0	15	12	3.7000	3.4000	VCCVVCVVCVCVCVVC	VCVCYVCVCVVCV	0	2	0	0	5-te-RjO-Ri-z°-RE	6	V-CV-CYV-CV-CV-CV	0	0								
+valorisante	valORiz@t	valɔʁizɑ̃t	valorisant	ADJ	ADJ	f	s		0.047	0.047	0.206	0.02296	0	11	9	2.4500	2.5500	CVCVCVCVCCV	CVCVCVCVC	1	0	0	1	va-lO-Ri-z@t	4	CV-CV-CV-CVC	0	0				92	28			
+rappelas	Rap°la	ʁapəla	rappeler	VER	VER		s	ind:pas:2	0.003	0.003	291.712	0.00153	0	8	6	1.6500	1.6500	CVCCVCVC	CVCVVCV	3	6	0	2	Ra-p°-la	3	CV-CV-CV	0	0								
+endothéliales	@dOteljal	ɑ̃dɔteljal	endothélial	ADJ	ADJ	f	p		0.016	0.016	0.028	0.00153	0	13	9	5.1000	4.4000	VCCVCCVVCVVCVC	VCVCVCYVC	0	0	0	2	@-dO-te-ljal	4	V-CV-CV-CYVC	0	3								
+masque-espion	maskEspj§	maskɛspjɔ̃	masque-espion	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	13	9	5.8500	3.9500	CVCCVV-VCCVVC	CVCCVCCYVV	0	0	0	0	mas-kEs-pj§	3	CVC-CVC-CYV	7	5	masque	0-2-1	/masque/espion.e					
+intriques	5tRik	ɛ̃tʁik	intriquer	VER	VER		s	ind:pre:2	0.003	0.003	0.035	0.00153	0	9	5	1.7500	1.8000	VCCCVCVVC	VCCVC	3	4	0	1	5-tRik	2	V-CCVC	0	0								
+reparaissez	R°paREse	ʁəpaʁɛse	reparaître	VER	VER		p	imp:pre:2,ind:pre:2	0.013	0.013	0.421	0.00459	0	11	8	2.4500	1.8000	CVCVCVVCCVC	CVVCVCVCV	1	1	0	0	R°-pa-RE-se	4	CV-CV-CV-CV	0	0				82	23			
+intuitions	5t8isj§	ɛ̃tɥisjɔ̃	intuition	NOM	NOM	f	p		0.927	0.927	9.842	0.38426	0	10	7	2.4000	2.6500	VCCVVCVVCC	VCYVCYVV	0	0	0	1	5-t8i-sj§	3	V-CYV-CYV	0	7				100	23	699.3809524	0.100104037	0.08
+rejouaient	R°ZuE	ʁəʒuɛ	rejouer	VER	VER		p	ind:imp:3	0.016	0.016	3.775	0.00765	0	10	5	2.0000	1.7500	CVCVVVVVCC	CVVCVV	1	4	0	0	R°-Zu-E	3	CV-CV-V	0	0				100	18			
+résidions	Rezidj§	ʁezidjɔ̃	résider	VER	VER		p	ind:imp:1	0.003	0.003	4.617	0.00153	0	9	7	2.2000	1.9000	CVVCVCVVCC	CVCVCYVV	1	2	0	0	Re-zi-dj§	3	CV-CV-CYV	0	0								
+cradot	kRado	kʁado	cradot	ADJ	ADJ		s		0.006	0.006	0.006	0.00306	1	6	5	1.9000	1.7500	CCVCVC	CCVCV	1	2	0	4	kRa-do	2	CCV-CV	6	5								
+ammi	ami	ami	ammi	NOM	NOM	m	s		0.130	0.130	0.136	0.01225	1	4	3	1.8500	1.0000	VCCV	VCV	2	21	0	8	a-mi	2	V-CV	4	3								
+auditionnés	OdisjOne	ɔdisjɔne	auditionner	VER	VER	m	p	par:pas:	0.019	0.019	4.152	0.00919	0	11	8	1.9500	1.9000	VVCVCVVCCVVC	VCVCYVCV	3	4	0	1	O-di-sjO-ne	4	V-CV-CYV-CV	0	0								
+fuligules	fyligyl	fyligyl	fuligule	NOM	NOM	m	p		0.003	0.003	0.003	0.00153	0	9	7	3.0000	2.9000	CVCVCVCVC	CVCVCVC	0	0	0	0	fy-li-gyl	3	CV-CV-CVC	0	0								
+éclaires	eklER	eklɛʁ	éclaire	NOM	NOM,VER	f	p		0.038	0.209	0.127	0.09339	0	8	5	1.6500	1.5500	VVCCVVCVC	VCCVC	3	19	1	6	e-klER	2	V-CCVC	0	5				69	33			
+vestimentaire	vEstim@tER	vɛstimɑ̃tɛʁ	vestimentaire	ADJ	ADJ	e	s		1.092	1.092	1.386	0.46693	1	13	10	3.9500	3.6500	CVCCVCVCCVVCV	CVCCVCVCVC	0	0	0	1	vEs-ti-m@-tER	4	CVC-CV-CV-CVC	13	10	veste	0-1-2	/vest(e).iment.aire	100	20	806	0.520226804	0.083333333
+pane	pan	pan	paner	VER	VER		s	ind:pre:1,ind:pre:3	0.063	0.092	0.418	0.03215	0	4	3	1.0000	1.0000	CVCV	CVC	17	93	0	7	pan	1	CVC	0	3								
+astronomie	astRonomi	astʁonomi	astronomie	NOM	NOM	f	s		1.358	1.358	1.358	0.44244	1	10	9	2.4000	2.5500	VCCCVCVCVV	VCCCVCVCV	0	0	0	0	as-tRo-no-mi	4	VC-CCV-CV-CV	10	9	astronomie	1-0-2	_astro.nom(e).ie	100	18	718.44	-0.155529743	0
+scellais	selE	selɛ	sceller	VER	VER		s	ind:imp:1	0.003	0.003	7.968	0.00153	0	8	4	2.2000	1.3000	CCVCCVVC	CVCV	1	12	0	2	se-lE	2	CV-CV	0	0								
+imiteriez	imit°Rje	imitəʁje	imiter	VER	VER		p	cnd:pre:2	0.003	0.003	10.956	0.00153	0	9	8	2.2500	1.9000	VCVCVCVVC	VCVCVVCYV	0	0	0	0	i-mi-t°-Rje	4	V-CV-CV-CYV	0	0								
+chevres	SEvR	ʃɛvʁ	chevres	NOM	NOM	f	p		0.054	0.057	0.054	0.01990	1	7	4	1.8500	1.6500	CCVCCVC	CVCC	1	5	0	3	SEvR	1	CVCC	7	4								
+anéantira	ane@tiRa	aneɑ̃tiʁa	anéantir	VER	VER		s	ind:fut:3	0.399	0.399	14.547	0.18830	0	9	8	2.3000	2.3500	VCVVVCCVCV	VCVVCVCV	0	3	0	1	a-ne-@-ti-Ra	5	V-CV-V-CV-CV	0	0				100	15			
+refléchie	R°fleSi	ʁəfleʃi	refléchie	NOM	NOM				0.009	0.009	0.009	0.00459	1	9	7	2.0500	1.8500	CVCCVVCCVV	CVVCCVCV	4	1	0	3	R°-fle-Si	3	CV-CCV-CV	10	8								
+musiciens	myzisj5	myzisjɛ̃	musicien	ADJ	ADJ,NOM	m	p		0.623	6.016	3.525	1.86467	0	9	7	2.6500	2.6500	CVCVCVVCC	CVCVCYV	0	0	1	3	my-zi-sj5	3	CV-CV-CYV	0	3				100	15	605.125	-0.71516945	0
+renouvelleriez	R°nuvEl°Rje	ʁənuvɛləʁje	renouveler	VER	VER		p	cnd:pre:2	0.003	0.003	4.592	0.00153	0	14	11	3.7000	3.5000	CVCVVCVCCVCVVC	CVVCVCVCVVCYV	0	0	0	0	R°-nu-vE-l°-Rje	5	CV-CV-CV-CV-CYV	0	0								
+lampent	l@p	lɑ̃p	lamper	VER	VER		p	ind:pre:3	0.003	0.003	0.123	0.00153	0	7	3	1.7500	1.0000	CVCCVCC	CVC	3	21	0	3	l@p	1	CVC	0	3				45	24			
+plate	plat	plat	plat	ADJ	ADJ,NOM	e	s		3.459	3.870	13.335	1.43754	0	5	4	1.2500	1.0500	CCVCV	CCVC	8	18	1	5	plat	1	CCVC	5	4	plat	0-1-1	/plat.e	96	29	688.4042553	-0.216080385	0.040816327
+lithosphère	litOsfER	litɔsfɛʁ	lithosphère	NOM	NOM	f	s		0.016	0.016	0.016	0.00459	1	11	8	3.7000	3.3500	CVCCVCCCVVCV	CVCVCCVC	0	0	0	0	li-tOs-fER	3	CV-CVC-CVC	6	5	sphère	1-1-0	_litho/sphère					
+toroïdale	tOROidal	tɔʁɔidal	toroïdal	ADJ	ADJ	f	s		0.009	0.009	0.013	0.00459	0	9	8	3.4500	2.8500	CVCVVVCVCV	CVCVVCVC	0	0	0	1	tO-RO-i-dal	4	CV-CV-V-CVC	0	7								
+radinée	Radine	ʁadine	radiner	VER	VER	f	s	par:pas:	0.006	0.006	0.241	0.00306	0	7	6	1.7500	1.6000	CVCVCVVV	CVCVCV	2	7	0	4	Ra-di-ne	3	CV-CV-CV	0	6				72	18			
+réinterprétés	Re5tERpRete	ʁeɛ̃tɛʁpʁete	réinterpréter	VER	VER	m	p	par:pas:	0.006	0.006	0.098	0.00306	0	13	11	3.1500	3.2500	CVVVCCVCCCVVCVVC	CVVCVCCCVCV	1	1	0	3	Re-5-tER-pRe-te	5	CV-V-CVC-CCV-CV	0	11								
+skins	skin	skin	skin	NOM	NOM	m	p		0.237	0.247	0.835	0.09645	0	5	4	1.4500	1.4500	CCVCC	CCVC	8	10	0	1	skin	1	CCVC	0	4				72	18			
+décos	deko	deko	décos	NOM	NOM	f	p		0.136	0.142	0.136	0.05358	1	5	4	1.5500	1.2000	CVVCVC	CVCV	6	13	0	1	de-ko	2	CV-CV	6	4								
+toiletteuses	twalEt2z	twalɛtøz	toiletteur	NOM	NOM	f	p		0.003	0.003	0.171	0.00153	0	12	8	3.5500	2.6500	CVVCVCCVVCVC	CYVCVCVC	0	0	0	1	twa-lE-t2z	3	CYV-CV-CVC	0	0								
+rirez	RiRe	ʁiʁe	rire	VER	VER		p	ind:fut:2	0.304	0.304	93.041	0.13625	0	5	4	1.2500	1.0000	CVCVC	CVCV	11	24	0	0	Ri-Re	2	CV-CV	0	0				96	31			
+déboursées	debuRse	debuʁse	débourser	VER	VER	f	p	par:pas:	0.003	0.003	0.737	0.00153	0	10	7	2.0000	1.7500	CVVCVVCCVVVC	CVCVCCV	0	3	0	4	de-buR-se	3	CV-CVC-CV	0	7				88	25			
+dernière	dERnjER	dɛʁnjɛʁ	dernier	NOM	NOM,ADJ	f	s		18.861	307.383	68.057	65.59859	0	8	7	2.1500	1.9000	CVCCVVVCV	CVCCYVC	1	0	1	3	dER-njER	2	CVC-CYVC	0	0				100	36	625.04	-0.653443571	0
+doutas	duta	duta	douter	VER	VER		s	ind:pas:2	0.003	0.003	81.373	0.00153	0	6	4	1.6500	1.1500	CVVCVC	CVCV	5	17	0	1	du-ta	2	CV-CV	0	0								
+agonise	agoniz	agoniz	agoniser	VER	VER		s	ind:pre:1,imp:pre:2,ind:pre:3	0.611	0.611	1.573	0.28016	0	7	6	1.6500	1.6000	VCVCVCV	VCVCVC	2	3	0	1	a-go-niz	3	V-CV-CVC	0	0				100	25	736.4736842	0.079463595	0.166666667
+brouilleurs	bRuj9R	bʁujœʁ	brouilleur	NOM	NOM	m	p		0.247	0.247	1.165	0.09645	0	11	6	2.0500	1.7000	CCVVVCCVVCC	CCVYVC	0	4	0	1	bRu-j9R	2	CCV-YVC	0	5				70	17			
+ricane	Rikan	ʁikan	ricaner	VER	VER		s	ind:pre:3,ind:pre:1,imp:pre:2	0.778	0.782	1.946	0.26944	0	6	5	1.6500	1.6000	CVCVCV	CVCVC	3	4	0	2	Ri-kan	2	CV-CVC	0	0				89	19	720.4210526	-0.103383543	0.24
+alarmer	alaRme	alaʁme	alarmer	VER	VER		p	ind:pre:2,inf	1.196	1.199	2.288	0.56338	1	7	6	1.8000	1.8000	VCVCCVC	VCVCCV	2	4	0	5	a-laR-me	3	V-CVC-CV	7	6	arme	0-1-1	/alarm(e).er	95	21	654.5454545	-0.479540979	0
+feintés	f5te	fɛ̃te	feinter	VER	VER	m	p	par:pas:	0.009	0.009	0.604	0.00306	0	7	4	1.7000	1.3500	CVVCCVVC	CVCV	3	13	0	5	f5-te	2	CV-CV	0	4				94	17			
+engrangera	@gR°Z°Ra	ɑ̃gʁəʒəʁa	engranger	VER	VER		s	ind:fut:3	0.006	0.006	0.354	0.00306	0	10	8	2.5000	2.6000	VCCCVCCVCV	VCCVVCVVCV	0	2	0	0	@-gR°-Z°-Ra	4	V-CCV-CV-CV	0	0								
+interpelles	5tERpEl	ɛ̃tɛʁpɛl	interpeller	VER	VER		s	ind:pre:2	0.013	0.013	2.139	0.00612	0	11	7	1.8000	1.7500	VCCVCCVCCVC	VCVCCVC	4	1	0	2	5-tER-pEl	3	V-CVC-CVC	0	0								
+synclinal	s5klinal	sɛ̃klinal	synclinal	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	9	8	3.7000	2.9000	CVCCCVCVC	CVCCVCVC	0	0	0	0	s5-kli-nal	3	CV-CCV-CVC	5	6								
+revenant-bon	R2v2n@b§	ʁøvønɑ̃bɔ̃	revenant-bon	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	12	8	5.3500	4.3000	CVCVCVCC-CVC	CVCVCVCVV	0	0	0	0	R2-v2-n@-b§	4	CV-CV-CV-CV	9	4								
+contre-ténor	k§tR2tenOR	kɔ̃tʁøtenɔʁ	contre-ténor	NOM	NOM	m	s		0.003	0.003	0.003	0.00153	1	12	10	4.2500	4.0500	CVCCCV-CVVCVC	CVVCCVCVCVC	0	1	0	0	k§-tR2-te-nOR	4	CV-CCV-CV-CVC	9	8								
+chipie	Sipi	ʃipi	chipie	NOM	NOM	f	s		0.832	0.832	0.899	0.30159	1	6	4	1.8000	1.1500	CCVCVV	CVCV	2	15	0	1	Si-pi	2	CV-CV	6	4	chiper/pie	0-1-1	/chip(er).ie	95	21			
+déplorerais	deplOR°RE	deplɔʁəʁɛ	déplorer	VER	VER		s	cnd:pre:1,cnd:pre:2	0.019	0.019	1.380	0.00919	0	11	9	1.9000	1.9000	CVVCCVCVCVVC	CVCCVCVVCV	2	4	0	1	de-plO-R°-RE	4	CV-CCV-CV-CV	0	0				100	17			
+approuvez	apRuve	apʁuve	approuver	VER	VER		p	imp:pre:2,ind:pre:2	1.146	1.149	19.959	0.52817	0	9	6	1.9500	1.6000	VCCCVVCVC	VCCVCV	2	6	0	9	a-pRu-ve	3	V-CCV-CV	0	4				96	31			
+attentives	at@tiv	atɑ̃tiv	attentif	ADJ	ADJ	f	p		0.117	0.117	6.345	0.05205	0	10	6	2.6500	1.9500	VCCVCCVCVC	VCVCVC	0	1	0	1	a-t@-tiv	3	V-CV-CVC	0	0				100	15	674.9583333	-0.410463873	0.04
+sous-loué	sulue	sulue	sous-loué	ADJ	ADJ,VER	m	s		0.016	0.130	0.019	0.05664	1	9	5	2.7500	1.6000	CVVC-CVVVV	CVCVV	1	6	1	3	su-lu-e	3	CV-CV-V	9	5								
+groupait	gRupE	gʁupɛ	grouper	VER	VER		s	ind:imp:3	0.006	0.006	2.873	0.00306	0	8	5	2.0000	1.6500	CCVVCVVC	CCVCV	0	6	0	1	gRu-pE	2	CCV-CV	0	0				95	22			
+barrage	baRaZ	baʁaʒ	barrage	NOM	NOM	m	s		7.703	7.703	10.247	1.83711	1	7	5	1.9000	1.3000	CVCCVCV	CVCVC	1	10	0	1	ba-RaZ	2	CV-CVC	6	5	barre	0-1-1	/barr(e).age	95	21	632	-0.474084558	0.041666667
+kanas	kana	kana	kana	NOM	NOM	m	p		0.003	0.006	0.003	0.00306	0	5	4	1.3000	1.0000	CVCVC	CVCV	10	38	0	9	ka-na	2	CV-CV	0	4								
+avoisinant	avwazin@	avwazinɑ̃	avoisiner	VER	VER,ADJ	e		par:p	0.025	0.076	0.215	0.03674	0	10	8	2.3500	2.3000	VCVVCVCVCC	VCYVCVCV	2	2	1	2	a-vwa-zi-n@	4	V-CYV-CV-CV	8	8	voisin	1-1-1	_a(d)/voisin.ant	96	32			
+suspectez	syspEkte	syspɛkte	suspecter	VER	VER		p	ind:pre:2,imp:pre:2	0.620	0.620	11.892	0.28016	0	9	8	1.8500	2.2500	CVCCVCCVC	CVCCVCCV	2	4	0	6	sys-pEk-te	3	CVC-CVC-CV	0	6				90	10			
+superposé	sypERpoze	sypɛʁpoze	superposer	VER	VER,ADJ	m	s	par:pas:	0.171	0.437	0.791	0.15769	0	9	9	2.3500	2.4500	CVCVCCVCVV	CVCVCCVCV	1	3	1	9	sy-pER-po-ze	4	CV-CVC-CV-CV	9	9	poser	1-1-2	_super/pos(er).é	100	22			
+primas	pRima	pʁima	primer	VER	VER		s	ind:pas:2	0.009	0.009	1.500	0.00459	0	6	5	1.6000	1.1000	CCVCVC	CCVCV	6	11	0	3	pRi-ma	2	CCV-CV	0	5								
+suit	s8i	sɥi	suivre	VER	VER			ind:pre:3	27.940	28.022	308.984	11.25230	0	4	3	1.0000	1.0000	CVVC	CYV	17	17	0	7	s8i	1	CYV	0	3				100	23	780.6818182	0.023158408	0.083333333
+enfreignais	@fRENE	ɑ̃fʁɛɲɛ	enfreindre	VER	VER		s	ind:imp:1,ind:imp:2	0.032	0.032	10.759	0.01531	0	11	6	2.5500	1.8000	VCCCVVCCVVC	VCCVCV	1	3	0	2	@-fRE-NE	3	V-CCV-CV	0	0				100	29			
+remanifestent	R°manifEst	ʁəmanifɛst	remanifester	VER	VER		p	ind:pre:3	0.006	0.006	0.009	0.00153	0	13	10	3.7000	3.5500	CVCVCVCVCCVCC	CVVCVCVCVCC	0	0	0	0	R°-ma-ni-fEst	4	CV-CV-CV-CVCC	0	0								
+coulées	kule	kule	coulé	ADJ	NOM,ADJ,VER	f	p		0.022	0.215	0.481	0.09951	0	7	4	1.2500	1.0000	CVVCVVVC	CVCV	9	26	2	13	ku-le	2	CV-CV	0	4				100	16	583.8695652	-0.777350139	0
+anti-politique	@tipOlitik	ɑ̃tipɔlitik	anti-politique	NOM	NOM,ADJ	f	s		0.003	0.006	0.003	0.00306	1	14	10	4.0500	3.4500	VCCV-CVCVCVCVV	VCVCVCVCVC	0	0	1	1	@-ti-pO-li-tik	5	V-CV-CV-CV-CVC	9	7								
+bénéficiiez	benefisije	benefisije	bénéficier	VER	VER		p	ind:imp:2	0.003	0.003	5.028	0.00153	0	11	10	2.6000	2.4000	CVVCVVCVCVVVC	CVCVCVCVYV	0	1	0	0	be-ne-fi-si-je	5	CV-CV-CV-CV-YV	0	0								
+dévouant	devw@	devwɑ̃	dévouer	VER	VER	e		par:p	0.025	0.025	4.883	0.01225	0	8	5	1.7500	1.7000	CVVCVVVCC	CVCYV	5	6	0	0	de-vw@	2	CV-CYV	0	0				95	24			
+intertropicale	5tERtROpikal	ɛ̃tɛʁtʁɔpikal	intertropical	ADJ	ADJ	f	s		0.022	0.022	0.022	0.00919	0	14	12	5.3000	5.1000	VCCVCCCVCVCVCV	VCVCCCVCVCVC	0	0	0	0	5-tER-tRO-pi-kal	5	V-CVC-CCV-CV-CVC	0	0								
+railles	Raj	ʁaj	railler	VER	VER		s	ind:pre:2	0.111	0.111	1.098	0.04593	0	7	3	1.2000	1.0000	CVVCCVC	CVY	11	105	0	6	Raj	1	CVY	0	3								
+consisterai	k§sist°Re	kɔ̃sistəʁe	consister	VER	VER		s	ind:fut:1	0.003	0.003	7.924	0.00153	0	11	9	2.5000	2.3500	CVCCVCCVCVV	CVVCVCCVVCV	0	2	0	0	k§-sis-t°-Re	4	CV-CVC-CV-CV	0	0								
+réaffronter	ReafR§te	ʁeafʁɔ̃te	réaffronter	VER	VER			inf	0.003	0.003	0.006	0.00153	1	11	8	3.6500	2.8000	CVVVCCCVCCVC	CVVCCVVCV	0	0	0	0	Re-a-fR§-te	4	CV-V-CCV-CV	7	5								
+contenu	k§t°ny	kɔ̃təny	contenir	VER	VER,ADJ,NOM	m	s	par:pas:	1.022	9.775	33.203	3.95591	0	7	6	1.7500	1.7000	CVCCVCV	CVVCVVCV	3	6	2	9	k§-t°-ny	3	CV-CV-CV	7	8	tenir	1-1-1	_con/ten(ir).u	100	25	620.04	-0.613020069	0
+médicamentant	medikam@t@	medikamɑ̃tɑ̃	médicamenter	VER	VER	e		par:p	0.003	0.003	0.206	0.00153	0	13	10	3.3500	3.1000	CVVCVCVCVCCVCC	CVCVCVCVCV	1	4	0	0	me-di-ka-m@-t@	5	CV-CV-CV-CV-CV	0	0								
+subordonné	sybORdone	sybɔʁdone	subordonné	NOM	NOM,VER,ADJ	m	s		0.405	0.506	1.013	0.21892	1	10	9	2.6000	2.5500	CVCVCCVCCVV	CVCVCCVCV	1	2	2	9	sy-bOR-do-ne	4	CV-CVC-CV-CV	10	7	{ordin}	1-1-1	_sub/{ordin}.é	94	19	666.5454545	-0.331317075	0.041666667
+allumant	alym@	alymɑ̃	allumer	VER	VER	e		par:p	0.392	0.392	47.744	0.17912	0	8	5	2.0000	1.5500	VCCVCVCC	VCVCV	2	8	0	0	a-ly-m@	3	V-CV-CV	0	0				100	13	633.4166667	-0.372979648	0.04
+dotée	dote	dote	doter	VER	VER,ADJ	f	s	par:pas:	0.674	0.744	3.547	0.33987	0	5	4	1.2500	1.0000	CVCVVV	CVCV	11	21	1	9	do-te	2	CV-CV	0	4				100	23	618.1304348	-0.619327664	0.08
+algos	algo	algo	algos	NOM	NOM	m	p		0.006	0.006	0.006	0.00306	1	5	4	1.8000	1.7500	VCCVC	VCCV	3	2	0	1	al-go	2	VC-CV	5	4								
+possibilité	posibilite	posibilite	possibilité	NOM	NOM	f	s		19.797	19.797	29.608	8.09247	1	11	10	3.2500	2.6500	CVCCVCVCVCVV	CVCVCVCVCV	0	0	0	1	po-si-bi-li-te	5	CV-CV-CV-CV-CV	7	6	possible	0-1-2	/possi(ble).b[i]l(e).ité	100	19	640.88	-0.483858951	0
+courailliez	kuRajje	kuʁajje	courailler	VER	VER		p	ind:imp:2	0.003	0.003	0.038	0.00153	0	11	7	2.9000	2.1000	CVVCVVCCVVC	CVCVYYV	0	0	0	0	ku-Raj-je	3	CV-CVY-YV	0	0								
+vouera	vuRa	vuʁa	vouer	VER	VER		s	ind:fut:3	0.025	0.025	4.753	0.00919	0	6	4	1.3500	1.0000	CVVVCV	CVCV	8	20	0	1	vu-Ra	2	CV-CV	0	0				90	22			
+fresquiste	fREskist	fʁɛskist	fresquiste	NOM	NOM	e	s		0.003	0.003	0.003	0.00153	1	10	8	3.4000	2.9500	CCVCCVVCCV	CCVCCVCC	0	0	0	0	fREs-kist	2	CCVC-CVCC	7	6		0-1-1	/§fresqu(e).iste	43	16			
+shama	Sama	ʃama	shama	NOM	NOM	m	s		0.028	0.028	0.032	0.00765	1	5	4	1.7500	1.0000	CCVCV	CVCV	3	17	0	1	Sa-ma	2	CV-CV	5	4								
+monotâche	mOnOtaS	mɔnɔtaʃ	monotâche	NOM	NOM				0.003	0.003	0.003	0.00153	1	9	7	3.3500	2.9000	CVCVCVVCCV	CVCVCVC	0	0	0	0	mO-nO-taS	3	CV-CV-CVC	6	2								
+sapiez	sapje	sapje	saper	VER	VER		p	ind:imp:2	0.009	0.009	3.234	0.00459	0	6	5	1.8000	1.5500	CVCVVC	CVCYV	3	8	0	0	sa-pje	2	CV-CYV	0	0								
+autorisa	otoRiza	otoʁiza	autoriser	VER	VER		s	ind:pas:3	0.095	0.095	40.661	0.04593	0	8	7	2.3000	2.1000	VVCVCVCV	VCVCVCV	2	4	0	0	o-to-Ri-za	4	V-CV-CV-CV	0	0				100	13			
+virions	viRj§	viʁjɔ̃	virion	NOM	NOM,VER	m	p		0.009	0.013	0.013	0.00612	0	7	5	1.3500	1.3000	CVCVVCC	CVCYVV	8	13	1	2	vi-Rj§	2	CV-CYV	0	4								
+revanchards	R°v@SaR	ʁəvɑ̃ʃaʁ	revanchard	ADJ	ADJ,NOM	m	p		0.025	0.038	0.203	0.01684	0	11	7	3.3500	2.6500	CVCVCCCVCCC	CVVCVCVC	1	0	1	3	R°-v@-SaR	3	CV-CV-CVC	0	7								
+muqueux	myk2	mykø	muqueux	ADJ	ADJ	m	i		0.057	0.057	0.133	0.02756	1	7	4	2.6500	1.9000	CVCVVVC	CVCV	0	1	0	0	my-k2	2	CV-CV	7	4	mucus	0-1-1	/mu(c/qu)u(s).eux	65	20			
+flasherai	flaS°Re	flaʃəʁe	flasher	VER	VER		s	ind:fut:1	0.006	0.006	1.978	0.00306	0	9	7	2.1500	1.6500	CCVCCVCVV	CCVCVVCV	1	5	0	0	fla-S°-Re	3	CCV-CV-CV	0	0								
+tendres	t@dR	tɑ̃dʁ	tendre	ADJ	ADJ	e	p		1.693	1.918	10.839	0.81598	0	7	4	1.6000	1.0000	CVCCCVC	CVCC	6	74	0	3	t@dR	1	CVCC	0	4				100	19	601.625	-0.685396987	0
+déblatèrerai	deblatER°Re	deblatɛʁəʁe	déblatèrerai	NOM	NOM				0.003	0.003	0.003	0.00153	1	12	11	3.5500	3.4000	CVVCCVCVVCVCVV	CVCCVCVCVVCV	0	1	0	0	de-bla-tE-R°-Re	5	CV-CCV-CV-CV-CV	13	12								
+cytologies	sitOlOZi	sitɔlɔʒi	cytologie	NOM	NOM	f	p		0.003	0.003	0.047	0.00153	0	10	8	2.7500	2.5500	CVCVCVCVVC	CVCVCVCV	0	0	0	0	si-tO-lO-Zi	4	CV-CV-CV-CV	0	0								
+ilots	ilo	ilo	ilots	NOM	NOM	m	p		0.013	0.013	0.013	0.00459	1	5	3	1.6000	1.0500	VCVCC	VCV	4	14	0	3	i-lo	2	V-CV	5	3								
+manipulions	manipylj§	manipyljɔ̃	manipuler	VER	VER		p	ind:imp:1	0.006	0.006	18.962	0.00306	0	11	9	2.9000	2.7500	CVCVCVCVVCC	CVCVCVCYVV	0	1	0	0	ma-ni-py-lj§	4	CV-CV-CV-CYV	0	0								
+colportes	kOlpORt	kɔlpɔʁt	colporter	VER	VER		s	ind:pre:2	0.019	0.019	0.756	0.00919	0	9	7	1.7000	2.0500	CVCCVCCVC	CVCCVCC	4	21	0	2	kOl-pORt	2	CVC-CVCC	0	0				100	20			
+bossoir	boswaR	boswaʁ	bossoir	NOM	NOM	m	s		0.009	0.009	0.022	0.00153	1	7	6	1.9500	1.9500	CVCCVVC	CVCYVC	1	1	0	1	bo-swaR	2	CV-CYVC	6	4	bosse	0-1-1	/boss(e).oir	25	20			
+navigants	navig@	navigɑ̃	navigant	ADJ	ADJ,NOM	m	p		0.006	0.016	0.092	0.00765	0	9	6	2.7500	1.9000	CVCVCVCCC	CVCVCV	0	4	1	4	na-vi-g@	3	CV-CV-CV	0	6								
+rongera	R§Z°Ra	ʁɔ̃ʒəʁa	ronger	VER	VER		s	ind:fut:3	0.120	0.120	8.361	0.05818	0	7	6	1.7000	1.6500	CVCCVCV	CVVCVVCV	3	8	0	0	R§-Z°-Ra	3	CV-CV-CV	0	0				100	15			
+abstème	abstEm	abstɛm	abstème	NOM	NOM,ADJ	e	s		0.003	0.009	0.003	0.00459	1	7	6	2.7500	2.5500	VCCCVVCV	VCCCVC	0	0	1	2	ab-stEm	2	VC-CCVC	5	5								
+bédouins	bedw5	bedwɛ̃	bédouin	NOM	NOM,ADJ	m	p		0.085	0.241	0.212	0.08267	0	8	5	2.5000	2.2500	CVVCVVVCC	CVCYV	1	0	1	4	be-dw5	2	CV-CYV	0	4				85	27			
+glapir	glapiR	glapiʁ	glapir	VER	VER			inf	0.089	0.089	0.203	0.03674	1	6	6	1.8500	1.9000	CCVCVC	CCVCVC	2	1	0	0	gla-piR	2	CCV-CVC	6	6	glapir	0-1-1	/glap(ir).ir	80	15	851.1333333	0.635939774	0.4
+accroissent	akRwas	akʁwas	accroître	VER	VER,NOM		p	ind:pre:3	0.054	0.057	2.465	0.02756	0	11	6	2.4500	1.6500	VCCCVVCCVCC	VCCYVC	1	20	1	2	ak-Rwas	2	VC-CYVC	10	6				100	17			
+apologie	apoloZi	apoloʒi	apologie	NOM	NOM	f	s		0.187	0.187	0.212	0.08420	1	8	7	2.1000	1.9500	VCVCVCVV	VCVCVCV	0	0	0	0	a-po-lo-Zi	4	V-CV-CV-CV	8	7		1-0-1	_apo.log(ie)	84	19	659.3043478	-0.246254793	0.08
