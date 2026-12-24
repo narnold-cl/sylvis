@@ -13,14 +13,14 @@ PREFERRED_PLOT = $(RUN) $(1) $(FLAGS) --out $(PREF_OUT)
 # only Lexique has frequency weights; elsewhere tokens stand in for them
 FREQ    := $(if $(filter lexique,$(SRC)),form,tokens)
 
-.PHONY: help load preferred margins positions nasals adjacency dependency compare \
+.PHONY: help load preferred margins positions nasals adjacency dependency sonority compare \
         all sample all-sources test clean clean-cache fetch-rhapsodie-sample fetch-wikipron
 
 help:
 	@echo 'make load        parse + cache + filter report (log: logs/rejected_SOURCE.tsv)'
 	@echo 'make preferred   recommended figures + symlinks in OUT/pref/'
 	@echo 'make all         every plot family         make all-sources  for all three backends'
-	@echo 'make margins | positions | nasals | adjacency | dependency | compare'
+	@echo 'make margins | positions | nasals | adjacency | dependency | sonority | compare'
 	@echo 'make sample      all, on the tiny sample data'
 	@echo 'make test | clean | clean-cache | fetch-rhapsodie-sample | fetch-wikipron'
 	@echo 'Variables: SOURCE=$(SRC) OUT=$(OUT) SAMPLE=1 ARGS="..."'
@@ -96,18 +96,22 @@ dependency:
 	$(call PLOT,dependency)
 #	$(call PLOT,dependency) --prune sparse --min-share 2
 
+sonority:
+	$(call PLOT,sonority) --matrix no
+	$(call PLOT,sonority) --matrix yes
+
 # (a) lexicon types, (b1) frequency weighted, (b2) 1st vs 4th decile, (c) spoken
 compare:
 	$(call PLOT,compare) --unit onset coda syllable
 #	$(call PLOT,compare) --series lexique:types lexique:types:d1 lexique:types:d4
 #	$(call PLOT,compare) --series lexique:form rhapsodie:tokens wikipron:types
 
-all: margins positions nasals adjacency dependency compare
+all: margins positions nasals adjacency dependency sonority compare
 
 all-sources:
 	#$(MAKE) all SOURCE=lexique
-	$(MAKE) margins positions nasals adjacency dependency SOURCE=wikipron
-	$(MAKE) margins positions nasals adjacency dependency SOURCE=rhapsodie
+	$(MAKE) margins positions nasals adjacency dependency sonority SOURCE=wikipron
+	$(MAKE) margins positions nasals adjacency dependency sonority SOURCE=rhapsodie
 
 sample:
 	$(MAKE) all SAMPLE=1 OUT=sample_plots

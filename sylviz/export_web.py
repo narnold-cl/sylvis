@@ -142,9 +142,49 @@ def export_dependency(sel, source):
     }
 
 
+def export_sonority(sel, source):
+    """Export aligned sonority profiles for interactive line plots."""
+    from .plots.sonority import sonority_records, with_jitter
+
+    available = [m for m in MEASURES if m in sel.data.available]
+    data = {}
+    word_ids = set()
+    for measure in available:
+        records = with_jitter(sonority_records(sel, measure), .035)
+        word_ids.update(record["word"] for record in records)
+        data[measure] = [
+            {
+                "word": record["word"],
+                "position": record["position"],
+                "length": record["length"],
+                "weight": record["weight"],
+                "ipa": record["ipa"],
+                "points": [
+                    {
+                        "segment": point["segment"],
+                        "x": point["x"],
+                        "plot_x": point["plot_x"],
+                        "y": point["y"],
+                        "core": point["core"],
+                    }
+                    for point in record["points"]
+                ],
+            }
+            for record in records
+        ]
+    return {
+        "source": source,
+        "measures": available,
+        "word_count": len(word_ids),
+        "jitter": .035,
+        "alpha": .25,
+        "data": data,
+    }
+
+
 def build_html(exports, source, template_path, html_path):
     """Compile the selected source's plots into a self-contained dashboard."""
-    payload = json.dumps({source: exports}, ensure_ascii=False).replace("</", "<\\/")
+    payload = json.dumps({source: exports}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     template = template_path.read_text(encoding="utf-8")
     marker = "/*__SYLVIZ_COMPILED_DATA__*/"
     if marker not in template:
@@ -194,12 +234,16 @@ def main():
         "positions": export_positions(sel, args.source),
         "adjacency": export_adjacency(sel, args.source),
         "dependency": export_dependency(sel, args.source),
+        "sonority": export_sonority(sel, args.source),
     }
     
     for name, export_data in exports.items():
         output = out_dir / f"{name}_{args.source}.json"
         with open(output, "w", encoding="utf-8") as f:
-            json.dump(export_data, f, ensure_ascii=False, indent=2)
+            if name == "sonority":
+                json.dump(export_data, f, ensure_ascii=False, separators=(",", ":"))
+            else:
+                json.dump(export_data, f, ensure_ascii=False, indent=2)
         print(f"Exported {name}: {output}")
 
     template = Path(args.template)

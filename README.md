@@ -30,10 +30,19 @@ Sequential statistics of French syllable structure. Python 3.11+,
 - max_syl (default 2) is applied per plot, not when loading.
 - Classes: C consonant, v glide (j ɥ w), V vowel, Ṽ nasal vowel.
 - Sonority is a hand-coded scale in `phonology.py`; ʁ counts as a liquid.
+- Sonority line plots use the first two syllables of words with at least two
+  syllables. The nucleus is at x=0, adjacent glides belong to the core, and
+  `make sonority` produces combined and syllable-length matrix figures.
 
 ## Cache
 Parsed data is stored in `.cache/`, keyed on input files, filter settings and parser
 code. Changing plot code or plot options reuses it.
+
+## Web dashboard
+
+Run `python3 -m sylviz.export_web --sample --out docs/data` to export the
+sample data and compile `docs/index.html`, including the interactive sonority
+combined and length-matrix plots, for GitHub Pages.
 
 ## Interactive notebook
 

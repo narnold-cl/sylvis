@@ -8,6 +8,7 @@ from sylviz.filters import FilterLog
 from sylviz.model import Syllable, SyllableSet, totals
 from sylviz.plots.base import Selection
 from sylviz.plots.bars import nasals
+from sylviz.plots.sonority import sonority, sonority_records
 from sylviz.sources import lexique, rhapsodie
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +51,24 @@ class Pipeline(unittest.TestCase):
         syllable = Syllable(("t",), "a", (), 1, 1)
         data.add([syllable], {"tokens": 1})
         self.assertEqual(data.words, [((syllable,), {"tokens": 1})])
+
+    def test_sonority_profiles(self):
+        data = SyllableSet("x", ("tokens",))
+        data.add([
+            Syllable(("p",), "a", (), 1, 3),
+            Syllable(("j",), "i", ("s",), 2, 3),
+            Syllable((), "a", (), 3, 3),
+        ], {"tokens": 1})
+        data.add([Syllable((), "a", (), 1, 1)], {"tokens": 1})
+        sel = Selection(data, max_syl=2)
+        records = sonority_records(sel, "tokens")
+        self.assertEqual(len(records), 2)
+        points = next(r for r in records if r["position"] == 2)["points"]
+        self.assertEqual((points[0]["x"], points[0]["core"]), (-1, True))
+        self.assertEqual((points[1]["x"], points[1]["y"], points[1]["core"]), (0, 5, True))
+        self.assertEqual((points[2]["x"], points[2]["core"]), (1, False))
+        self.assertEqual(len(sonority(sel, ["tokens"], "tokens").fig.axes), 2)
+        self.assertEqual(len(sonority(sel, ["tokens"], "tokens", matrix=True).fig.axes), 4)
 
     def test_textgrid_encodings_and_liaison(self):
         with tempfile.TemporaryDirectory() as d:
